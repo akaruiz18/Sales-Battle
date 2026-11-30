@@ -328,11 +328,105 @@
         font-size: 58px;
       }
     }
+  .pin-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pin-card {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 28px;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+
+.pin-icon {
+  font-size: 45px;
+  margin-bottom: 12px;
+}
+
+.pin-card h2 {
+  color: #5c2d91;
+  margin-bottom: 8px;
+}
+
+.pin-card p {
+  color: #77707e;
+  margin-bottom: 22px;
+}
+
+.pin-card input {
+  text-align: center;
+  font-size: 24px;
+  letter-spacing: 8px;
+  font-weight: 800;
+}
+
+.pin-button {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 15px;
+  background: #5c2d91;
+  color: white;
+  font-size: 17px;
+}
+
+.pin-error {
+  color: #b42318;
+  font-weight: 700;
+  margin-top: 14px;
+  min-height: 20px;
+}
   </style>
 </head>
 
 <body>
+<div id="pinScreen" class="pin-screen">
 
+  <div class="pin-card">
+
+    <div class="pin-icon">🔐</div>
+
+    <h2>Accès Manager</h2>
+
+    <p>Entre ton code PIN pour accéder à Sales Battle Manager.</p>
+
+    <form id="pinForm">
+
+      <input
+        type="password"
+        id="pinInput"
+        inputmode="numeric"
+        maxlength="6"
+        autocomplete="off"
+        placeholder="••••••"
+        required>
+
+      <button
+        type="submit"
+        class="pin-button">
+        Déverrouiller
+      </button>
+
+      <div
+        id="pinError"
+        class="pin-error">
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
   <header>
     <div class="brand">Proximus</div>
     <h1>⚙️ SALES BATTLE · MANAGER</h1>
@@ -970,6 +1064,39 @@
       }
     });
   </script>
+<script>
+  const MANAGER_PIN = "901088";
 
+  const pinScreen = document.getElementById("pinScreen");
+  const pinForm = document.getElementById("pinForm");
+  const pinInput = document.getElementById("pinInput");
+  const pinError = document.getElementById("pinError");
+
+  if (sessionStorage.getItem("salesBattleManagerUnlocked") === "yes") {
+    pinScreen.style.display = "none";
+  }
+
+  pinForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (pinInput.value === MANAGER_PIN) {
+
+      sessionStorage.setItem(
+        "salesBattleManagerUnlocked",
+        "yes"
+      );
+
+      pinScreen.style.display = "none";
+      pinError.textContent = "";
+
+    } else {
+
+      pinError.textContent = "Code PIN incorrect";
+
+      pinInput.value = "";
+      pinInput.focus();
+    }
+  });
+</script>
 </body>
 </html>
