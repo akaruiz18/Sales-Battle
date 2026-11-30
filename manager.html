@@ -44,6 +44,13 @@
       font-weight: 800;
     }
 
+    .shop-name {
+      margin-top: 9px;
+      font-size: 17px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
     .container {
       max-width: 900px;
       margin: -32px auto 40px;
@@ -54,7 +61,7 @@
       background: white;
       border-radius: 22px;
       padding: 28px;
-      box-shadow: 0 10px 35px rgba(58, 31, 90, 0.12);
+      box-shadow: 0 10px 35px rgba(58,31,90,0.12);
       margin-bottom: 22px;
     }
 
@@ -103,13 +110,12 @@
       background: #fcfbfd;
       font-size: 16px;
       outline: none;
-      transition: 0.2s;
     }
 
     input:focus {
       border-color: #8a3ffc;
       background: white;
-      box-shadow: 0 0 0 4px rgba(138, 63, 252, 0.1);
+      box-shadow: 0 0 0 4px rgba(138,63,252,0.1);
     }
 
     .help {
@@ -146,10 +152,6 @@
       font-size: 17px;
     }
 
-    .primary-button:hover {
-      background: #7226b9;
-    }
-
     .danger-button {
       width: 100%;
       min-height: 52px;
@@ -158,10 +160,6 @@
       background: #b42318;
       color: white;
       font-size: 16px;
-    }
-
-    .danger-button:hover {
-      background: #8f1b13;
     }
 
     .message {
@@ -280,15 +278,12 @@
       margin-bottom: 8px;
     }
 
-    .warning {
-      background: #fff7e6;
-      border: 1px solid #f4d18c;
-      color: #72510b;
-      border-radius: 12px;
-      padding: 13px 15px;
-      line-height: 1.5;
-      margin-bottom: 20px;
-      font-size: 14px;
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: #5c2d91;
+      text-decoration: none;
+      font-weight: 700;
     }
 
     .footer {
@@ -296,6 +291,75 @@
       color: #9a94a0;
       font-size: 12px;
       margin-top: 22px;
+    }
+
+    .pin-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pin-card {
+      background: white;
+      width: 100%;
+      max-width: 400px;
+      padding: 35px 28px;
+      border-radius: 22px;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.22);
+      text-align: center;
+    }
+
+    .pin-icon {
+      font-size: 45px;
+      margin-bottom: 12px;
+    }
+
+    .pin-card h2 {
+      color: #5c2d91;
+      margin-bottom: 8px;
+    }
+
+    .pin-card p {
+      color: #77707e;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .pin-card input {
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 8px;
+      font-weight: 800;
+    }
+
+    .pin-button {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 15px;
+      background: #5c2d91;
+      color: white;
+      font-size: 17px;
+    }
+
+    .pin-error {
+      color: #b42318;
+      font-weight: 700;
+      margin-top: 14px;
+      min-height: 20px;
+    }
+
+    .invalid-shop {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
     }
 
     @media (max-width: 650px) {
@@ -328,68 +392,11 @@
         font-size: 58px;
       }
     }
-  .pin-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: linear-gradient(135deg, #5c2d91, #8a3ffc);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.pin-card {
-  background: white;
-  width: 100%;
-  max-width: 400px;
-  padding: 35px 28px;
-  border-radius: 22px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
-  text-align: center;
-}
-
-.pin-icon {
-  font-size: 45px;
-  margin-bottom: 12px;
-}
-
-.pin-card h2 {
-  color: #5c2d91;
-  margin-bottom: 8px;
-}
-
-.pin-card p {
-  color: #77707e;
-  margin-bottom: 22px;
-}
-
-.pin-card input {
-  text-align: center;
-  font-size: 24px;
-  letter-spacing: 8px;
-  font-weight: 800;
-}
-
-.pin-button {
-  width: 100%;
-  min-height: 54px;
-  margin-top: 15px;
-  background: #5c2d91;
-  color: white;
-  font-size: 17px;
-}
-
-.pin-error {
-  color: #b42318;
-  font-weight: 700;
-  margin-top: 14px;
-  min-height: 20px;
-}
   </style>
 </head>
 
 <body>
+
 <div id="pinScreen" class="pin-screen">
 
   <div class="pin-card">
@@ -398,7 +405,9 @@
 
     <h2>Accès Manager</h2>
 
-    <p>Entre ton code PIN pour accéder à Sales Battle Manager.</p>
+    <p id="pinShopName">
+      Entre le code PIN Manager.
+    </p>
 
     <form id="pinForm">
 
@@ -411,63 +420,116 @@
         placeholder="••••••"
         required>
 
-      <button
-        type="submit"
-        class="pin-button">
+      <button type="submit" class="pin-button">
         Déverrouiller
       </button>
 
-      <div
-        id="pinError"
-        class="pin-error">
-      </div>
+      <div id="pinError" class="pin-error"></div>
 
     </form>
 
   </div>
 
 </div>
+
+<div id="invalidShop" class="invalid-shop" hidden>
+
+  <div>
+    <h2>⚠️ Shop non reconnu</h2>
+
+    <p style="margin-top:12px;">
+      Retourne à l'accueil et sélectionne ton shop.
+    </p>
+
+    <p style="margin-top:20px;">
+      <a href="index.html">← Retour à l'accueil</a>
+    </p>
+  </div>
+
+</div>
+
+<div id="managerApp">
+
   <header>
     <div class="brand">Proximus</div>
+
     <h1>⚙️ SALES BATTLE · MANAGER</h1>
+
+    <div class="shop-name" id="shopName">
+      -
+    </div>
   </header>
 
   <main class="container">
 
+    <a id="backToBattle" class="back-link" href="#">
+      ← Retour à la Battle
+    </a>
+
     <section class="card">
-      <h2 class="section-title">Battle en cours</h2>
+
+      <h2 class="section-title">
+        Battle en cours
+      </h2>
 
       <div id="activeLoading" class="loading">
         Chargement de la Battle...
       </div>
 
       <div id="activeEmpty" class="empty-state" hidden>
+
         <div class="empty-icon">🏁</div>
+
         <h3>Aucune Battle active</h3>
-        <p>Tu peux en créer une avec le formulaire ci-dessous.</p>
+
+        <p>
+          Tu peux en créer une avec le formulaire ci-dessous.
+        </p>
+
       </div>
 
       <div id="activeBattle" hidden>
-        <div style="text-align: center">
-          <div class="active-badge">● BATTLE EN COURS</div>
+
+        <div style="text-align:center;">
+          <div class="active-badge">
+            ● BATTLE EN COURS
+          </div>
         </div>
 
-        <div id="currentKpi" class="battle-kpi">-</div>
-        <div id="currentObjective" class="battle-objective">-</div>
-        <div id="currentDates" class="battle-dates">-</div>
+        <div id="currentKpi" class="battle-kpi">
+          -
+        </div>
+
+        <div id="currentObjective" class="battle-objective">
+          -
+        </div>
+
+        <div id="currentDates" class="battle-dates">
+          -
+        </div>
 
         <div class="scoreboard">
+
           <div class="side">
-            <div id="currentSideA" class="side-name">-</div>
-            <div id="currentScoreA" class="score">0</div>
+            <div id="currentSideA" class="side-name">
+              -
+            </div>
+            <div id="currentScoreA" class="score">
+              0
+            </div>
           </div>
 
           <div class="versus">VS</div>
 
           <div class="side">
-            <div id="currentSideB" class="side-name">-</div>
-            <div id="currentScoreB" class="score">0</div>
+            <div id="currentSideB" class="side-name">
+              -
+            </div>
+            <div id="currentScoreB" class="score">
+              0
+            </div>
           </div>
+
         </div>
 
         <button
@@ -476,6 +538,7 @@
           class="danger-button">
           🏁 Clôturer cette Battle
         </button>
+
       </div>
 
       <div
@@ -483,27 +546,29 @@
         class="message"
         aria-live="polite">
       </div>
+
     </section>
 
     <section class="card">
-      <h2 class="section-title">Créer une nouvelle Battle</h2>
+
+      <h2 class="section-title">
+        Créer une nouvelle Battle
+      </h2>
 
       <p class="section-description">
-        Les noms restent entièrement libres. Tu peux indiquer un seul vendeur
-        ou écrire directement le nom d'une équipe.
+        Cette Battle sera créée uniquement pour
+        <strong id="formShopName">ce shop</strong>.
       </p>
-
-      <div class="warning">
-        Une seule Battle peut être active à la fois. Si une Battle est déjà
-        en cours, clôture-la avant d'en lancer une nouvelle.
-      </div>
 
       <form id="battleForm">
 
         <div class="form-grid">
 
           <div class="field">
-            <label for="sideA">Vendeur ou équipe A</label>
+
+            <label for="sideA">
+              Vendeur ou équipe A
+            </label>
 
             <input
               type="text"
@@ -513,12 +578,16 @@
               required>
 
             <div class="help">
-              Tu peux indiquer un vendeur seul ou plusieurs vendeurs.
+              Un vendeur seul ou plusieurs vendeurs.
             </div>
+
           </div>
 
           <div class="field">
-            <label for="sideB">Vendeur ou équipe B</label>
+
+            <label for="sideB">
+              Vendeur ou équipe B
+            </label>
 
             <input
               type="text"
@@ -526,10 +595,14 @@
               maxlength="100"
               placeholder="Ex. Nicolas"
               required>
+
           </div>
 
           <div class="field">
-            <label for="kpi">KPI de la Battle</label>
+
+            <label for="kpiInput">
+              KPI de la Battle
+            </label>
 
             <input
               type="text"
@@ -537,36 +610,52 @@
               maxlength="100"
               placeholder="Ex. Accessoires"
               required>
+
           </div>
 
           <div class="field">
-            <label for="objective">Objectif ou règle</label>
+
+            <label for="objective">
+              Objectif ou règle
+            </label>
 
             <input
               type="text"
               id="objective"
               maxlength="200"
               placeholder="Ex. Faire le plus gros volume">
+
           </div>
 
           <div class="field">
-            <label for="startDate">Début</label>
+
+            <label for="startDate">
+              Début
+            </label>
 
             <input
               type="datetime-local"
               id="startDate">
+
           </div>
 
           <div class="field">
-            <label for="endDate">Fin</label>
+
+            <label for="endDate">
+              Fin
+            </label>
 
             <input
               type="datetime-local"
               id="endDate">
+
           </div>
 
           <div class="field full-width">
-            <label for="datesText">Texte de période affiché</label>
+
+            <label for="datesText">
+              Texte de période affiché
+            </label>
 
             <input
               type="text"
@@ -575,9 +664,10 @@
               placeholder="Se complète automatiquement avec les dates">
 
             <div class="help">
-              Tu peux remplacer le texte automatique, par exemple :
-              « Vendredi 27 et samedi 28 novembre ».
+              Tu peux aussi écrire librement :
+              « Aujourd'hui et demain ».
             </div>
+
           </div>
 
         </div>
@@ -596,234 +686,432 @@
         </div>
 
       </form>
+
     </section>
 
     <div class="footer">
-      Proximus Rive Gauche • Interface Manager
+      Proximus • Sales Battle Manager
     </div>
 
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</div>
 
-  <script>
-    const SUPABASE_URL =
-      "https://uifdzfvionyqpqasvubu.supabase.co";
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_tCPXtXUjCyFNV2dHnuKR3g_mOMr-Mms";
+<script>
 
-    const supabaseClient = window.supabase.createClient(
+  const MANAGER_PIN = "901088";
+
+  const SUPABASE_URL =
+    "https://uifdzfvionyqpqasvubu.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_tCPXtXUjCyFNV2dHnuKR3g_mOMr-Mms";
+
+  const supabaseClient =
+    window.supabase.createClient(
       SUPABASE_URL,
       SUPABASE_PUBLISHABLE_KEY
     );
 
-    let activeBattle = null;
-    let realtimeChannel = null;
+  const ALLOWED_SHOPS = [
+    "Charleroi Rive Gauche",
+    "Arlon",
+    "Bastogne",
+    "Chatelineau",
+    "Corbais",
+    "Dinant",
+    "Louvain-la-Neuve",
+    "Marche-en-Famenne",
+    "Namur",
+    "BelleFleur",
+    "Wavre"
+  ];
 
-    const activeLoading =
-      document.getElementById("activeLoading");
+  const params =
+    new URLSearchParams(window.location.search);
 
-    const activeEmpty =
-      document.getElementById("activeEmpty");
+  const currentShop =
+    params.get("shop");
 
-    const activeBattleBlock =
-      document.getElementById("activeBattle");
+  let activeBattle = null;
 
-    const activeMessage =
-      document.getElementById("activeMessage");
+  const pinScreen =
+    document.getElementById("pinScreen");
 
-    const formMessage =
-      document.getElementById("formMessage");
+  const pinForm =
+    document.getElementById("pinForm");
 
-    const battleForm =
-      document.getElementById("battleForm");
+  const pinInput =
+    document.getElementById("pinInput");
 
-    const createButton =
-      document.getElementById("createButton");
+  const pinError =
+    document.getElementById("pinError");
 
-    const closeBattleButton =
-      document.getElementById("closeBattleButton");
+  const managerApp =
+    document.getElementById("managerApp");
 
-    function safeText(value, fallback = "") {
-      const text = String(value ?? "").trim();
-      return text || fallback;
+  const invalidShop =
+    document.getElementById("invalidShop");
+
+  const activeLoading =
+    document.getElementById("activeLoading");
+
+  const activeEmpty =
+    document.getElementById("activeEmpty");
+
+  const activeBattleBlock =
+    document.getElementById("activeBattle");
+
+  const activeMessage =
+    document.getElementById("activeMessage");
+
+  const formMessage =
+    document.getElementById("formMessage");
+
+  const battleForm =
+    document.getElementById("battleForm");
+
+  const createButton =
+    document.getElementById("createButton");
+
+  const closeBattleButton =
+    document.getElementById("closeBattleButton");
+
+  function isValidShop() {
+    return (
+      currentShop &&
+      ALLOWED_SHOPS.includes(currentShop)
+    );
+  }
+
+  function safeText(value, fallback = "") {
+    const text =
+      String(value ?? "").trim();
+
+    return text || fallback;
+  }
+
+  function setMessage(
+    element,
+    message,
+    type = ""
+  ) {
+
+    element.textContent = message;
+
+    element.className = "message";
+
+    if (type) {
+      element.classList.add(type);
+    }
+  }
+
+  function configureShop() {
+
+    if (!isValidShop()) {
+
+      pinScreen.style.display = "none";
+      managerApp.hidden = true;
+      invalidShop.hidden = false;
+
+      return false;
     }
 
-    function setMessage(element, message, type = "") {
-      element.textContent = message;
-      element.className = "message";
+    document.getElementById("shopName").textContent =
+      currentShop;
 
-      if (type) {
-        element.classList.add(type);
+    document.getElementById("formShopName").textContent =
+      currentShop;
+
+    document.getElementById("pinShopName").textContent =
+      "Entre le code PIN Manager pour " +
+      currentShop +
+      ".";
+
+    document.getElementById("backToBattle").href =
+      "battle.html?shop=" +
+      encodeURIComponent(currentShop);
+
+    document.title =
+      "Manager - " + currentShop;
+
+    return true;
+  }
+
+  function unlockManager() {
+
+    sessionStorage.setItem(
+      "salesBattleManagerUnlocked",
+      "yes"
+    );
+
+    pinScreen.style.display = "none";
+  }
+
+  pinForm.addEventListener(
+    "submit",
+    function(event) {
+
+      event.preventDefault();
+
+      if (pinInput.value === MANAGER_PIN) {
+
+        unlockManager();
+
+        pinError.textContent = "";
+
+      } else {
+
+        pinError.textContent =
+          "Code PIN incorrect";
+
+        pinInput.value = "";
+        pinInput.focus();
       }
     }
+  );
 
-    function showActiveLoading() {
-      activeLoading.hidden = false;
-      activeEmpty.hidden = true;
-      activeBattleBlock.hidden = true;
+  function showActiveLoading() {
+    activeLoading.hidden = false;
+    activeEmpty.hidden = true;
+    activeBattleBlock.hidden = true;
+  }
+
+  function showActiveEmpty() {
+    activeLoading.hidden = true;
+    activeEmpty.hidden = false;
+    activeBattleBlock.hidden = true;
+  }
+
+  function showActiveBattle(battle) {
+
+    activeLoading.hidden = true;
+    activeEmpty.hidden = true;
+    activeBattleBlock.hidden = false;
+
+    document.getElementById("currentKpi").textContent =
+      safeText(
+        battle.kpi,
+        "Sales Battle"
+      );
+
+    const objective =
+      safeText(battle.objective);
+
+    document.getElementById("currentObjective").textContent =
+      objective
+        ? "🎯 " + objective
+        : "";
+
+    document.getElementById("currentDates").textContent =
+      safeText(battle.dates_text);
+
+    document.getElementById("currentSideA").textContent =
+      safeText(
+        battle.side_a,
+        "Côté A"
+      );
+
+    document.getElementById("currentSideB").textContent =
+      safeText(
+        battle.side_b,
+        "Côté B"
+      );
+
+    document.getElementById("currentScoreA").textContent =
+      Number(battle.score_a) || 0;
+
+    document.getElementById("currentScoreB").textContent =
+      Number(battle.score_b) || 0;
+  }
+
+  async function loadActiveBattle(
+    showLoader = true
+  ) {
+
+    if (!isValidShop()) {
+      return;
     }
 
-    function showActiveEmpty() {
-      activeLoading.hidden = true;
-      activeEmpty.hidden = false;
-      activeBattleBlock.hidden = true;
-    }
-
-    function showActiveBattle(battle) {
-      activeLoading.hidden = true;
-      activeEmpty.hidden = true;
-      activeBattleBlock.hidden = false;
-
-      document.getElementById("currentKpi").textContent =
-        safeText(battle.kpi, "Sales Battle");
-
-      const objective = safeText(battle.objective);
-
-      document.getElementById("currentObjective").textContent =
-        objective ? "🎯 " + objective : "";
-
-      document.getElementById("currentDates").textContent =
-        safeText(battle.dates_text);
-
-      document.getElementById("currentSideA").textContent =
-        safeText(battle.side_a, "Côté A");
-
-      document.getElementById("currentSideB").textContent =
-        safeText(battle.side_b, "Côté B");
-
-      document.getElementById("currentScoreA").textContent =
-        Number(battle.score_a) || 0;
-
-      document.getElementById("currentScoreB").textContent =
-        Number(battle.score_b) || 0;
-    }
-
-    async function loadActiveBattle() {
+    if (showLoader) {
       showActiveLoading();
-      setMessage(activeMessage, "");
+    }
 
-      const { data, error } = await supabaseClient
+    const { data, error } =
+      await supabaseClient
         .from("Battles")
         .select("*")
         .eq("status", "active")
-        .order("created_at", { ascending: false })
+        .eq("shop", currentShop)
+        .order(
+          "created_at",
+          { ascending: false }
+        )
         .limit(1)
         .maybeSingle();
 
-      if (error) {
-        console.error("Erreur de chargement :", error);
+    if (error) {
 
-        activeBattle = null;
-        showActiveEmpty();
+      console.error(error);
 
-        setMessage(
-          activeMessage,
-          "Impossible de charger la Battle : " + error.message,
-          "error"
-        );
+      activeBattle = null;
 
-        return;
-      }
-
-      if (!data) {
-        activeBattle = null;
-        showActiveEmpty();
-        createButton.disabled = false;
-        return;
-      }
-
-      activeBattle = data;
-      showActiveBattle(data);
-      createButton.disabled = true;
+      showActiveEmpty();
 
       setMessage(
-        formMessage,
-        "Clôture la Battle actuelle avant d'en créer une autre.",
+        activeMessage,
+        "Impossible de charger la Battle : " +
+        error.message,
         "error"
       );
+
+      return;
     }
 
-    function formatDateForDisplay(value) {
-      if (!value) {
-        return "";
-      }
+    if (!data) {
 
-      const date = new Date(value);
+      activeBattle = null;
 
-      if (Number.isNaN(date.getTime())) {
-        return "";
-      }
+      showActiveEmpty();
 
-      return new Intl.DateTimeFormat(
-        "fr-BE",
-        {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          hour: "2-digit",
-          minute: "2-digit"
-        }
-      ).format(date);
+      createButton.disabled = false;
+
+      return;
     }
 
-    function updateDatesText() {
-      const datesTextInput =
-        document.getElementById("datesText");
+    activeBattle = data;
 
-      if (datesTextInput.dataset.manual === "true") {
+    showActiveBattle(data);
+
+    createButton.disabled = true;
+
+    setMessage(
+      formMessage,
+      "Une Battle est déjà active dans ce shop. Clôture-la avant d'en créer une nouvelle.",
+      "error"
+    );
+  }
+
+  function formatDateForDisplay(value) {
+
+    if (!value) {
+      return "";
+    }
+
+    const date =
+      new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+      return "";
+    }
+
+    return new Intl.DateTimeFormat(
+      "fr-BE",
+      {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        hour: "2-digit",
+        minute: "2-digit"
+      }
+    ).format(date);
+  }
+
+  function updateDatesText() {
+
+    const datesTextInput =
+      document.getElementById("datesText");
+
+    if (
+      datesTextInput.dataset.manual === "true"
+    ) {
+      return;
+    }
+
+    const startValue =
+      document.getElementById("startDate").value;
+
+    const endValue =
+      document.getElementById("endDate").value;
+
+    const startText =
+      formatDateForDisplay(startValue);
+
+    const endText =
+      formatDateForDisplay(endValue);
+
+    if (startText && endText) {
+
+      datesTextInput.value =
+        "Du " +
+        startText +
+        " au " +
+        endText;
+
+    } else if (startText) {
+
+      datesTextInput.value =
+        "À partir du " +
+        startText;
+
+    } else if (endText) {
+
+      datesTextInput.value =
+        "Jusqu'au " +
+        endText;
+
+    } else {
+
+      datesTextInput.value = "";
+    }
+  }
+
+  document
+    .getElementById("startDate")
+    .addEventListener(
+      "change",
+      updateDatesText
+    );
+
+  document
+    .getElementById("endDate")
+    .addEventListener(
+      "change",
+      updateDatesText
+    );
+
+  document
+    .getElementById("datesText")
+    .addEventListener(
+      "input",
+      event => {
+
+        event.target.dataset.manual =
+          event.target.value.trim()
+            ? "true"
+            : "false";
+      }
+    );
+
+  battleForm.addEventListener(
+    "submit",
+    async event => {
+
+      event.preventDefault();
+
+      if (!isValidShop()) {
         return;
       }
 
-      const startValue =
-        document.getElementById("startDate").value;
-
-      const endValue =
-        document.getElementById("endDate").value;
-
-      const startText =
-        formatDateForDisplay(startValue);
-
-      const endText =
-        formatDateForDisplay(endValue);
-
-      if (startText && endText) {
-        datesTextInput.value =
-          "Du " + startText + " au " + endText;
-      } else if (startText) {
-        datesTextInput.value =
-          "À partir du " + startText;
-      } else if (endText) {
-        datesTextInput.value =
-          "Jusqu'au " + endText;
-      } else {
-        datesTextInput.value = "";
-      }
-    }
-
-    document
-      .getElementById("startDate")
-      .addEventListener("change", updateDatesText);
-
-    document
-      .getElementById("endDate")
-      .addEventListener("change", updateDatesText);
-
-    document
-      .getElementById("datesText")
-      .addEventListener("input", event => {
-        event.target.dataset.manual =
-          event.target.value.trim() ? "true" : "false";
-      });
-
-    battleForm.addEventListener("submit", async event => {
-      event.preventDefault();
-
       if (activeBattle) {
+
         setMessage(
           formMessage,
-          "Une Battle est déjà active. Clôture-la d'abord.",
+          "Une Battle est déjà active dans " +
+          currentShop +
+          ".",
           "error"
         );
 
@@ -831,21 +1119,37 @@
       }
 
       const sideA =
-        document.getElementById("sideA").value.trim();
+        document
+          .getElementById("sideA")
+          .value
+          .trim();
 
       const sideB =
-        document.getElementById("sideB").value.trim();
+        document
+          .getElementById("sideB")
+          .value
+          .trim();
 
       const kpi =
-        document.getElementById("kpiInput").value.trim();
+        document
+          .getElementById("kpiInput")
+          .value
+          .trim();
 
       const objective =
-        document.getElementById("objective").value.trim();
+        document
+          .getElementById("objective")
+          .value
+          .trim();
 
       const datesText =
-        document.getElementById("datesText").value.trim();
+        document
+          .getElementById("datesText")
+          .value
+          .trim();
 
       if (!sideA || !sideB || !kpi) {
+
         setMessage(
           formMessage,
           "Complète les deux adversaires et le KPI.",
@@ -856,7 +1160,9 @@
       }
 
       createButton.disabled = true;
-      createButton.textContent = "Création en cours...";
+
+      createButton.textContent =
+        "Création en cours...";
 
       setMessage(
         formMessage,
@@ -871,25 +1177,30 @@
         dates_text: datesText,
         score_a: 0,
         score_b: 0,
-        status: "active"
+        status: "active",
+        shop: currentShop
       };
 
-      const { data, error } = await supabaseClient
-        .from("Battles")
-        .insert(newBattle)
-        .select()
-        .single();
+      const { data, error } =
+        await supabaseClient
+          .from("Battles")
+          .insert(newBattle)
+          .select()
+          .single();
 
-      createButton.textContent = "🚀 Lancer la Battle";
+      createButton.textContent =
+        "🚀 Lancer la Battle";
 
       if (error) {
-        console.error("Erreur de création :", error);
+
+        console.error(error);
 
         createButton.disabled = false;
 
         setMessage(
           formMessage,
-          "La Battle n'a pas pu être créée : " + error.message,
+          "La Battle n'a pas pu être créée : " +
+          error.message,
           "error"
         );
 
@@ -897,64 +1208,85 @@
       }
 
       activeBattle = data;
+
       showActiveBattle(data);
 
       battleForm.reset();
 
-      document.getElementById("datesText").dataset.manual =
-        "false";
+      document
+        .getElementById("datesText")
+        .dataset.manual = "false";
+
+      createButton.disabled = true;
 
       setMessage(
         formMessage,
-        "Battle lancée avec succès ✓",
+        "Battle lancée pour " +
+        currentShop +
+        " ✓",
         "success"
       );
 
       setMessage(
         activeMessage,
-        "La Battle est maintenant visible sur la page des vendeurs.",
+        "La Battle est maintenant visible par les vendeurs de " +
+        currentShop +
+        ".",
         "success"
       );
-    });
+    }
+  );
 
-    closeBattleButton.addEventListener("click", async () => {
+  closeBattleButton.addEventListener(
+    "click",
+    async () => {
+
       if (!activeBattle) {
         return;
       }
 
-      const confirmed = window.confirm(
-        "Veux-tu vraiment clôturer cette Battle ? Les scores seront conservés dans Supabase."
-      );
+      const confirmed =
+        window.confirm(
+          "Veux-tu vraiment clôturer la Battle de " +
+          currentShop +
+          " ?"
+        );
 
       if (!confirmed) {
         return;
       }
 
       closeBattleButton.disabled = true;
-      closeBattleButton.textContent = "Clôture en cours...";
 
-      setMessage(
-        activeMessage,
-        "Clôture de la Battle..."
-      );
+      closeBattleButton.textContent =
+        "Clôture en cours...";
 
-      const { error } = await supabaseClient
-        .from("Battles")
-        .update({
-          status: "closed"
-        })
-        .eq("id", activeBattle.id);
+      const { error } =
+        await supabaseClient
+          .from("Battles")
+          .update({
+            status: "closed"
+          })
+          .eq(
+            "id",
+            activeBattle.id
+          )
+          .eq(
+            "shop",
+            currentShop
+          );
 
       closeBattleButton.disabled = false;
+
       closeBattleButton.textContent =
         "🏁 Clôturer cette Battle";
 
       if (error) {
-        console.error("Erreur de clôture :", error);
 
         setMessage(
           activeMessage,
-          "La Battle n'a pas pu être clôturée : " + error.message,
+          "La Battle n'a pas pu être clôturée : " +
+          error.message,
           "error"
         );
 
@@ -962,141 +1294,97 @@
       }
 
       activeBattle = null;
+
       showActiveEmpty();
+
       createButton.disabled = false;
 
       setMessage(
         activeMessage,
-        "Battle clôturée. Tu peux maintenant en créer une nouvelle.",
+        "Battle clôturée. Tu peux en créer une nouvelle.",
         "success"
       );
 
-      setMessage(formMessage, "");
-    });
+      setMessage(
+        formMessage,
+        ""
+      );
+    }
+  );
 
-    function subscribeToRealtime() {
-      realtimeChannel = supabaseClient
-        .channel("sales-battle-manager")
-        .on(
-          "postgres_changes",
-          {
-            event: "*",
-            schema: "public",
-            table: "battles"
-          },
-          payload => {
-            if (payload.eventType === "DELETE") {
-              loadActiveBattle();
-              return;
-            }
+  async function refreshBattle() {
 
-            const changedBattle = payload.new;
-
-            if (
-              changedBattle &&
-              changedBattle.status === "active"
-            ) {
-              if (
-                !activeBattle ||
-                changedBattle.id === activeBattle.id
-              ) {
-                activeBattle = changedBattle;
-                showActiveBattle(changedBattle);
-                createButton.disabled = true;
-                return;
-              }
-            }
-
-            if (
-              activeBattle &&
-              changedBattle &&
-              changedBattle.id === activeBattle.id &&
-              changedBattle.status !== "active"
-            ) {
-              activeBattle = null;
-              showActiveEmpty();
-              createButton.disabled = false;
-              setMessage(formMessage, "");
-              return;
-            }
-
-            loadActiveBattle();
-          }
-        )
-        .subscribe(status => {
-          if (status === "CHANNEL_ERROR") {
-            console.error(
-              "Le canal Realtime Manager n'a pas pu se connecter."
-            );
-          }
-        });
+    if (!isValidShop()) {
+      return;
     }
 
-   window.addEventListener("DOMContentLoaded", async () => {
-  await loadActiveBattle();
-  subscribeToRealtime();
+    if (!activeBattle) {
 
-  // Actualise automatiquement la Battle toutes les 2 secondes
-  window.setInterval(async () => {
-    if (activeBattle) {
-      const { data, error } = await supabaseClient
+      await loadActiveBattle(false);
+      return;
+    }
+
+    const { data, error } =
+      await supabaseClient
         .from("Battles")
         .select("*")
-        .eq("id", activeBattle.id)
+        .eq(
+          "id",
+          activeBattle.id
+        )
+        .eq(
+          "shop",
+          currentShop
+        )
         .maybeSingle();
 
-      if (!error && data) {
-        activeBattle = data;
-
-        if (data.status === "active") {
-          showActiveBattle(data);
-        } else {
-          await loadActiveBattle();
-        }
-      }
+    if (error) {
+      return;
     }
-  }, 2000);
-});
 
-    window.addEventListener("beforeunload", () => {
-      if (realtimeChannel) {
-        supabaseClient.removeChannel(realtimeChannel);
-      }
-    });
-  </script>
-<script>
-  const MANAGER_PIN = "901088";
+    if (
+      !data ||
+      data.status !== "active"
+    ) {
 
-  const pinScreen = document.getElementById("pinScreen");
-  const pinForm = document.getElementById("pinForm");
-  const pinInput = document.getElementById("pinInput");
-  const pinError = document.getElementById("pinError");
+      activeBattle = null;
 
-  if (sessionStorage.getItem("salesBattleManagerUnlocked") === "yes") {
-    pinScreen.style.display = "none";
+      await loadActiveBattle(false);
+
+      return;
+    }
+
+    activeBattle = data;
+
+    showActiveBattle(data);
   }
 
-  pinForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+  window.addEventListener(
+    "DOMContentLoaded",
+    async () => {
 
-    if (pinInput.value === MANAGER_PIN) {
+      if (!configureShop()) {
+        return;
+      }
 
-      sessionStorage.setItem(
-        "salesBattleManagerUnlocked",
-        "yes"
+      if (
+        sessionStorage.getItem(
+          "salesBattleManagerUnlocked"
+        ) === "yes"
+      ) {
+        pinScreen.style.display = "none";
+      }
+
+      await loadActiveBattle();
+
+      window.setInterval(
+        refreshBattle,
+        2000
       );
-
-      pinScreen.style.display = "none";
-      pinError.textContent = "";
-
-    } else {
-
-      pinError.textContent = "Code PIN incorrect";
-
-      pinInput.value = "";
-      pinInput.focus();
     }
-  });
+  );
+
 </script>
+
 </body>
 </html>
