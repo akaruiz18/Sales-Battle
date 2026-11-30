@@ -186,7 +186,7 @@
       margin: auto;
       font-size: 17px;
       font-weight: 900;
-      box-shadow: 0 6px 16px rgba(92,45,145,0.28);
+      box-shadow: 0 6px 16px rgba(92, 45, 145, 0.28);
     }
 
     .loading,
@@ -230,6 +230,96 @@
     .connection-message.error {
       color: #b42318;
       font-weight: 700;
+    }
+
+    /* HISTORIQUE */
+
+    .history-section {
+      width: 100%;
+      max-width: 680px;
+      margin-top: 25px;
+      padding-top: 24px;
+      border-top: 2px solid #eee8f4;
+    }
+
+    .history-title {
+      color: #5c2d91;
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .history-item {
+      width: 100%;
+      background: #faf9fc;
+      border: 2px solid #eee8f4;
+      border-radius: 17px;
+      padding: 17px;
+    }
+
+    .history-kpi {
+      color: #5c2d91;
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .history-result {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .history-player {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 750;
+      color: #514a58;
+      background: white;
+      border: 2px solid #eee8f4;
+      overflow-wrap: anywhere;
+    }
+
+    .history-player.winner {
+      color: #137347;
+      background: #e8f7ee;
+      border-color: #74cf9a;
+      font-weight: 900;
+      box-shadow: 0 3px 10px rgba(22, 121, 74, 0.08);
+    }
+
+    .history-score {
+      min-width: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5c2d91;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .history-draw {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 50px;
+      background: #eeeaf2;
+      color: #645d69;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .bottom-actions {
@@ -303,6 +393,14 @@
         width: 100%;
         text-align: center;
       }
+
+      .history-result {
+        grid-template-columns: 1fr;
+      }
+
+      .history-score {
+        min-height: 35px;
+      }
     }
   </style>
 </head>
@@ -311,8 +409,12 @@
 
 <header>
   <div class="brand">Proximus</div>
+
   <h1>⚔️ SALES BATTLE</h1>
-  <div class="shop-name" id="shopName">-</div>
+
+  <div class="shop-name" id="shopName">
+    -
+  </div>
 </header>
 
 <main class="container">
@@ -320,23 +422,58 @@
   <section class="battle-card">
 
     <div id="loadingState" class="loading">
+
       <div class="state-icon">⚔️</div>
-      <h2>Chargement de la Battle</h2>
-      <p>Connexion au score en cours...</p>
+
+      <h2>
+        Chargement de la Battle
+      </h2>
+
+      <p>
+        Connexion au score en cours...
+      </p>
+
     </div>
 
     <div id="emptyState" class="empty-state" hidden>
+
       <div class="state-icon">🏁</div>
-      <h2>Aucune Battle en cours</h2>
+
+      <h2>
+        Aucune Battle en cours
+      </h2>
+
       <p id="emptyText">
         Aucune Battle n'est actuellement organisée dans ce shop.
       </p>
+
+      <div id="historySection" class="history-section" hidden>
+
+        <div class="history-title">
+          🏆 Les 3 dernières Battles
+        </div>
+
+        <div
+          id="historyList"
+          class="history-list">
+        </div>
+
+      </div>
+
     </div>
 
     <div id="errorState" class="error-state" hidden>
+
       <div class="state-icon">⚠️</div>
-      <h2>Impossible d'afficher la Battle</h2>
-      <p id="errorText">Une erreur est survenue.</p>
+
+      <h2>
+        Impossible d'afficher la Battle
+      </h2>
+
+      <p id="errorText">
+        Une erreur est survenue.
+      </p>
+
     </div>
 
     <div id="battleContent" hidden>
@@ -347,9 +484,17 @@
           ● BATTLE EN COURS
         </div>
 
-        <div class="kpi" id="kpi">-</div>
-        <div class="objective" id="objective">-</div>
-        <div class="dates" id="datesText">-</div>
+        <div class="kpi" id="kpi">
+          -
+        </div>
+
+        <div class="objective" id="objective">
+          -
+        </div>
+
+        <div class="dates" id="datesText">
+          -
+        </div>
 
       </div>
 
@@ -357,15 +502,24 @@
 
         <div class="competitor">
 
-          <div class="competitor-name" id="sideA">-</div>
+          <div
+            class="competitor-name"
+            id="sideA">
+            -
+          </div>
 
-          <div class="score" id="scoreA">0</div>
+          <div
+            class="score"
+            id="scoreA">
+            0
+          </div>
 
           <div class="buttons">
 
             <button
               type="button"
               class="minus score-button-a"
+              aria-label="Retirer un point au côté A"
               onclick="changeScore('A', -1)">
               −
             </button>
@@ -373,26 +527,39 @@
             <button
               type="button"
               class="plus score-button-a"
+              aria-label="Ajouter un point au côté A"
               onclick="changeScore('A', 1)">
               +1
             </button>
 
           </div>
+
         </div>
 
-        <div class="versus">VS</div>
+        <div class="versus">
+          VS
+        </div>
 
         <div class="competitor">
 
-          <div class="competitor-name" id="sideB">-</div>
+          <div
+            class="competitor-name"
+            id="sideB">
+            -
+          </div>
 
-          <div class="score" id="scoreB">0</div>
+          <div
+            class="score"
+            id="scoreB">
+            0
+          </div>
 
           <div class="buttons">
 
             <button
               type="button"
               class="minus score-button-b"
+              aria-label="Retirer un point au côté B"
               onclick="changeScore('B', -1)">
               −
             </button>
@@ -400,11 +567,13 @@
             <button
               type="button"
               class="plus score-button-b"
+              aria-label="Ajouter un point au côté B"
               onclick="changeScore('B', 1)">
               +1
             </button>
 
           </div>
+
         </div>
 
       </div>
@@ -422,10 +591,13 @@
   <div class="bottom-actions">
 
     <a class="nav-link" href="./">
-  ← Changer de shop
-</a>
+      ← Changer de shop
+    </a>
 
-    <a class="manager-link" id="managerLink" href="#">
+    <a
+      class="manager-link"
+      id="managerLink"
+      href="#">
       ⚙️ Manager
     </a>
 
@@ -468,7 +640,9 @@
   ];
 
   const params =
-    new URLSearchParams(window.location.search);
+    new URLSearchParams(
+      window.location.search
+    );
 
   const currentShop =
     params.get("shop");
@@ -476,129 +650,441 @@
   let activeBattle = null;
 
   const loadingState =
-    document.getElementById("loadingState");
+    document.getElementById(
+      "loadingState"
+    );
 
   const emptyState =
-    document.getElementById("emptyState");
+    document.getElementById(
+      "emptyState"
+    );
 
   const errorState =
-    document.getElementById("errorState");
+    document.getElementById(
+      "errorState"
+    );
 
   const battleContent =
-    document.getElementById("battleContent");
+    document.getElementById(
+      "battleContent"
+    );
 
   const connectionMessage =
-    document.getElementById("connectionMessage");
+    document.getElementById(
+      "connectionMessage"
+    );
 
-  function safeText(value, fallback = "") {
-    const text = String(value ?? "").trim();
+  const historySection =
+    document.getElementById(
+      "historySection"
+    );
+
+  const historyList =
+    document.getElementById(
+      "historyList"
+    );
+
+
+  function safeText(
+    value,
+    fallback = ""
+  ) {
+
+    const text =
+      String(value ?? "").trim();
+
     return text || fallback;
   }
 
+
   function validateShop() {
 
-    if (!currentShop || !ALLOWED_SHOPS.includes(currentShop)) {
+    if (
+      !currentShop ||
+      !ALLOWED_SHOPS.includes(currentShop)
+    ) {
 
       loadingState.hidden = true;
       emptyState.hidden = true;
       battleContent.hidden = true;
       errorState.hidden = false;
 
-      document.getElementById("errorText").textContent =
-        "Shop incorrect ou non sélectionné. Retourne à l'accueil et sélectionne ton shop.";
+      document
+        .getElementById("errorText")
+        .textContent =
+          "Shop incorrect ou non sélectionné. Retourne à l'accueil et sélectionne ton shop.";
 
-      document.getElementById("shopName").textContent =
-        "Shop non sélectionné";
+      document
+        .getElementById("shopName")
+        .textContent =
+          "Shop non sélectionné";
 
-      document.getElementById("managerLink").style.display =
-        "none";
+      document
+        .getElementById("managerLink")
+        .style.display =
+          "none";
 
       return false;
     }
 
-    document.getElementById("shopName").textContent =
-      currentShop;
+    document
+      .getElementById("shopName")
+      .textContent =
+        currentShop;
 
     document.title =
-      "Sales Battle - " + currentShop;
+      "Sales Battle - " +
+      currentShop;
 
-    document.getElementById("emptyText").textContent =
-      "Aucune Battle n'est actuellement organisée à " +
-      currentShop +
-      ".";
+    document
+      .getElementById("emptyText")
+      .textContent =
+        "Aucune Battle n'est actuellement organisée à " +
+        currentShop +
+        ".";
 
-    document.getElementById("managerLink").href =
-      "manager.html?shop=" +
-      encodeURIComponent(currentShop);
+    document
+      .getElementById("managerLink")
+      .href =
+        "manager.html?shop=" +
+        encodeURIComponent(
+          currentShop
+        );
 
     return true;
   }
 
+
   function showLoading() {
+
     loadingState.hidden = false;
     emptyState.hidden = true;
     errorState.hidden = true;
     battleContent.hidden = true;
   }
 
+
   function showEmpty() {
+
     loadingState.hidden = true;
     emptyState.hidden = false;
     errorState.hidden = true;
     battleContent.hidden = true;
   }
 
+
   function showError(message) {
+
     loadingState.hidden = true;
     emptyState.hidden = true;
     errorState.hidden = false;
     battleContent.hidden = true;
 
-    document.getElementById("errorText").textContent =
-      message;
+    document
+      .getElementById("errorText")
+      .textContent =
+        message;
   }
 
+
   function showBattle() {
+
     loadingState.hidden = true;
     emptyState.hidden = true;
     errorState.hidden = true;
     battleContent.hidden = false;
   }
 
+
   function displayBattle(battle) {
 
     activeBattle = battle;
 
-    document.getElementById("kpi").textContent =
-      safeText(battle.kpi, "Sales Battle");
+    document
+      .getElementById("kpi")
+      .textContent =
+        safeText(
+          battle.kpi,
+          "Sales Battle"
+        );
 
     const objective =
-      safeText(battle.objective);
+      safeText(
+        battle.objective
+      );
 
-    document.getElementById("objective").textContent =
-      objective
-        ? "🎯 Objectif : " + objective
-        : "";
+    document
+      .getElementById("objective")
+      .textContent =
+        objective
+          ? "🎯 Objectif : " +
+            objective
+          : "";
 
-    document.getElementById("datesText").textContent =
-      safeText(battle.dates_text);
+    document
+      .getElementById("datesText")
+      .textContent =
+        safeText(
+          battle.dates_text
+        );
 
-    document.getElementById("sideA").textContent =
-      safeText(battle.side_a, "Côté A");
+    document
+      .getElementById("sideA")
+      .textContent =
+        safeText(
+          battle.side_a,
+          "Côté A"
+        );
 
-    document.getElementById("sideB").textContent =
-      safeText(battle.side_b, "Côté B");
+    document
+      .getElementById("sideB")
+      .textContent =
+        safeText(
+          battle.side_b,
+          "Côté B"
+        );
 
-    document.getElementById("scoreA").textContent =
-      Number(battle.score_a) || 0;
+    document
+      .getElementById("scoreA")
+      .textContent =
+        Number(
+          battle.score_a
+        ) || 0;
 
-    document.getElementById("scoreB").textContent =
-      Number(battle.score_b) || 0;
+    document
+      .getElementById("scoreB")
+      .textContent =
+        Number(
+          battle.score_b
+        ) || 0;
 
     showBattle();
   }
 
-  async function loadActiveBattle(showLoader = true) {
+
+  async function loadBattleHistory() {
+
+    historyList.innerHTML = "";
+    historySection.hidden = true;
+
+    const { data, error } =
+      await supabaseClient
+        .from("Battles")
+        .select("*")
+        .eq(
+          "shop",
+          currentShop
+        )
+        .eq(
+          "status",
+          "closed"
+        )
+        .order(
+          "created_at",
+          {
+            ascending: false
+          }
+        )
+        .limit(3);
+
+    if (error) {
+
+      console.error(
+        "Erreur historique :",
+        error
+      );
+
+      return;
+    }
+
+    if (
+      !data ||
+      data.length === 0
+    ) {
+      return;
+    }
+
+    data.forEach(battle => {
+
+      const scoreA =
+        Number(
+          battle.score_a
+        ) || 0;
+
+      const scoreB =
+        Number(
+          battle.score_b
+        ) || 0;
+
+      const sideA =
+        safeText(
+          battle.side_a,
+          "Côté A"
+        );
+
+      const sideB =
+        safeText(
+          battle.side_b,
+          "Côté B"
+        );
+
+      const kpi =
+        safeText(
+          battle.kpi,
+          "Sales Battle"
+        );
+
+      const winnerA =
+        scoreA > scoreB;
+
+      const winnerB =
+        scoreB > scoreA;
+
+      const draw =
+        scoreA === scoreB;
+
+
+      const item =
+        document.createElement(
+          "div"
+        );
+
+      item.className =
+        "history-item";
+
+
+      const kpiElement =
+        document.createElement(
+          "div"
+        );
+
+      kpiElement.className =
+        "history-kpi";
+
+      kpiElement.textContent =
+        "🎯 " + kpi;
+
+
+      const result =
+        document.createElement(
+          "div"
+        );
+
+      result.className =
+        "history-result";
+
+
+      const playerA =
+        document.createElement(
+          "div"
+        );
+
+      playerA.className =
+        "history-player";
+
+      if (winnerA) {
+
+        playerA.classList.add(
+          "winner"
+        );
+      }
+
+      playerA.textContent =
+        (winnerA
+          ? "🏆 "
+          : "") +
+        sideA;
+
+
+      const score =
+        document.createElement(
+          "div"
+        );
+
+      score.className =
+        "history-score";
+
+      score.textContent =
+        scoreA +
+        " - " +
+        scoreB;
+
+
+      const playerB =
+        document.createElement(
+          "div"
+        );
+
+      playerB.className =
+        "history-player";
+
+      if (winnerB) {
+
+        playerB.classList.add(
+          "winner"
+        );
+      }
+
+      playerB.textContent =
+        (winnerB
+          ? "🏆 "
+          : "") +
+        sideB;
+
+
+      result.appendChild(
+        playerA
+      );
+
+      result.appendChild(
+        score
+      );
+
+      result.appendChild(
+        playerB
+      );
+
+
+      item.appendChild(
+        kpiElement
+      );
+
+      item.appendChild(
+        result
+      );
+
+
+      if (draw) {
+
+        const drawElement =
+          document.createElement(
+            "div"
+          );
+
+        drawElement.className =
+          "history-draw";
+
+        drawElement.textContent =
+          "🤝 Égalité";
+
+        item.appendChild(
+          drawElement
+        );
+      }
+
+
+      historyList.appendChild(
+        item
+      );
+    });
+
+    historySection.hidden = false;
+  }
+
+
+  async function loadActiveBattle(
+    showLoader = true
+  ) {
 
     if (!validateShop()) {
       return;
@@ -612,17 +1098,30 @@
       await supabaseClient
         .from("Battles")
         .select("*")
-        .eq("status", "active")
-        .eq("shop", currentShop)
-        .order("created_at", {
-          ascending: false
-        })
+        .eq(
+          "status",
+          "active"
+        )
+        .eq(
+          "shop",
+          currentShop
+        )
+        .order(
+          "created_at",
+          {
+            ascending: false
+          }
+        )
         .limit(1)
         .maybeSingle();
 
+
     if (error) {
 
-      console.error(error);
+      console.error(
+        "Erreur Battle :",
+        error
+      );
 
       showError(
         "La Battle n'a pas pu être chargée."
@@ -631,16 +1130,29 @@
       return;
     }
 
+
     if (!data) {
+
       activeBattle = null;
+
       showEmpty();
+
+      await loadBattleHistory();
+
       return;
     }
+
+
+    historySection.hidden = true;
 
     displayBattle(data);
   }
 
-  function disableSideButtons(side, disabled) {
+
+  function disableSideButtons(
+    side,
+    disabled
+  ) {
 
     const selector =
       side === "A"
@@ -648,13 +1160,21 @@
         : ".score-button-b";
 
     document
-      .querySelectorAll(selector)
+      .querySelectorAll(
+        selector
+      )
       .forEach(button => {
-        button.disabled = disabled;
+
+        button.disabled =
+          disabled;
       });
   }
 
-  function showMessage(message, isError = false) {
+
+  function showMessage(
+    message,
+    isError = false
+  ) {
 
     connectionMessage.textContent =
       message;
@@ -665,7 +1185,11 @@
     );
   }
 
-  async function changeScore(side, amount) {
+
+  async function changeScore(
+    side,
+    amount
+  ) {
 
     if (!activeBattle) {
       return;
@@ -677,7 +1201,11 @@
         : "score_b";
 
     const currentScore =
-      Number(activeBattle[scoreField]) || 0;
+      Number(
+        activeBattle[
+          scoreField
+        ]
+      ) || 0;
 
     const newScore =
       Math.max(
@@ -685,43 +1213,69 @@
         currentScore + amount
       );
 
-    if (newScore === currentScore) {
+    if (
+      newScore ===
+      currentScore
+    ) {
       return;
     }
 
-    disableSideButtons(side, true);
+    disableSideButtons(
+      side,
+      true
+    );
 
     showMessage(
       "Mise à jour du score..."
     );
 
+
     const changes = {
-      [scoreField]: newScore
+      newScore
     };
+
 
     const { data, error } =
       await supabaseClient
         .from("Battles")
         .update(changes)
-        .eq("id", activeBattle.id)
-        .eq("shop", currentShop)
+        .eq(
+          "id",
+          activeBattle.id
+        )
+        .eq(
+          "shop",
+          currentShop
+        )
         .select()
         .single();
 
-    disableSideButtons(side, false);
+
+    disableSideButtons(
+      side,
+      false
+    );
+
 
     if (error) {
 
-      console.error(error);
+      console.error(
+        "Erreur score :",
+        error
+      );
 
       showMessage(
         "Le score n'a pas pu être enregistré.",
         true
       );
 
-      await loadActiveBattle(false);
+      await loadActiveBattle(
+        false
+      );
+
       return;
     }
+
 
     displayBattle(data);
 
@@ -729,48 +1283,75 @@
       "Score enregistré ✓"
     );
 
-    window.setTimeout(() => {
 
-      if (
-        connectionMessage.textContent ===
-        "Score enregistré ✓"
-      ) {
-        showMessage("");
-      }
+    window.setTimeout(
+      () => {
 
-    }, 1200);
+        if (
+          connectionMessage
+            .textContent ===
+          "Score enregistré ✓"
+        ) {
+
+          showMessage("");
+        }
+
+      },
+      1200
+    );
   }
+
 
   async function refreshScore() {
 
     if (!activeBattle) {
 
-      await loadActiveBattle(false);
+      await loadActiveBattle(
+        false
+      );
+
       return;
     }
+
 
     const { data, error } =
       await supabaseClient
         .from("Battles")
         .select("*")
-        .eq("id", activeBattle.id)
-        .eq("shop", currentShop)
+        .eq(
+          "id",
+          activeBattle.id
+        )
+        .eq(
+          "shop",
+          currentShop
+        )
         .maybeSingle();
+
 
     if (error) {
       return;
     }
 
-    if (!data || data.status !== "active") {
+
+    if (
+      !data ||
+      data.status !== "active"
+    ) {
 
       activeBattle = null;
 
-      await loadActiveBattle(false);
+      await loadActiveBattle(
+        false
+      );
+
       return;
     }
 
+
     displayBattle(data);
   }
+
 
   window.addEventListener(
     "DOMContentLoaded",
