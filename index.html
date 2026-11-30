@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Sales Battle</title>
 
   <style>
@@ -50,6 +51,7 @@
       border-radius: 22px;
       padding: 28px;
       box-shadow: 0 10px 35px rgba(58, 31, 90, 0.12);
+      min-height: 430px;
     }
 
     .battle-info {
@@ -108,6 +110,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      overflow-wrap: anywhere;
     }
 
     .score {
@@ -132,10 +135,16 @@
       border-radius: 12px;
       height: 54px;
       transition: 0.15s;
+      touch-action: manipulation;
     }
 
     button:active {
       transform: scale(0.94);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.55;
     }
 
     .minus {
@@ -169,6 +178,55 @@
       box-shadow: 0 6px 16px rgba(92, 45, 145, 0.28);
     }
 
+    .loading,
+    .empty-state,
+    .error-state {
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      color: #5c2d91;
+    }
+
+    .loading-icon {
+      font-size: 42px;
+      animation: pulse 1.2s infinite;
+    }
+
+    .empty-icon,
+    .error-icon {
+      font-size: 48px;
+    }
+
+    .loading h2,
+    .empty-state h2,
+    .error-state h2 {
+      font-size: 23px;
+    }
+
+    .loading p,
+    .empty-state p,
+    .error-state p {
+      color: #77707e;
+      line-height: 1.5;
+    }
+
+    .connection-message {
+      min-height: 20px;
+      text-align: center;
+      margin-top: 18px;
+      color: #77707e;
+      font-size: 13px;
+    }
+
+    .connection-message.error {
+      color: #b42318;
+      font-weight: 700;
+    }
+
     .footer {
       text-align: center;
       margin-top: 22px;
@@ -176,8 +234,24 @@
       font-size: 12px;
     }
 
-    @media(max-width: 650px) {
+    @keyframes pulse {
+      0% {
+        opacity: 0.45;
+        transform: scale(0.95);
+      }
 
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+
+      100% {
+        opacity: 0.45;
+        transform: scale(0.95);
+      }
+    }
+
+    @media (max-width: 650px) {
       header {
         padding-bottom: 48px;
       }
@@ -207,118 +281,403 @@
         min-height: auto;
       }
     }
-
   </style>
 </head>
 
 <body>
 
-<header>
-  <div class="brand">Proximus</div>
-  <h1>⚔️ SALES BATTLE</h1>
-</header>
+  <header>
+    <div class="brand">Proximus</div>
+    <h1>⚔️ SALES BATTLE</h1>
+  </header>
 
-<div class="container">
+  <main class="container">
 
-  <div class="battle-card">
+    <section class="battle-card">
 
-    <div class="battle-info">
-
-      <div class="live">
-        ● BATTLE EN COURS
+      <div id="loadingState" class="loading">
+        <div class="loading-icon">⚔️</div>
+        <h2>Chargement de la Battle</h2>
+        <p>Connexion au score en cours...</p>
       </div>
 
-      <div class="kpi">
-        Postpaid
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon">🏁</div>
+        <h2>Aucune Battle en cours</h2>
+        <p>Une nouvelle Battle apparaîtra ici dès qu'elle sera lancée.</p>
       </div>
 
-      <div class="objective">
-        🎯 Objectif : 6 Postpaid
+      <div id="errorState" class="error-state" hidden>
+        <div class="error-icon">⚠️</div>
+        <h2>Connexion impossible</h2>
+        <p id="errorText">
+          Impossible de récupérer la Battle.
+        </p>
       </div>
 
-      <div class="dates">
-        Aujourd'hui et demain
+      <div id="battleContent" hidden>
+
+        <div class="battle-info">
+
+          <div class="live">
+            ● BATTLE EN COURS
+          </div>
+
+          <div class="kpi" id="kpi">
+            -
+          </div>
+
+          <div class="objective" id="objective">
+            -
+          </div>
+
+          <div class="dates" id="datesText">
+            -
+          </div>
+
+        </div>
+
+        <div class="battle">
+
+          <div class="competitor">
+
+            <div class="competitor-name" id="sideA">
+              -
+            </div>
+
+            <div class="score" id="scoreA">
+              0
+            </div>
+
+            <div class="buttons">
+              <button
+                type="button"
+                class="minus score-button-a"
+                aria-label="Retirer un point au côté A"
+                onclick="changeScore('A', -1)">
+                −
+              </button>
+
+              <button
+                type="button"
+                class="plus score-button-a"
+                aria-label="Ajouter un point au côté A"
+                onclick="changeScore('A', 1)">
+                +1
+              </button>
+            </div>
+
+          </div>
+
+          <div class="versus">
+            VS
+          </div>
+
+          <div class="competitor">
+
+            <div class="competitor-name" id="sideB">
+              -
+            </div>
+
+            <div class="score" id="scoreB">
+              0
+            </div>
+
+            <div class="buttons">
+              <button
+                type="button"
+                class="minus score-button-b"
+                aria-label="Retirer un point au côté B"
+                onclick="changeScore('B', -1)">
+                −
+              </button>
+
+              <button
+                type="button"
+                class="plus score-button-b"
+                aria-label="Ajouter un point au côté B"
+                onclick="changeScore('B', 1)">
+                +1
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div
+          id="connectionMessage"
+          class="connection-message"
+          aria-live="polite">
+        </div>
+
       </div>
 
+    </section>
+
+    <div class="footer">
+      Proximus Rive Gauche • Sales Battle
     </div>
 
-    <div class="battle">
+  </main>
 
-      <div class="competitor">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-        <div class="competitor-name">
-          Yves
-        </div>
+  <script>
+    const SUPABASE_URL =
+      "https://uifdzfvionyqpqasvubu.supabase.co";
 
-        <div class="score" id="scoreA">
-          1
-        </div>
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_tCPXtXUjCyFNV2dHnuKR3g_mOMr-Mms";
 
-        <div class="buttons">
-          <button class="minus" onclick="changeScore('A', -1)">−</button>
-          <button class="plus" onclick="changeScore('A', 1)">+1</button>
-        </div>
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
 
-      </div>
+    let activeBattle = null;
+    let realtimeChannel = null;
 
-      <div class="versus">
-        VS
-      </div>
+    const loadingState = document.getElementById("loadingState");
+    const emptyState = document.getElementById("emptyState");
+    const errorState = document.getElementById("errorState");
+    const battleContent = document.getElementById("battleContent");
+    const connectionMessage =
+      document.getElementById("connectionMessage");
 
-      <div class="competitor">
-
-        <div class="competitor-name">
-          Michaël
-        </div>
-
-        <div class="score" id="scoreB">
-          0
-        </div>
-
-        <div class="buttons">
-          <button class="minus" onclick="changeScore('B', -1)">−</button>
-          <button class="plus" onclick="changeScore('B', 1)">+1</button>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="footer">
-    Proximus Rive Gauche • Sales Battle
-  </div>
-
-</div>
-
-
-<script>
-
-  let scoreA = 1;
-  let scoreB = 0;
-
-  function changeScore(side, amount) {
-
-    if (side === "A") {
-
-      scoreA = Math.max(0, scoreA + amount);
-
-      document.getElementById("scoreA").innerText = scoreA;
-
+    function showLoading() {
+      loadingState.hidden = false;
+      emptyState.hidden = true;
+      errorState.hidden = true;
+      battleContent.hidden = true;
     }
 
-    if (side === "B") {
-
-      scoreB = Math.max(0, scoreB + amount);
-
-      document.getElementById("scoreB").innerText = scoreB;
-
+    function showEmpty() {
+      loadingState.hidden = true;
+      emptyState.hidden = false;
+      errorState.hidden = true;
+      battleContent.hidden = true;
     }
 
-  }
+    function showError(message) {
+      loadingState.hidden = true;
+      emptyState.hidden = true;
+      errorState.hidden = false;
+      battleContent.hidden = true;
 
-</script>
+      document.getElementById("errorText").textContent = message;
+    }
+
+    function showBattle() {
+      loadingState.hidden = true;
+      emptyState.hidden = true;
+      errorState.hidden = true;
+      battleContent.hidden = false;
+    }
+
+    function safeText(value, fallback = "") {
+      const text = String(value ?? "").trim();
+      return text || fallback;
+    }
+
+    function displayBattle(battle) {
+      activeBattle = battle;
+
+      document.getElementById("kpi").textContent =
+        safeText(battle.kpi, "Sales Battle");
+
+      const objectiveText = safeText(battle.objective);
+
+      document.getElementById("objective").textContent =
+        objectiveText ? "🎯 Objectif : " + objectiveText : "";
+
+      document.getElementById("datesText").textContent =
+        safeText(battle.dates_text);
+
+      document.getElementById("sideA").textContent =
+        safeText(battle.side_a, "Côté A");
+
+      document.getElementById("sideB").textContent =
+        safeText(battle.side_b, "Côté B");
+
+      document.getElementById("scoreA").textContent =
+        Number(battle.score_a) || 0;
+
+      document.getElementById("scoreB").textContent =
+        Number(battle.score_b) || 0;
+
+      showBattle();
+    }
+
+    async function loadActiveBattle(showLoader = true) {
+      if (showLoader) {
+        showLoading();
+      }
+
+      const { data, error } = await supabaseClient
+        .from("battles")
+        .select("*")
+        .eq("status", "active")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Erreur de chargement :", error);
+
+        showError(
+          "La Battle n'a pas pu être chargée. Vérifie la connexion et les autorisations Supabase."
+        );
+
+        return;
+      }
+
+      if (!data) {
+        activeBattle = null;
+        showEmpty();
+        return;
+      }
+
+      displayBattle(data);
+    }
+
+    function disableSideButtons(side, disabled) {
+      const selector =
+        side === "A"
+          ? ".score-button-a"
+          : ".score-button-b";
+
+      document.querySelectorAll(selector).forEach(button => {
+        button.disabled = disabled;
+      });
+    }
+
+    function showMessage(message, isError = false) {
+      connectionMessage.textContent = message;
+      connectionMessage.classList.toggle("error", isError);
+    }
+
+    async function changeScore(side, amount) {
+      if (!activeBattle) {
+        return;
+      }
+
+      const scoreField =
+        side === "A" ? "score_a" : "score_b";
+
+      const currentScore =
+        Number(activeBattle[scoreField]) || 0;
+
+      const newScore =
+        Math.max(0, currentScore + amount);
+
+      if (newScore === currentScore) {
+        return;
+      }
+
+      disableSideButtons(side, true);
+      showMessage("Mise à jour du score...");
+
+      const changes = {
+        newScore
+      };
+
+      const { data, error } = await supabaseClient
+        .from("battles")
+        .update(changes)
+        .eq("id", activeBattle.id)
+        .select()
+        .single();
+
+      disableSideButtons(side, false);
+
+      if (error) {
+        console.error("Erreur de mise à jour :", error);
+
+        showMessage(
+          "Le score n'a pas pu être enregistré. Réessaie.",
+          true
+        );
+
+        await loadActiveBattle(false);
+        return;
+      }
+
+      displayBattle(data);
+      showMessage("Score enregistré ✓");
+
+      window.setTimeout(() => {
+        if (connectionMessage.textContent === "Score enregistré ✓") {
+          showMessage("");
+        }
+      }, 1200);
+    }
+
+    function subscribeToRealtime() {
+      realtimeChannel = supabaseClient
+        .channel("sales-battle-live")
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "battles"
+          },
+          payload => {
+            if (payload.eventType === "DELETE") {
+              loadActiveBattle(false);
+              return;
+            }
+
+            const changedBattle = payload.new;
+
+            if (
+              changedBattle &&
+              changedBattle.status === "active"
+            ) {
+              if (
+                !activeBattle ||
+                changedBattle.id === activeBattle.id
+              ) {
+                displayBattle(changedBattle);
+                showMessage("Score actualisé en direct ✓");
+
+                window.setTimeout(() => {
+                  if (
+                    connectionMessage.textContent ===
+                    "Score actualisé en direct ✓"
+                  ) {
+                    showMessage("");
+                  }
+                }, 1000);
+
+                return;
+              }
+            }
+
+            loadActiveBattle(false);
+          }
+        )
+        .subscribe(status => {
+          if (status === "CHANNEL_ERROR") {
+            console.error(
+              "Le canal Realtime n'a pas pu être connecté."
+            );
+          }
+        });
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      await loadActiveBattle();
+      subscribeToRealtime();
+    });
+
+    window.addEventListener("beforeunload", () => {
+      if (realtimeChannel) {
+        supabaseClient.removeChannel(realtimeChannel);
+      }
+    });
+  </script>
 
 </body>
 </html>
