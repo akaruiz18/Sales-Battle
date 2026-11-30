@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Battle</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f3f8;
+      color: #25212c;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+      color: white;
+      padding: 22px 20px 55px;
+      text-align: center;
+    }
+
+    .brand {
+      font-size: 14px;
+      opacity: 0.8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      font-weight: 800;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: -32px auto 40px;
+      padding: 0 16px;
+    }
+
+    .battle-card {
+      background: white;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 10px 35px rgba(58, 31, 90, 0.12);
+    }
+
+    .battle-info {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .live {
+      display: inline-block;
+      background: #eee6f7;
+      color: #5c2d91;
+      padding: 7px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      color: #5c2d91;
+      font-size: 27px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .objective {
+      color: #55505e;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .dates {
+      color: #918a99;
+      font-size: 14px;
+    }
+
+    .battle {
+      display: grid;
+      grid-template-columns: 1fr 90px 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .competitor {
+      text-align: center;
+      background: #faf9fc;
+      border: 2px solid #eee8f4;
+      padding: 25px 16px;
+      border-radius: 18px;
+    }
+
+    .competitor-name {
+      font-size: 21px;
+      font-weight: 750;
+      min-height: 52px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .score {
+      font-size: 76px;
+      font-weight: 900;
+      color: #5c2d91;
+      line-height: 1;
+      margin: 18px 0;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-size: 24px;
+      font-weight: 800;
+      border-radius: 12px;
+      height: 54px;
+      transition: 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.94);
+    }
+
+    .minus {
+      width: 60px;
+      background: #eeeaf2;
+      color: #645d69;
+    }
+
+    .plus {
+      width: 105px;
+      background: #5c2d91;
+      color: white;
+    }
+
+    .plus:hover {
+      background: #7226b9;
+    }
+
+    .versus {
+      width: 66px;
+      height: 66px;
+      background: #5c2d91;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      font-size: 17px;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(92, 45, 145, 0.28);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      color: #9a94a0;
+      font-size: 12px;
+    }
+
+    @media(max-width: 650px) {
+
+      header {
+        padding-bottom: 48px;
+      }
+
+      header h1 {
+        font-size: 27px;
+      }
+
+      .battle-card {
+        padding: 22px 14px;
+      }
+
+      .battle {
+        grid-template-columns: 1fr;
+      }
+
+      .versus {
+        width: 54px;
+        height: 54px;
+      }
+
+      .score {
+        font-size: 65px;
+      }
+
+      .competitor-name {
+        min-height: auto;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">Proximus</div>
+  <h1>⚔️ SALES BATTLE</h1>
+</header>
+
+<div class="container">
+
+  <div class="battle-card">
+
+    <div class="battle-info">
+
+      <div class="live">
+        ● BATTLE EN COURS
+      </div>
+
+      <div class="kpi">
+        Postpaid
+      </div>
+
+      <div class="objective">
+        🎯 Objectif : 6 Postpaid
+      </div>
+
+      <div class="dates">
+        Aujourd'hui et demain
+      </div>
+
+    </div>
+
+    <div class="battle">
+
+      <div class="competitor">
+
+        <div class="competitor-name">
+          Yves
+        </div>
+
+        <div class="score" id="scoreA">
+          1
+        </div>
+
+        <div class="buttons">
+          <button class="minus" onclick="changeScore('A', -1)">−</button>
+          <button class="plus" onclick="changeScore('A', 1)">+1</button>
+        </div>
+
+      </div>
+
+      <div class="versus">
+        VS
+      </div>
+
+      <div class="competitor">
+
+        <div class="competitor-name">
+          Michaël
+        </div>
+
+        <div class="score" id="scoreB">
+          0
+        </div>
+
+        <div class="buttons">
+          <button class="minus" onclick="changeScore('B', -1)">−</button>
+          <button class="plus" onclick="changeScore('B', 1)">+1</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Proximus Rive Gauche • Sales Battle
+  </div>
+
+</div>
+
+
+<script>
+
+  let scoreA = 1;
+  let scoreB = 0;
+
+  function changeScore(side, amount) {
+
+    if (side === "A") {
+
+      scoreA = Math.max(0, scoreA + amount);
+
+      document.getElementById("scoreA").innerText = scoreA;
+
+    }
+
+    if (side === "B") {
+
+      scoreB = Math.max(0, scoreB + amount);
+
+      document.getElementById("scoreB").innerText = scoreB;
+
+    }
+
+  }
+
+</script>
+
+</body>
+</html>
