@@ -12,22 +12,19 @@
       margin: 0;
       padding: 0;
     }
-    [hidden] {
-  display: none !important;
-}
 
     body {
+      min-height: 100vh;
       font-family: Arial, Helvetica, sans-serif;
       background: #f5f3f8;
       color: #25212c;
-      min-height: 100vh;
     }
 
     header {
       background: linear-gradient(135deg, #5c2d91, #8a3ffc);
       color: white;
-      padding: 22px 20px 55px;
       text-align: center;
+      padding: 36px 20px 72px;
     }
 
     .brand {
@@ -35,253 +32,167 @@
       opacity: 0.8;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     header h1 {
-      font-size: 32px;
-      font-weight: 800;
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: 16px;
+      opacity: 0.9;
     }
 
     .container {
+      width: 100%;
       max-width: 900px;
-      margin: -32px auto 40px;
+      margin: -38px auto 40px;
       padding: 0 16px;
     }
 
-    .battle-card {
+    .main-card {
       background: white;
-      border-radius: 22px;
-      padding: 28px;
+      border-radius: 24px;
+      padding: 30px;
       box-shadow: 0 10px 35px rgba(58, 31, 90, 0.12);
-      min-height: 430px;
     }
 
-    .battle-info {
+    .intro {
       text-align: center;
       margin-bottom: 28px;
     }
 
-    .live {
-      display: inline-block;
-      background: #eee6f7;
-      color: #5c2d91;
-      padding: 7px 14px;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 14px;
+    .intro-icon {
+      font-size: 45px;
+      margin-bottom: 10px;
     }
 
-    .kpi {
+    .intro h2 {
       color: #5c2d91;
-      font-size: 27px;
-      font-weight: 800;
+      font-size: 25px;
       margin-bottom: 8px;
     }
 
-    .objective {
-      color: #55505e;
-      font-size: 16px;
-      margin-bottom: 5px;
-    }
-
-    .dates {
-      color: #918a99;
-      font-size: 14px;
-    }
-
-    .battle {
-      display: grid;
-      grid-template-columns: 1fr 90px 1fr;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .competitor {
-      text-align: center;
-      background: #faf9fc;
-      border: 2px solid #eee8f4;
-      padding: 25px 16px;
-      border-radius: 18px;
-    }
-
-    .competitor-name {
-      font-size: 21px;
-      font-weight: 750;
-      min-height: 52px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow-wrap: anywhere;
-    }
-
-    .score {
-      font-size: 76px;
-      font-weight: 900;
-      color: #5c2d91;
-      line-height: 1;
-      margin: 18px 0;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    button {
-      border: none;
-      cursor: pointer;
-      font-size: 24px;
-      font-weight: 800;
-      border-radius: 12px;
-      height: 54px;
-      transition: 0.15s;
-      touch-action: manipulation;
-    }
-
-    button:active {
-      transform: scale(0.94);
-    }
-
-    button:disabled {
-      cursor: wait;
-      opacity: 0.55;
-    }
-
-    .minus {
-      width: 60px;
-      background: #eeeaf2;
-      color: #645d69;
-    }
-
-    .plus {
-      width: 105px;
-      background: #5c2d91;
-      color: white;
-    }
-
-    .plus:hover {
-      background: #7226b9;
-    }
-
-    .versus {
-      width: 66px;
-      height: 66px;
-      background: #5c2d91;
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: auto;
-      font-size: 17px;
-      font-weight: 900;
-      box-shadow: 0 6px 16px rgba(92, 45, 145, 0.28);
-    }
-
-    .loading,
-    .empty-state,
-    .error-state {
-      min-height: 350px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-      color: #5c2d91;
-    }
-
-    .loading-icon {
-      font-size: 42px;
-      animation: pulse 1.2s infinite;
-    }
-
-    .empty-icon,
-    .error-icon {
-      font-size: 48px;
-    }
-
-    .loading h2,
-    .empty-state h2,
-    .error-state h2 {
-      font-size: 23px;
-    }
-
-    .loading p,
-    .empty-state p,
-    .error-state p {
+    .intro p {
       color: #77707e;
       line-height: 1.5;
     }
 
-    .connection-message {
-      min-height: 20px;
-      text-align: center;
-      margin-top: 18px;
-      color: #77707e;
-      font-size: 13px;
+    .shops {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
 
-    .connection-message.error {
-      color: #b42318;
-      font-weight: 700;
+    .shop {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      min-height: 78px;
+      padding: 16px 18px;
+
+      text-decoration: none;
+
+      color: #312a37;
+      background: #faf9fc;
+
+      border: 2px solid #eee8f4;
+      border-radius: 16px;
+
+      transition:
+        transform 0.15s,
+        border-color 0.15s,
+        background 0.15s,
+        box-shadow 0.15s;
+    }
+
+    .shop:hover {
+      transform: translateY(-2px);
+      border-color: #8a3ffc;
+      background: white;
+      box-shadow: 0 7px 18px rgba(92, 45, 145, 0.12);
+    }
+
+    .shop:active {
+      transform: scale(0.98);
+    }
+
+    .shop-icon {
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 13px;
+
+      background: #eee6f7;
+
+      font-size: 24px;
+    }
+
+    .shop-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shop-name {
+      color: #5c2d91;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .shop-action {
+      color: #99919e;
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .arrow {
+      color: #8a3ffc;
+      font-size: 22px;
+      font-weight: 800;
     }
 
     .footer {
       text-align: center;
-      margin-top: 22px;
       color: #9a94a0;
       font-size: 12px;
-    }
-
-    @keyframes pulse {
-      0% {
-        opacity: 0.45;
-        transform: scale(0.95);
-      }
-
-      50% {
-        opacity: 1;
-        transform: scale(1.05);
-      }
-
-      100% {
-        opacity: 0.45;
-        transform: scale(0.95);
-      }
+      margin-top: 24px;
     }
 
     @media (max-width: 650px) {
+
       header {
-        padding-bottom: 48px;
+        padding: 30px 18px 66px;
       }
 
       header h1 {
-        font-size: 27px;
+        font-size: 28px;
       }
 
-      .battle-card {
-        padding: 22px 14px;
+      .container {
+        margin-top: -34px;
       }
 
-      .battle {
+      .main-card {
+        padding: 22px 15px;
+      }
+
+      .shops {
         grid-template-columns: 1fr;
+        gap: 11px;
       }
 
-      .versus {
-        width: 54px;
-        height: 54px;
-      }
-
-      .score {
-        font-size: 65px;
-      }
-
-      .competitor-name {
-        min-height: auto;
+      .shop {
+        min-height: 72px;
       }
     }
   </style>
@@ -290,397 +201,272 @@
 <body>
 
   <header>
-    <div class="brand">Proximus</div>
-    <h1>⚔️ SALES BATTLE</h1>
+
+    <div class="brand">
+      Proximus
+    </div>
+
+    <h1>
+      ⚔️ SALES BATTLE
+    </h1>
+
+    <div class="subtitle">
+      Choisis ton shop et entre dans l'arène
+    </div>
+
   </header>
 
   <main class="container">
 
-    <section class="battle-card">
+    <section class="main-card">
 
-      <div id="loadingState" class="loading">
-        <div class="loading-icon">⚔️</div>
-        <h2>Chargement de la Battle</h2>
-        <p>Connexion au score en cours...</p>
-      </div>
+      <div class="intro">
 
-      <div id="emptyState" class="empty-state" hidden>
-        <div class="empty-icon">🏁</div>
-        <h2>Aucune Battle en cours</h2>
-        <p>Une nouvelle Battle apparaîtra ici dès qu'elle sera lancée.</p>
-      </div>
+        <div class="intro-icon">
+          🏪
+        </div>
 
-      <div id="errorState" class="error-state" hidden>
-        <div class="error-icon">⚠️</div>
-        <h2>Connexion impossible</h2>
-        <p id="errorText">
-          Impossible de récupérer la Battle.
+        <h2>
+          Sélectionne ton shop
+        </h2>
+
+        <p>
+          Accède à la Battle en cours dans ton shop.
         </p>
+
       </div>
 
-      <div id="battleContent" hidden>
+      <div class="shops">
 
-        <div class="battle-info">
+        <a
+          class="shop"
+          href="battle.html?shop=Charleroi%20Rive%20Gauche">
 
-          <div class="live">
-            ● BATTLE EN COURS
-          </div>
+          <div class="shop-icon">🏪</div>
 
-          <div class="kpi" id="kpi">
-            -
-          </div>
-
-          <div class="objective" id="objective">
-            -
-          </div>
-
-          <div class="dates" id="datesText">
-            -
-          </div>
-
-        </div>
-
-        <div class="battle">
-
-          <div class="competitor">
-
-            <div class="competitor-name" id="sideA">
-              -
+          <div class="shop-info">
+            <div class="shop-name">
+              Charleroi Rive Gauche
             </div>
 
-            <div class="score" id="scoreA">
-              0
+            <div class="shop-action">
+              Voir la Battle
             </div>
-
-            <div class="buttons">
-              <button
-                type="button"
-                class="minus score-button-a"
-                aria-label="Retirer un point au côté A"
-                onclick="changeScore('A', -1)">
-                −
-              </button>
-
-              <button
-                type="button"
-                class="plus score-button-a"
-                aria-label="Ajouter un point au côté A"
-                onclick="changeScore('A', 1)">
-                +1
-              </button>
-            </div>
-
           </div>
 
-          <div class="versus">
-            VS
+          <div class="arrow">›</div>
+
+        </a>
+
+        <a
+          class="shop"
+          href="battle.html?shop=Arlon">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+            <div class="shop-name">
+              Arlon
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
           </div>
 
-          <div class="competitor">
+          <div class="arrow">›</div>
 
-            <div class="competitor-name" id="sideB">
-              -
+        </a>
+
+        <a
+          class="shop"
+          href="battle.html?shop=Bastogne">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+            <div class="shop-name">
+              Bastogne
             </div>
 
-            <div class="score" id="scoreB">
-              0
+            <div class="shop-action">
+              Voir la Battle
             </div>
-
-            <div class="buttons">
-              <button
-                type="button"
-                class="minus score-button-b"
-                aria-label="Retirer un point au côté B"
-                onclick="changeScore('B', -1)">
-                −
-              </button>
-
-              <button
-                type="button"
-                class="plus score-button-b"
-                aria-label="Ajouter un point au côté B"
-                onclick="changeScore('B', 1)">
-                +1
-              </button>
-            </div>
-
           </div>
 
-        </div>
+          <div class="arrow">›</div>
 
-        <div
-          id="connectionMessage"
-          class="connection-message"
-          aria-live="polite">
-        </div>
+        </a>
+
+        <a
+          class="shop"
+          href="battle.html?shop=Chatelineau">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+            <div class="shop-name">
+              Chatelineau
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+        <a
+          class="shop"
+          href="battle.html?shop=Corbais">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+            <div class="shop-name">
+              Corbais
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+        <a
+          class="shop"
+          href="battle.html?shop=Dinant">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+            <div class="shop-name">
+              Dinant
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+        <a
+          class="shop"
+          href="battle.html?shop=Louvain-la-Neuve">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+            <div class="shop-name">
+              Louvain-la-Neuve
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+        <a
+          class="shop"
+          href="battle.html?shop=Marche-en-Famenne">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+            <div class="shop-name">
+              Marche-en-Famenne
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+        <a
+          class="shop"
+          href="battle.html?shop=Namur">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+            <div class="shop-name">
+              Namur
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+        <a
+          class="shop"
+          href="battle.html?shop=BelleFleur">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+            <div class="shop-name">
+              BelleFleur
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+        <a
+          class="shop"
+          href="battle.html?shop=Wavre">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+            <div class="shop-name">
+              Wavre
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
 
       </div>
 
     </section>
 
     <div class="footer">
-      Proximus Rive Gauche • Sales Battle
+      Proximus • Sales Battle District
     </div>
 
   </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <script>
-    const SUPABASE_URL =
-      "https://uifdzfvionyqpqasvubu.supabase.co";
-
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_tCPXtXUjCyFNV2dHnuKR3g_mOMr-Mms";
-
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
-
-    let activeBattle = null;
-    let realtimeChannel = null;
-
-    const loadingState = document.getElementById("loadingState");
-    const emptyState = document.getElementById("emptyState");
-    const errorState = document.getElementById("errorState");
-    const battleContent = document.getElementById("battleContent");
-    const connectionMessage =
-      document.getElementById("connectionMessage");
-
-    function showLoading() {
-      loadingState.hidden = false;
-      emptyState.hidden = true;
-      errorState.hidden = true;
-      battleContent.hidden = true;
-    }
-
-    function showEmpty() {
-      loadingState.hidden = true;
-      emptyState.hidden = false;
-      errorState.hidden = true;
-      battleContent.hidden = true;
-    }
-
-    function showError(message) {
-      loadingState.hidden = true;
-      emptyState.hidden = true;
-      errorState.hidden = false;
-      battleContent.hidden = true;
-
-      document.getElementById("errorText").textContent = message;
-    }
-
-    function showBattle() {
-      loadingState.hidden = true;
-      emptyState.hidden = true;
-      errorState.hidden = true;
-      battleContent.hidden = false;
-    }
-
-    function safeText(value, fallback = "") {
-      const text = String(value ?? "").trim();
-      return text || fallback;
-    }
-
-    function displayBattle(battle) {
-      activeBattle = battle;
-
-      document.getElementById("kpi").textContent =
-        safeText(battle.kpi, "Sales Battle");
-
-      const objectiveText = safeText(battle.objective);
-
-      document.getElementById("objective").textContent =
-        objectiveText ? "🎯 Objectif : " + objectiveText : "";
-
-      document.getElementById("datesText").textContent =
-        safeText(battle.dates_text);
-
-      document.getElementById("sideA").textContent =
-        safeText(battle.side_a, "Côté A");
-
-      document.getElementById("sideB").textContent =
-        safeText(battle.side_b, "Côté B");
-
-      document.getElementById("scoreA").textContent =
-        Number(battle.score_a) || 0;
-
-      document.getElementById("scoreB").textContent =
-        Number(battle.score_b) || 0;
-
-      showBattle();
-    }
-
-    async function loadActiveBattle(showLoader = true) {
-      if (showLoader) {
-        showLoading();
-      }
-
-      const { data, error } = await supabaseClient
-        .from("Battles")
-        .select("*")
-        .eq("status", "active")
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-
-      if (error) {
-        console.error("Erreur de chargement :", error);
-
-        showError(
-          "La Battle n'a pas pu être chargée. Vérifie la connexion et les autorisations Supabase."
-        );
-
-        return;
-      }
-
-      if (!data) {
-        activeBattle = null;
-        showEmpty();
-        return;
-      }
-
-      displayBattle(data);
-    }
-
-    function disableSideButtons(side, disabled) {
-      const selector =
-        side === "A"
-          ? ".score-button-a"
-          : ".score-button-b";
-
-      document.querySelectorAll(selector).forEach(button => {
-        button.disabled = disabled;
-      });
-    }
-
-    function showMessage(message, isError = false) {
-      connectionMessage.textContent = message;
-      connectionMessage.classList.toggle("error", isError);
-    }
-
-    async function changeScore(side, amount) {
-      if (!activeBattle) {
-        return;
-      }
-
-      const scoreField =
-        side === "A" ? "score_a" : "score_b";
-
-      const currentScore =
-        Number(activeBattle[scoreField]) || 0;
-
-      const newScore =
-        Math.max(0, currentScore + amount);
-
-      if (newScore === currentScore) {
-        return;
-      }
-
-      disableSideButtons(side, true);
-      showMessage("Mise à jour du score...");
-
-     const changes = {
-  [scoreField]: newScore
-};
-
-      const { data, error } = await supabaseClient
-        .from("Battles")
-        .update(changes)
-        .eq("id", activeBattle.id)
-        .select()
-        .single();
-
-      disableSideButtons(side, false);
-
-      if (error) {
-        console.error("Erreur de mise à jour :", error);
-
-        showMessage(
-          "Le score n'a pas pu être enregistré. Réessaie.",
-          true
-        );
-
-        await loadActiveBattle(false);
-        return;
-      }
-
-      displayBattle(data);
-      showMessage("Score enregistré ✓");
-
-      window.setTimeout(() => {
-        if (connectionMessage.textContent === "Score enregistré ✓") {
-          showMessage("");
-        }
-      }, 1200);
-    }
-
-    function subscribeToRealtime() {
-      realtimeChannel = supabaseClient
-        .channel("sales-battle-live")
-        .on(
-          "postgres_changes",
-          {
-            event: "*",
-            schema: "public",
-            table: "battles"
-          },
-          payload => {
-            if (payload.eventType === "DELETE") {
-              loadActiveBattle(false);
-              return;
-            }
-
-            const changedBattle = payload.new;
-
-            if (
-              changedBattle &&
-              changedBattle.status === "active"
-            ) {
-              if (
-                !activeBattle ||
-                changedBattle.id === activeBattle.id
-              ) {
-                displayBattle(changedBattle);
-                showMessage("Score actualisé en direct ✓");
-
-                window.setTimeout(() => {
-                  if (
-                    connectionMessage.textContent ===
-                    "Score actualisé en direct ✓"
-                  ) {
-                    showMessage("");
-                  }
-                }, 1000);
-
-                return;
-              }
-            }
-
-            loadActiveBattle(false);
-          }
-        )
-        .subscribe(status => {
-          if (status === "CHANNEL_ERROR") {
-            console.error(
-              "Le canal Realtime n'a pas pu être connecté."
-            );
-          }
-        });
-    }
-
-    window.addEventListener("DOMContentLoaded", async () => {
-      await loadActiveBattle();
-      subscribeToRealtime();
-    });
-
-    window.addEventListener("beforeunload", () => {
-      if (realtimeChannel) {
-        supabaseClient.removeChannel(realtimeChannel);
-      }
-    });
-  </script>
 
 </body>
 </html>
