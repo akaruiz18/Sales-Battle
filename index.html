@@ -518,7 +518,7 @@
       }
 
       const { data, error } = await supabaseClient
-        .from("battles")
+        .from("Battles")
         .select("*")
         .eq("status", "active")
         .order("created_at", { ascending: false })
@@ -586,7 +586,7 @@
       };
 
       const { data, error } = await supabaseClient
-        .from("battles")
+        .from("Battles")
         .update(changes)
         .eq("id", activeBattle.id)
         .select()
