@@ -938,10 +938,31 @@
         });
     }
 
-    window.addEventListener("DOMContentLoaded", async () => {
-      await loadActiveBattle();
-      subscribeToRealtime();
-    });
+   window.addEventListener("DOMContentLoaded", async () => {
+  await loadActiveBattle();
+  subscribeToRealtime();
+
+  // Actualise automatiquement la Battle toutes les 2 secondes
+  window.setInterval(async () => {
+    if (activeBattle) {
+      const { data, error } = await supabaseClient
+        .from("Battles")
+        .select("*")
+        .eq("id", activeBattle.id)
+        .maybeSingle();
+
+      if (!error && data) {
+        activeBattle = data;
+
+        if (data.status === "active") {
+          showActiveBattle(data);
+        } else {
+          await loadActiveBattle();
+        }
+      }
+    }
+  }, 2000);
+});
 
     window.addEventListener("beforeunload", () => {
       if (realtimeChannel) {
