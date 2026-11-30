@@ -1082,71 +1082,95 @@
   }
 
 
-  async function loadActiveBattle(
-    showLoader = true
-  ) {
+async function refreshScore() {
 
-    if (!validateShop()) {
-      return;
-    }
-
-    if (showLoader) {
-      showLoading();
-    }
+  /*
+    S'il n'y a aucune Battle active,
+    on vérifie simplement si une nouvelle Battle
+    vient d'être créée, sans toucher à l'historique affiché.
+  */
+  if (!activeBattle) {
 
     const { data, error } =
       await supabaseClient
         .from("Battles")
         .select("*")
-        .eq(
-          "status",
-          "active"
-        )
-        .eq(
-          "shop",
-          currentShop
-        )
-        .order(
-          "created_at",
-          {
-            ascending: false
-          }
-        )
+        .eq("status", "active")
+        .eq("shop", currentShop)
+        .order("created_at", {
+          ascending: false
+        })
         .limit(1)
         .maybeSingle();
 
-
     if (error) {
-
-      console.error(
-        "Erreur Battle :",
-        error
-      );
-
-      showError(
-        "La Battle n'a pas pu être chargée."
-      );
-
       return;
     }
 
-
+    /*
+      Toujours aucune Battle :
+      on ne touche absolument pas à l'écran.
+      L'historique reste donc parfaitement stable.
+    */
     if (!data) {
-
-      activeBattle = null;
-
-      showEmpty();
-
-      await loadBattleHistory();
-
       return;
     }
 
-
+    /*
+      Une nouvelle Battle vient d'être créée :
+      on masque l'historique et on affiche la Battle.
+    */
     historySection.hidden = true;
 
     displayBattle(data);
+
+    return;
   }
+
+
+  /*
+    S'il y a déjà une Battle active,
+    on continue à actualiser son score toutes les 2 secondes.
+  */
+  const { data, error } =
+    await supabaseClient
+      .from("Battles")
+      .select("*")
+      .eq("id", activeBattle.id)
+      .eq("shop", currentShop)
+      .maybeSingle();
+
+  if (error) {
+    return;
+  }
+
+
+  /*
+    La Battle vient d'être clôturée.
+    On charge alors une seule fois l'écran
+    "Aucune Battle" + l'historique mis à jour.
+  */
+  if (
+    !data ||
+    data.status !== "active"
+  ) {
+
+    activeBattle = null;
+
+    showEmpty();
+
+    await loadBattleHistory();
+
+    return;
+  }
+
+
+  /*
+    La Battle est toujours active :
+    actualisation normale du score.
+  */
+  displayBattle(data);
+}
 
 
   function disableSideButtons(
