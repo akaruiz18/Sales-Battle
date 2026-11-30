@@ -942,8 +942,8 @@
         le nom réel de la colonne est score_a ou score_b.
       */
       const changes = {
-        newScore
-      };
+  [scoreField]: newScore
+};
 
       const { data, error } = await supabaseClient
         .from("Battles")
