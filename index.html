@@ -581,9 +581,9 @@
       disableSideButtons(side, true);
       showMessage("Mise à jour du score...");
 
-      const changes = {
-        newScore
-      };
+     const changes = {
+  [scoreField]: newScore
+};
 
       const { data, error } = await supabaseClient
         .from("Battles")
