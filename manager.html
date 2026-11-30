@@ -3,12 +3,952 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Sales Battle - Manager</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f3f8;
+      color: #25212c;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+      color: white;
+      padding: 22px 20px 55px;
+      text-align: center;
+    }
+
+    .brand {
+      font-size: 14px;
+      opacity: 0.8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: -32px auto 40px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 10px 35px rgba(58, 31, 90, 0.12);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      color: #5c2d91;
+      font-size: 23px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-description {
+      color: #77707e;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #514a58;
+    }
+
+    input {
+      width: 100%;
+      height: 50px;
+      border: 2px solid #e8e1ee;
+      border-radius: 12px;
+      padding: 0 14px;
+      color: #25212c;
+      background: #fcfbfd;
+      font-size: 16px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #8a3ffc;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(138, 63, 252, 0.1);
+    }
+
+    .help {
+      color: #928a99;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 12px;
+      font-weight: 800;
+      transition: 0.15s;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.55;
+    }
+
+    .primary-button {
+      width: 100%;
+      min-height: 56px;
+      margin-top: 24px;
+      padding: 12px 20px;
+      background: #5c2d91;
+      color: white;
+      font-size: 17px;
+    }
+
+    .primary-button:hover {
+      background: #7226b9;
+    }
+
+    .danger-button {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 22px;
+      padding: 12px 20px;
+      background: #b42318;
+      color: white;
+      font-size: 16px;
+    }
+
+    .danger-button:hover {
+      background: #8f1b13;
+    }
+
+    .message {
+      min-height: 22px;
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .message.success {
+      color: #16794a;
+    }
+
+    .message.error {
+      color: #b42318;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 26px 10px;
+      color: #5c2d91;
+    }
+
+    .active-badge {
+      display: inline-block;
+      background: #eee6f7;
+      color: #5c2d91;
+      border-radius: 50px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .battle-kpi {
+      color: #5c2d91;
+      text-align: center;
+      font-size: 27px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .battle-objective,
+    .battle-dates {
+      text-align: center;
+      color: #696170;
+      margin-bottom: 8px;
+    }
+
+    .battle-dates {
+      color: #918a99;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .scoreboard {
+      display: grid;
+      grid-template-columns: 1fr 70px 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .side {
+      background: #faf9fc;
+      border: 2px solid #eee8f4;
+      border-radius: 18px;
+      padding: 22px 14px;
+      text-align: center;
+    }
+
+    .side-name {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+
+    .score {
+      color: #5c2d91;
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1;
+      margin-top: 15px;
+    }
+
+    .versus {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #5c2d91;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      margin: auto;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 25px 10px;
+      color: #77707e;
+    }
+
+    .empty-icon {
+      font-size: 44px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+      color: #5c2d91;
+      margin-bottom: 8px;
+    }
+
+    .warning {
+      background: #fff7e6;
+      border: 1px solid #f4d18c;
+      color: #72510b;
+      border-radius: 12px;
+      padding: 13px 15px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9a94a0;
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 650px) {
+      header h1 {
+        font-size: 25px;
+      }
+
+      .card {
+        padding: 22px 16px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full-width {
+        grid-column: auto;
+      }
+
+      .scoreboard {
+        grid-template-columns: 1fr;
+      }
+
+      .versus {
+        width: 52px;
+        height: 52px;
+      }
+
+      .score {
+        font-size: 58px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <h1>⚔️ Sales Battle - Manager</h1>
+  <header>
+    <div class="brand">Proximus</div>
+    <h1>⚙️ SALES BATTLE · MANAGER</h1>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2 class="section-title">Battle en cours</h2>
+
+      <div id="activeLoading" class="loading">
+        Chargement de la Battle...
+      </div>
+
+      <div id="activeEmpty" class="empty-state" hidden>
+        <div class="empty-icon">🏁</div>
+        <h3>Aucune Battle active</h3>
+        <p>Tu peux en créer une avec le formulaire ci-dessous.</p>
+      </div>
+
+      <div id="activeBattle" hidden>
+        <div style="text-align: center">
+          <div class="active-badge">● BATTLE EN COURS</div>
+        </div>
+
+        <div id="currentKpi" class="battle-kpi">-</div>
+        <div id="currentObjective" class="battle-objective">-</div>
+        <div id="currentDates" class="battle-dates">-</div>
+
+        <div class="scoreboard">
+          <div class="side">
+            <div id="currentSideA" class="side-name">-</div>
+            <div id="currentScoreA" class="score">0</div>
+          </div>
+
+          <div class="versus">VS</div>
+
+          <div class="side">
+            <div id="currentSideB" class="side-name">-</div>
+            <div id="currentScoreB" class="score">0</div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="closeBattleButton"
+          class="danger-button">
+          🏁 Clôturer cette Battle
+        </button>
+      </div>
+
+      <div
+        id="activeMessage"
+        class="message"
+        aria-live="polite">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Créer une nouvelle Battle</h2>
+
+      <p class="section-description">
+        Les noms restent entièrement libres. Tu peux indiquer un seul vendeur
+        ou écrire directement le nom d'une équipe.
+      </p>
+
+      <div class="warning">
+        Une seule Battle peut être active à la fois. Si une Battle est déjà
+        en cours, clôture-la avant d'en lancer une nouvelle.
+      </div>
+
+      <form id="battleForm">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="sideA">Vendeur ou équipe A</label>
+
+            <input
+              type="text"
+              id="sideA"
+              maxlength="100"
+              placeholder="Ex. Corentin & Stephano"
+              required>
+
+            <div class="help">
+              Tu peux indiquer un vendeur seul ou plusieurs vendeurs.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sideB">Vendeur ou équipe B</label>
+
+            <input
+              type="text"
+              id="sideB"
+              maxlength="100"
+              placeholder="Ex. Nicolas"
+              required>
+          </div>
+
+          <div class="field">
+            <label for="kpi">KPI de la Battle</label>
+
+            <input
+              type="text"
+              id="kpiInput"
+              maxlength="100"
+              placeholder="Ex. Accessoires"
+              required>
+          </div>
+
+          <div class="field">
+            <label for="objective">Objectif ou règle</label>
+
+            <input
+              type="text"
+              id="objective"
+              maxlength="200"
+              placeholder="Ex. Faire le plus gros volume">
+          </div>
+
+          <div class="field">
+            <label for="startDate">Début</label>
+
+            <input
+              type="datetime-local"
+              id="startDate">
+          </div>
+
+          <div class="field">
+            <label for="endDate">Fin</label>
+
+            <input
+              type="datetime-local"
+              id="endDate">
+          </div>
+
+          <div class="field full-width">
+            <label for="datesText">Texte de période affiché</label>
+
+            <input
+              type="text"
+              id="datesText"
+              maxlength="150"
+              placeholder="Se complète automatiquement avec les dates">
+
+            <div class="help">
+              Tu peux remplacer le texte automatique, par exemple :
+              « Vendredi 27 et samedi 28 novembre ».
+            </div>
+          </div>
+
+        </div>
+
+        <button
+          type="submit"
+          id="createButton"
+          class="primary-button">
+          🚀 Lancer la Battle
+        </button>
+
+        <div
+          id="formMessage"
+          class="message"
+          aria-live="polite">
+        </div>
+
+      </form>
+    </section>
+
+    <div class="footer">
+      Proximus Rive Gauche • Interface Manager
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL =
+      "https://uifdzfvionyqpqasvubu.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_tCPXtXUjCyFNV2dHnuKR3g_mOMr-Mms";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    let activeBattle = null;
+    let realtimeChannel = null;
+
+    const activeLoading =
+      document.getElementById("activeLoading");
+
+    const activeEmpty =
+      document.getElementById("activeEmpty");
+
+    const activeBattleBlock =
+      document.getElementById("activeBattle");
+
+    const activeMessage =
+      document.getElementById("activeMessage");
+
+    const formMessage =
+      document.getElementById("formMessage");
+
+    const battleForm =
+      document.getElementById("battleForm");
+
+    const createButton =
+      document.getElementById("createButton");
+
+    const closeBattleButton =
+      document.getElementById("closeBattleButton");
+
+    function safeText(value, fallback = "") {
+      const text = String(value ?? "").trim();
+      return text || fallback;
+    }
+
+    function setMessage(element, message, type = "") {
+      element.textContent = message;
+      element.className = "message";
+
+      if (type) {
+        element.classList.add(type);
+      }
+    }
+
+    function showActiveLoading() {
+      activeLoading.hidden = false;
+      activeEmpty.hidden = true;
+      activeBattleBlock.hidden = true;
+    }
+
+    function showActiveEmpty() {
+      activeLoading.hidden = true;
+      activeEmpty.hidden = false;
+      activeBattleBlock.hidden = true;
+    }
+
+    function showActiveBattle(battle) {
+      activeLoading.hidden = true;
+      activeEmpty.hidden = true;
+      activeBattleBlock.hidden = false;
+
+      document.getElementById("currentKpi").textContent =
+        safeText(battle.kpi, "Sales Battle");
+
+      const objective = safeText(battle.objective);
+
+      document.getElementById("currentObjective").textContent =
+        objective ? "🎯 " + objective : "";
+
+      document.getElementById("currentDates").textContent =
+        safeText(battle.dates_text);
+
+      document.getElementById("currentSideA").textContent =
+        safeText(battle.side_a, "Côté A");
+
+      document.getElementById("currentSideB").textContent =
+        safeText(battle.side_b, "Côté B");
+
+      document.getElementById("currentScoreA").textContent =
+        Number(battle.score_a) || 0;
+
+      document.getElementById("currentScoreB").textContent =
+        Number(battle.score_b) || 0;
+    }
+
+    async function loadActiveBattle() {
+      showActiveLoading();
+      setMessage(activeMessage, "");
+
+      const { data, error } = await supabaseClient
+        .from("Battles")
+        .select("*")
+        .eq("status", "active")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (error) {
+        console.error("Erreur de chargement :", error);
+
+        activeBattle = null;
+        showActiveEmpty();
+
+        setMessage(
+          activeMessage,
+          "Impossible de charger la Battle : " + error.message,
+          "error"
+        );
+
+        return;
+      }
+
+      if (!data) {
+        activeBattle = null;
+        showActiveEmpty();
+        createButton.disabled = false;
+        return;
+      }
+
+      activeBattle = data;
+      showActiveBattle(data);
+      createButton.disabled = true;
+
+      setMessage(
+        formMessage,
+        "Clôture la Battle actuelle avant d'en créer une autre.",
+        "error"
+      );
+    }
+
+    function formatDateForDisplay(value) {
+      if (!value) {
+        return "";
+      }
+
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) {
+        return "";
+      }
+
+      return new Intl.DateTimeFormat(
+        "fr-BE",
+        {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          hour: "2-digit",
+          minute: "2-digit"
+        }
+      ).format(date);
+    }
+
+    function updateDatesText() {
+      const datesTextInput =
+        document.getElementById("datesText");
+
+      if (datesTextInput.dataset.manual === "true") {
+        return;
+      }
+
+      const startValue =
+        document.getElementById("startDate").value;
+
+      const endValue =
+        document.getElementById("endDate").value;
+
+      const startText =
+        formatDateForDisplay(startValue);
+
+      const endText =
+        formatDateForDisplay(endValue);
+
+      if (startText && endText) {
+        datesTextInput.value =
+          "Du " + startText + " au " + endText;
+      } else if (startText) {
+        datesTextInput.value =
+          "À partir du " + startText;
+      } else if (endText) {
+        datesTextInput.value =
+          "Jusqu'au " + endText;
+      } else {
+        datesTextInput.value = "";
+      }
+    }
+
+    document
+      .getElementById("startDate")
+      .addEventListener("change", updateDatesText);
+
+    document
+      .getElementById("endDate")
+      .addEventListener("change", updateDatesText);
+
+    document
+      .getElementById("datesText")
+      .addEventListener("input", event => {
+        event.target.dataset.manual =
+          event.target.value.trim() ? "true" : "false";
+      });
+
+    battleForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (activeBattle) {
+        setMessage(
+          formMessage,
+          "Une Battle est déjà active. Clôture-la d'abord.",
+          "error"
+        );
+
+        return;
+      }
+
+      const sideA =
+        document.getElementById("sideA").value.trim();
+
+      const sideB =
+        document.getElementById("sideB").value.trim();
+
+      const kpi =
+        document.getElementById("kpiInput").value.trim();
+
+      const objective =
+        document.getElementById("objective").value.trim();
+
+      const datesText =
+        document.getElementById("datesText").value.trim();
+
+      if (!sideA || !sideB || !kpi) {
+        setMessage(
+          formMessage,
+          "Complète les deux adversaires et le KPI.",
+          "error"
+        );
+
+        return;
+      }
+
+      createButton.disabled = true;
+      createButton.textContent = "Création en cours...";
+
+      setMessage(
+        formMessage,
+        "Création de la Battle..."
+      );
+
+      const newBattle = {
+        side_a: sideA,
+        side_b: sideB,
+        kpi: kpi,
+        objective: objective,
+        dates_text: datesText,
+        score_a: 0,
+        score_b: 0,
+        status: "active"
+      };
+
+      const { data, error } = await supabaseClient
+        .from("Battles")
+        .insert(newBattle)
+        .select()
+        .single();
+
+      createButton.textContent = "🚀 Lancer la Battle";
+
+      if (error) {
+        console.error("Erreur de création :", error);
+
+        createButton.disabled = false;
+
+        setMessage(
+          formMessage,
+          "La Battle n'a pas pu être créée : " + error.message,
+          "error"
+        );
+
+        return;
+      }
+
+      activeBattle = data;
+      showActiveBattle(data);
+
+      battleForm.reset();
+
+      document.getElementById("datesText").dataset.manual =
+        "false";
+
+      setMessage(
+        formMessage,
+        "Battle lancée avec succès ✓",
+        "success"
+      );
+
+      setMessage(
+        activeMessage,
+        "La Battle est maintenant visible sur la page des vendeurs.",
+        "success"
+      );
+    });
+
+    closeBattleButton.addEventListener("click", async () => {
+      if (!activeBattle) {
+        return;
+      }
+
+      const confirmed = window.confirm(
+        "Veux-tu vraiment clôturer cette Battle ? Les scores seront conservés dans Supabase."
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      closeBattleButton.disabled = true;
+      closeBattleButton.textContent = "Clôture en cours...";
+
+      setMessage(
+        activeMessage,
+        "Clôture de la Battle..."
+      );
+
+      const { error } = await supabaseClient
+        .from("Battles")
+        .update({
+          status: "closed"
+        })
+        .eq("id", activeBattle.id);
+
+      closeBattleButton.disabled = false;
+      closeBattleButton.textContent =
+        "🏁 Clôturer cette Battle";
+
+      if (error) {
+        console.error("Erreur de clôture :", error);
+
+        setMessage(
+          activeMessage,
+          "La Battle n'a pas pu être clôturée : " + error.message,
+          "error"
+        );
+
+        return;
+      }
+
+      activeBattle = null;
+      showActiveEmpty();
+      createButton.disabled = false;
+
+      setMessage(
+        activeMessage,
+        "Battle clôturée. Tu peux maintenant en créer une nouvelle.",
+        "success"
+      );
+
+      setMessage(formMessage, "");
+    });
+
+    function subscribeToRealtime() {
+      realtimeChannel = supabaseClient
+        .channel("sales-battle-manager")
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "battles"
+          },
+          payload => {
+            if (payload.eventType === "DELETE") {
+              loadActiveBattle();
+              return;
+            }
+
+            const changedBattle = payload.new;
+
+            if (
+              changedBattle &&
+              changedBattle.status === "active"
+            ) {
+              if (
+                !activeBattle ||
+                changedBattle.id === activeBattle.id
+              ) {
+                activeBattle = changedBattle;
+                showActiveBattle(changedBattle);
+                createButton.disabled = true;
+                return;
+              }
+            }
+
+            if (
+              activeBattle &&
+              changedBattle &&
+              changedBattle.id === activeBattle.id &&
+              changedBattle.status !== "active"
+            ) {
+              activeBattle = null;
+              showActiveEmpty();
+              createButton.disabled = false;
+              setMessage(formMessage, "");
+              return;
+            }
+
+            loadActiveBattle();
+          }
+        )
+        .subscribe(status => {
+          if (status === "CHANNEL_ERROR") {
+            console.error(
+              "Le canal Realtime Manager n'a pas pu se connecter."
+            );
+          }
+        });
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      await loadActiveBattle();
+      subscribeToRealtime();
+    });
+
+    window.addEventListener("beforeunload", () => {
+      if (realtimeChannel) {
+        supabaseClient.removeChannel(realtimeChannel);
+      }
+    });
+  </script>
 
 </body>
 </html>
