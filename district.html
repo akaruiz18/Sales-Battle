@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Battle District</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f3f8;
+      color: #25212c;
+    }
+
+    header {
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+      color: white;
+      text-align: center;
+      padding: 30px 20px 65px;
+    }
+
+    .brand {
+      font-size: 13px;
+      opacity: 0.8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: -35px auto 40px;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 10px 35px rgba(58, 31, 90, 0.12);
+    }
+
+    .district-label {
+      text-align: center;
+      color: #8a3ffc;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .kpi {
+      text-align: center;
+      color: #5c2d91;
+      font-size: 27px;
+      font-weight: 900;
+    }
+
+    .objective {
+      text-align: center;
+      color: #817987;
+      font-size: 14px;
+      margin-top: 6px;
+      margin-bottom: 30px;
+    }
+
+    .battle {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .team {
+      text-align: center;
+      padding: 22px 14px;
+      border-radius: 18px;
+      background: #faf9fc;
+      border: 2px solid #eee8f4;
+    }
+
+    .team-icon {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .team-name {
+      color: #5c2d91;
+      font-size: 18px;
+      font-weight: 900;
+      min-height: 44px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score {
+      font-size: 58px;
+      line-height: 1;
+      font-weight: 900;
+      color: #25212c;
+      margin: 18px 0;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 900;
+    }
+
+    .score-button {
+      width: 62px;
+      height: 45px;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: transform 0.1s, opacity 0.1s;
+    }
+
+    .score-button:active {
+      transform: scale(0.95);
+    }
+
+    .plus {
+      background: #5c2d91;
+      color: white;
+    }
+
+    .minus {
+      background: #eee8f4;
+      color: #5c2d91;
+    }
+
+    .vs {
+      font-size: 20px;
+      font-weight: 900;
+      color: #aaa2af;
+    }
+
+    .info {
+      margin-top: 24px;
+      padding: 14px;
+      background: #f7f4fa;
+      border-radius: 13px;
+      text-align: center;
+      color: #77707e;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .navigation {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .nav-button {
+      flex: 1;
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .back {
+      color: #5c2d91;
+      background: #eee8f4;
+    }
+
+    .manager {
+      color: white;
+      background: #5c2d91;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9a94a0;
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 600px) {
+
+      header h1 {
+        font-size: 26px;
+      }
+
+      .card {
+        padding: 22px 13px;
+      }
+
+      .battle {
+        gap: 8px;
+        grid-template-columns: 1fr 34px 1fr;
+      }
+
+      .team {
+        padding: 17px 7px;
+      }
+
+      .team-icon {
+        font-size: 28px;
+      }
+
+      .team-name {
+        font-size: 14px;
+        min-height: 40px;
+      }
+
+      .score {
+        font-size: 48px;
+        margin: 15px 0;
+      }
+
+      .score-button {
+        width: 52px;
+        height: 42px;
+      }
+
+      .vs {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="brand">
+      Proximus • Sales Battle
+    </div>
+
+    <h1>
+      🏆 BATTLE DISTRICT
+    </h1>
+
+    <div class="subtitle">
+      Quand les shops entrent dans l'arène
+    </div>
+
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+
+      <div class="district-label">
+        Battle en cours
+      </div>
+
+      <!--
+        DONNEES DE TEST
+        Ces données seront ensuite récupérées depuis Supabase.
+      -->
+
+      <div class="kpi" id="kpi">
+        Postpaid
+      </div>
+
+      <div class="objective" id="objective">
+        Objectif : 20 ventes
+      </div>
+
+      <div class="battle">
+
+        <!-- SHOP 1 -->
+
+        <div class="team">
+
+          <div class="team-icon">
+            🏪
+          </div>
+
+          <div class="team-name" id="shop1Name">
+            Charleroi Rive Gauche
+          </div>
+
+          <div class="score" id="score1">
+            0
+          </div>
+
+          <div class="buttons">
+
+            <button
+              class="score-button minus"
+              type="button"
+              onclick="changeScore(1, -1)">
+              −1
+            </button>
+
+            <button
+              class="score-button plus"
+              type="button"
+              onclick="changeScore(1, 1)">
+              +1
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="vs">
+          VS
+        </div>
+
+        <!-- SHOP 2 -->
+
+        <div class="team">
+
+          <div class="team-icon">
+            🏪
+          </div>
+
+          <div class="team-name" id="shop2Name">
+            Namur
+          </div>
+
+          <div class="score" id="score2">
+            0
+          </div>
+
+          <div class="buttons">
+
+            <button
+              class="score-button minus"
+              type="button"
+              onclick="changeScore(2, -1)">
+              −1
+            </button>
+
+            <button
+              class="score-button plus"
+              type="button"
+              onclick="changeScore(2, 1)">
+              +1
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="info">
+        Chaque vente correspondant au KPI rapporte
+        <strong>+1 point</strong> au shop.<br>
+        Les résultats seront vérifiés avant validation du gagnant.
+      </div>
+
+      <div class="navigation">
+
+        <a
+          class="nav-button back"
+          href="index.html">
+          ← Changer de shop
+        </a>
+
+        <a
+          class="nav-button manager"
+          href="district-manager.html">
+          ⚙️ Manager
+        </a>
+
+      </div>
+
+    </section>
+
+    <div class="footer">
+      Proximus • Sales Battle District
+    </div>
+
+  </main>
+
+  <script>
+
+    /*
+      POUR L'INSTANT :
+      fonctionnement local uniquement.
+
+      A l'étape suivante, les scores seront
+      enregistrés et synchronisés avec Supabase.
+    */
+
+    let score1 = 0;
+    let score2 = 0;
+
+    function changeScore(team, value) {
+
+      if (team === 1) {
+
+        score1 += value;
+
+        if (score1 < 0) {
+          score1 = 0;
+        }
+
+        document.getElementById("score1").textContent = score1;
+
+      }
+
+      if (team === 2) {
+
+        score2 += value;
+
+        if (score2 < 0) {
+          score2 = 0;
+        }
+
+        document.getElementById("score2").textContent = score2;
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
