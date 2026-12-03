@@ -131,7 +131,6 @@
       justify-content: center;
 
       border-radius: 13px;
-
       background: #eee6f7;
 
       font-size: 24px;
@@ -161,12 +160,112 @@
       font-weight: 800;
     }
 
+
+    /* =========================
+       BATTLE DISTRICT
+       ========================= */
+
+    .district-section {
+      margin-top: 32px;
+      padding-top: 27px;
+      border-top: 2px solid #eee8f4;
+    }
+
+    .district-title {
+      text-align: center;
+      color: #5c2d91;
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .district-description {
+      text-align: center;
+      color: #77707e;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .district-battle {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      min-height: 88px;
+      padding: 18px 20px;
+
+      text-decoration: none;
+
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+      border-radius: 18px;
+      color: white;
+
+      box-shadow: 0 7px 20px rgba(92, 45, 145, 0.20);
+
+      transition:
+        transform 0.15s,
+        box-shadow 0.15s;
+    }
+
+    .district-battle:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(92, 45, 145, 0.28);
+    }
+
+    .district-battle:active {
+      transform: scale(0.99);
+    }
+
+    .district-icon {
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+
+      font-size: 28px;
+    }
+
+    .district-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .district-name {
+      color: white;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .district-action {
+      color: rgba(255,255,255,0.82);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .district-arrow {
+      color: white;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+
+    /* FOOTER */
+
     .footer {
       text-align: center;
       color: #9a94a0;
       font-size: 12px;
       margin-top: 24px;
     }
+
+
+    /* MOBILE */
 
     @media (max-width: 650px) {
 
@@ -194,7 +293,17 @@
       .shop {
         min-height: 72px;
       }
+
+      .district-battle {
+        min-height: 82px;
+        padding: 16px;
+      }
+
+      .district-name {
+        font-size: 18px;
+      }
     }
+
   </style>
 </head>
 
@@ -216,6 +325,7 @@
 
   </header>
 
+
   <main class="container">
 
     <section class="main-card">
@@ -236,7 +346,11 @@
 
       </div>
 
+
       <div class="shops">
+
+
+        <!-- CHARLEROI -->
 
         <a
           class="shop"
@@ -245,6 +359,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               Charleroi Rive Gauche
             </div>
@@ -252,11 +367,15 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
+
+
+        <!-- ARLON -->
 
         <a
           class="shop"
@@ -265,6 +384,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               Arlon
             </div>
@@ -272,11 +392,15 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
+
+
+        <!-- BASTOGNE -->
 
         <a
           class="shop"
@@ -285,6 +409,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               Bastogne
             </div>
@@ -292,11 +417,15 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
+
+
+        <!-- CHATELINEAU -->
 
         <a
           class="shop"
@@ -305,6 +434,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               Chatelineau
             </div>
@@ -312,11 +442,15 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
+
+
+        <!-- CORBAIS -->
 
         <a
           class="shop"
@@ -325,6 +459,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               Corbais
             </div>
@@ -332,11 +467,15 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
+
+
+        <!-- DINANT -->
 
         <a
           class="shop"
@@ -345,6 +484,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               Dinant
             </div>
@@ -352,11 +492,15 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
+
+
+        <!-- LOUVAIN-LA-NEUVE -->
 
         <a
           class="shop"
@@ -365,6 +509,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               Louvain-la-Neuve
             </div>
@@ -372,11 +517,15 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
+
+
+        <!-- MARCHE-EN-FAMENNE -->
 
         <a
           class="shop"
@@ -385,6 +534,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               Marche-en-Famenne
             </div>
@@ -392,11 +542,15 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
+
+
+        <!-- NAMUR -->
 
         <a
           class="shop"
@@ -405,6 +559,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               Namur
             </div>
@@ -412,11 +567,15 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
+
+
+        <!-- BELLEFLEUR -->
 
         <a
           class="shop"
@@ -425,6 +584,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               BelleFleur
             </div>
@@ -432,11 +592,15 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
+
+
+        <!-- WAVRE -->
 
         <a
           class="shop"
@@ -445,6 +609,7 @@
           <div class="shop-icon">🏪</div>
 
           <div class="shop-info">
+
             <div class="shop-name">
               Wavre
             </div>
@@ -452,35 +617,90 @@
             <div class="shop-action">
               Voir la Battle
             </div>
+
           </div>
 
           <div class="arrow">›</div>
 
         </a>
-        
+
+
+        <!-- FLYING -->
+
         <a
-  class="shop"
-  href="battle.html?shop=Flying">
+          class="shop"
+          href="battle.html?shop=Flying">
 
-  <div class="shop-icon">✈️</div>
+          <div class="shop-icon">✈️</div>
 
-  <div class="shop-info">
-    <div class="shop-name">
-      Flying
-    </div>
+          <div class="shop-info">
 
-    <div class="shop-action">
-      Voir la Battle
-    </div>
-  </div>
+            <div class="shop-name">
+              Flying
+            </div>
 
-  <div class="arrow">›</div>
+            <div class="shop-action">
+              Voir la Battle
+            </div>
 
-</a>
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
 
       </div>
 
+
+      <!-- =========================
+           BATTLE DISTRICT
+           ========================= -->
+
+      <div class="district-section">
+
+        <div class="district-title">
+          🏆 Battle District
+        </div>
+
+        <div class="district-description">
+          Quand les shops s'affrontent entre eux.
+        </div>
+
+
+        <a
+          class="district-battle"
+          href="district.html">
+
+          <div class="district-icon">
+            ⚔️
+          </div>
+
+
+          <div class="district-info">
+
+            <div class="district-name">
+              Battle District
+            </div>
+
+            <div class="district-action">
+              Shop VS Shop • Entrer dans l'arène
+            </div>
+
+          </div>
+
+
+          <div class="district-arrow">
+            ›
+          </div>
+
+        </a>
+
+      </div>
+
+
     </section>
+
 
     <div class="footer">
       Proximus • Sales Battle District
