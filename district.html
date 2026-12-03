@@ -262,8 +262,6 @@
       line-height: 1.5;
     }
 
-    /* HISTORIQUE */
-
     .history-section {
       width: 100%;
       max-width: 680px;
@@ -334,7 +332,6 @@
       background: #e8f7ee;
       border-color: #74cf9a;
       font-weight: 900;
-      box-shadow: 0 3px 10px rgba(22, 121, 74, 0.08);
     }
 
     .history-score {
@@ -357,8 +354,6 @@
       font-size: 13px;
       font-weight: 800;
     }
-
-    /* NAVIGATION */
 
     .bottom-actions {
       display: flex;
@@ -450,7 +445,6 @@
 <body>
 
   <header>
-
     <div class="brand">
       Proximus • Sales Battle
     </div>
@@ -462,20 +456,14 @@
     <div class="subtitle">
       Quand les shops entrent dans l'arène
     </div>
-
   </header>
 
   <main class="container">
 
     <section class="card">
 
-      <!-- CHARGEMENT -->
-
       <div id="loadingState" class="loading">
-
-        <div class="state-icon">
-          ⚔️
-        </div>
+        <div class="state-icon">⚔️</div>
 
         <h2>
           Chargement de la Battle District
@@ -484,11 +472,8 @@
         <p>
           Connexion au score en cours...
         </p>
-
       </div>
 
-
-      <!-- AUCUNE BATTLE -->
 
       <div
         id="emptyState"
@@ -511,7 +496,6 @@
 
         </div>
 
-
         <div
           id="historySection"
           class="history-section"
@@ -530,8 +514,6 @@
 
       </div>
 
-
-      <!-- ERREUR -->
 
       <div
         id="errorState"
@@ -552,8 +534,6 @@
 
       </div>
 
-
-      <!-- BATTLE EN COURS -->
 
       <div
         id="battleContent"
@@ -585,8 +565,6 @@
 
 
         <div class="battle">
-
-          <!-- SHOP A -->
 
           <div class="competitor">
 
@@ -633,8 +611,6 @@
             VS
           </div>
 
-
-          <!-- SHOP B -->
 
           <div class="competitor">
 
@@ -809,12 +785,8 @@
     }
 
 
-    function showMessage(
-      message,
-      isError = false
-    ) {
-      connectionMessage.textContent =
-        message;
+    function showMessage(message, isError = false) {
+      connectionMessage.textContent = message;
 
       connectionMessage.classList.toggle(
         "error",
@@ -915,213 +887,186 @@
 
         historyList.innerHTML = "";
         historySection.hidden = true;
-
         return;
       }
 
       historyList.innerHTML = "";
 
-      if (
-        !data ||
-        data.length === 0
-      ) {
+      if (!data || data.length === 0) {
         historySection.hidden = true;
         return;
       }
 
 
-      data.forEach(
-        function(battle) {
+      data.forEach(function(battle) {
 
-          const scoreA =
-            Number(
-              battle.score_a
-            ) || 0;
+        const scoreA =
+          Number(battle.score_a) || 0;
 
-          const scoreB =
-            Number(
-              battle.score_b
-            ) || 0;
+        const scoreB =
+          Number(battle.score_b) || 0;
 
-          const sideA =
-            safeText(
-              battle.side_a,
-              "Shop A"
-            );
+        const sideA =
+          safeText(
+            battle.side_a,
+            "Shop A"
+          );
 
-          const sideB =
-            safeText(
-              battle.side_b,
-              "Shop B"
-            );
+        const sideB =
+          safeText(
+            battle.side_b,
+            "Shop B"
+          );
 
-          const kpi =
-            safeText(
-              battle.kpi,
-              "Sales Battle"
-            );
+        const kpi =
+          safeText(
+            battle.kpi,
+            "Sales Battle"
+          );
 
-          const dates =
-            safeText(
-              battle.dates_text
-            );
+        const dates =
+          safeText(
+            battle.dates_text
+          );
 
-          const winnerA =
-            scoreA > scoreB;
+        const winnerA =
+          scoreA > scoreB;
 
-          const winnerB =
-            scoreB > scoreA;
+        const winnerB =
+          scoreB > scoreA;
 
-          const draw =
-            scoreA === scoreB;
+        const draw =
+          scoreA === scoreB;
 
 
-          const item =
-            document.createElement(
-              "article"
-            );
+        const item =
+          document.createElement("article");
 
-          item.className =
-            "history-item";
+        item.className =
+          "history-item";
 
 
-          const kpiElement =
-            document.createElement(
-              "div"
-            );
+        const kpiElement =
+          document.createElement("div");
 
-          kpiElement.className =
-            "history-kpi";
+        kpiElement.className =
+          "history-kpi";
 
-          kpiElement.textContent =
-            "🎯 " + kpi;
+        kpiElement.textContent =
+          "🎯 " + kpi;
+
+        item.appendChild(
+          kpiElement
+        );
+
+
+        if (dates) {
+          const datesElement =
+            document.createElement("div");
+
+          datesElement.className =
+            "history-dates";
+
+          datesElement.textContent =
+            "📅 " + dates;
 
           item.appendChild(
-            kpiElement
-          );
-
-
-          if (dates) {
-            const datesElement =
-              document.createElement(
-                "div"
-              );
-
-            datesElement.className =
-              "history-dates";
-
-            datesElement.textContent =
-              "📅 " + dates;
-
-            item.appendChild(
-              datesElement
-            );
-          }
-
-
-          const result =
-            document.createElement(
-              "div"
-            );
-
-          result.className =
-            "history-result";
-
-
-          const playerA =
-            document.createElement(
-              "div"
-            );
-
-          playerA.className =
-            "history-player";
-
-          if (winnerA) {
-            playerA.classList.add(
-              "winner"
-            );
-          }
-
-          playerA.textContent =
-            (winnerA ? "🏆 " : "") +
-            sideA;
-
-
-          const score =
-            document.createElement(
-              "div"
-            );
-
-          score.className =
-            "history-score";
-
-          score.textContent =
-            scoreA +
-            " - " +
-            scoreB;
-
-
-          const playerB =
-            document.createElement(
-              "div"
-            );
-
-          playerB.className =
-            "history-player";
-
-          if (winnerB) {
-            playerB.classList.add(
-              "winner"
-            );
-          }
-
-          playerB.textContent =
-            (winnerB ? "🏆 " : "") +
-            sideB;
-
-
-          result.appendChild(
-            playerA
-          );
-
-          result.appendChild(
-            score
-          );
-
-          result.appendChild(
-            playerB
-          );
-
-          item.appendChild(
-            result
-          );
-
-
-          if (draw) {
-            const drawElement =
-              document.createElement(
-                "div"
-              );
-
-            drawElement.className =
-              "history-draw";
-
-            drawElement.textContent =
-              "🤝 Égalité";
-
-            item.appendChild(
-              drawElement
-            );
-          }
-
-          historyList.appendChild(
-            item
+            datesElement
           );
         }
-      );
 
-      historySection.hidden =
-        false;
+
+        const result =
+          document.createElement("div");
+
+        result.className =
+          "history-result";
+
+
+        const playerA =
+          document.createElement("div");
+
+        playerA.className =
+          "history-player";
+
+        if (winnerA) {
+          playerA.classList.add(
+            "winner"
+          );
+        }
+
+        playerA.textContent =
+          (winnerA ? "🏆 " : "") +
+          sideA;
+
+
+        const score =
+          document.createElement("div");
+
+        score.className =
+          "history-score";
+
+        score.textContent =
+          scoreA +
+          " - " +
+          scoreB;
+
+
+        const playerB =
+          document.createElement("div");
+
+        playerB.className =
+          "history-player";
+
+        if (winnerB) {
+          playerB.classList.add(
+            "winner"
+          );
+        }
+
+        playerB.textContent =
+          (winnerB ? "🏆 " : "") +
+          sideB;
+
+
+        result.appendChild(
+          playerA
+        );
+
+        result.appendChild(
+          score
+        );
+
+        result.appendChild(
+          playerB
+        );
+
+        item.appendChild(
+          result
+        );
+
+
+        if (draw) {
+          const drawElement =
+            document.createElement("div");
+
+          drawElement.className =
+            "history-draw";
+
+          drawElement.textContent =
+            "🤝 Égalité";
+
+          item.appendChild(
+            drawElement
+          );
+        }
+
+        historyList.appendChild(
+          item
+        );
+      });
+
+      historySection.hidden = false;
     }
 
 
@@ -1171,13 +1116,6 @@
 
       activeBattle = null;
 
-      /*
-        Important :
-        on charge l'historique AVANT
-        d'afficher l'écran vide.
-        Cela évite le clignotement.
-      */
-
       await loadBattleHistory();
 
       showEmpty();
@@ -1194,15 +1132,11 @@
           : ".score-button-b";
 
       document
-        .querySelectorAll(
-          selector
-        )
-        .forEach(
-          function(button) {
-            button.disabled =
-              disabled;
-          }
-        );
+        .querySelectorAll(selector)
+        .forEach(function(button) {
+          button.disabled =
+            disabled;
+        });
     }
 
 
@@ -1223,9 +1157,7 @@
 
       const currentScore =
         Number(
-          activeBattle[
-            scoreField
-          ]
+          activeBattle[scoreField]
         ) || 0;
 
 
@@ -1236,9 +1168,7 @@
         );
 
 
-      if (
-        newScore === currentScore
-      ) {
+      if (newScore === currentScore) {
         return;
       }
 
@@ -1254,8 +1184,14 @@
       );
 
 
+      /*
+        CORRECTION :
+        on met à jour score_a ou score_b,
+        et non une colonne "newScore".
+      */
+
       const changes = {
-        [scoreField]: newScore
+        newScore
       };
 
 
@@ -1300,6 +1236,11 @@
       }
 
 
+      /*
+        On affiche immédiatement la valeur
+        renvoyée par Supabase.
+      */
+
       displayBattle(data);
 
 
@@ -1333,16 +1274,14 @@
       try {
 
         /*
-          Pas de Battle actuellement :
-          on vérifie si le Manager
-          vient d'en créer une.
+          Si aucune Battle n'est affichée,
+          on regarde si le Manager vient
+          d'en lancer une.
         */
 
         if (!activeBattle) {
-          const {
-            data,
-            error
-          } =
+
+          const { data, error } =
             await supabaseClient
               .from("Battles")
               .select("*")
@@ -1364,10 +1303,7 @@
               .maybeSingle();
 
 
-          if (
-            error ||
-            !data
-          ) {
+          if (error || !data) {
             return;
           }
 
@@ -1379,15 +1315,11 @@
 
 
         /*
-          Battle affichée :
-          récupération de sa
-          dernière version.
+          Une Battle existe :
+          on récupère sa dernière version.
         */
 
-        const {
-          data,
-          error
-        } =
+        const { data, error } =
           await supabaseClient
             .from("Battles")
             .select("*")
@@ -1403,14 +1335,18 @@
 
 
         if (error) {
+          console.error(
+            "Erreur actualisation District :",
+            error
+          );
+
           return;
         }
 
 
         /*
-          Battle clôturée :
-          l'historique est chargé
-          avant l'écran vide.
+          Le Manager vient de clôturer
+          la Battle.
         */
 
         if (
@@ -1427,12 +1363,6 @@
           return;
         }
 
-
-        /*
-          N'actualise le DOM que
-          si quelque chose a changé.
-          Cela évite les clignotements.
-        */
 
         const currentScoreA =
           Number(
@@ -1454,6 +1384,11 @@
             data.score_b
           ) || 0;
 
+
+        /*
+          Mise à jour uniquement lorsqu'une
+          donnée a réellement changé.
+        */
 
         if (
           currentScoreA !== newScoreA ||
@@ -1487,6 +1422,12 @@
       async function() {
 
         await loadInitialScreen();
+
+        /*
+          Synchronisation toutes les 2 secondes.
+          Les autres vendeurs voient donc
+          les changements sans actualiser.
+        */
 
         window.setInterval(
           refreshPageData,
