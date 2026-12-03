@@ -92,7 +92,7 @@
       margin-bottom: 18px;
     }
 
-    .shops-row {
+    .teams-row {
       display: grid;
       grid-template-columns: 1fr 40px 1fr;
       align-items: end;
@@ -121,8 +121,7 @@
       font-weight: 800;
     }
 
-    input,
-    select {
+    input {
       width: 100%;
       padding: 13px 14px;
       color: #312a37;
@@ -134,8 +133,7 @@
       font-size: 15px;
     }
 
-    input:focus,
-    select:focus {
+    input:focus {
       background: white;
       border-color: #8a3ffc;
     }
@@ -323,11 +321,11 @@
         padding: 22px 15px;
       }
 
-      .shops-row {
+      .teams-row {
         grid-template-columns: 1fr;
       }
 
-      .shops-row .vs {
+      .teams-row .vs {
         padding: 0;
       }
 
@@ -368,13 +366,19 @@
       <div id="pinScreen" class="pin-screen">
 
         <div class="screen-title">
-          <div class="screen-icon">🔐</div>
 
-          <h2>Accès Manager</h2>
+          <div class="screen-icon">
+            🔐
+          </div>
+
+          <h2>
+            Accès Manager
+          </h2>
 
           <p>
             Entre le code PIN pour gérer la Battle District.
           </p>
+
         </div>
 
         <input
@@ -421,68 +425,77 @@
         <div id="createSection" hidden>
 
           <div class="screen-title">
-            <div class="screen-icon">🏆</div>
 
-            <h2>Nouvelle Battle District</h2>
+            <div class="screen-icon">
+              🏆
+            </div>
+
+            <h2>
+              Nouvelle Battle District
+            </h2>
 
             <p>
-              Choisis deux shops et définis les paramètres de la Battle.
+              Compose librement les deux camps et définis les paramètres de la Battle.
             </p>
+
           </div>
 
-          <div class="shops-row">
+
+          <!-- CAMPS LIBRES -->
+
+          <div class="teams-row">
 
             <div class="field">
+
               <label for="shop1">
-                Shop 1
+                Shop / Équipe 1
               </label>
 
-              <select id="shop1">
-                <option value="">Sélectionner un shop</option>
-                <option value="Charleroi Rive Gauche">Charleroi Rive Gauche</option>
-                <option value="Arlon">Arlon</option>
-                <option value="Bastogne">Bastogne</option>
-                <option value="Chatelineau">Chatelineau</option>
-                <option value="Corbais">Corbais</option>
-                <option value="Dinant">Dinant</option>
-                <option value="Louvain-la-Neuve">Louvain-la-Neuve</option>
-                <option value="Marche-en-Famenne">Marche-en-Famenne</option>
-                <option value="Namur">Namur</option>
-                <option value="BelleFleur">BelleFleur</option>
-                <option value="Wavre">Wavre</option>
-                <option value="Flying">Flying</option>
-              </select>
+              <input
+                id="shop1"
+                type="text"
+                maxlength="150"
+                placeholder="Ex. Charleroi + Châtelineau"
+              >
+
+              <div class="help">
+                Un shop seul ou plusieurs shops.
+              </div>
+
             </div>
+
 
             <div class="vs">
               VS
             </div>
 
+
             <div class="field">
+
               <label for="shop2">
-                Shop 2
+                Shop / Équipe 2
               </label>
 
-              <select id="shop2">
-                <option value="">Sélectionner un shop</option>
-                <option value="Charleroi Rive Gauche">Charleroi Rive Gauche</option>
-                <option value="Arlon">Arlon</option>
-                <option value="Bastogne">Bastogne</option>
-                <option value="Chatelineau">Chatelineau</option>
-                <option value="Corbais">Corbais</option>
-                <option value="Dinant">Dinant</option>
-                <option value="Louvain-la-Neuve">Louvain-la-Neuve</option>
-                <option value="Marche-en-Famenne">Marche-en-Famenne</option>
-                <option value="Namur">Namur</option>
-                <option value="BelleFleur">BelleFleur</option>
-                <option value="Wavre">Wavre</option>
-                <option value="Flying">Flying</option>
-              </select>
+              <input
+                id="shop2"
+                type="text"
+                maxlength="150"
+                placeholder="Ex. Namur + Dinant"
+              >
+
+              <div class="help">
+                Le nom est totalement libre.
+              </div>
+
             </div>
 
           </div>
 
+
+          <!-- KPI -->
+
           <div class="field">
+
             <label for="kpiInput">
               KPI
             </label>
@@ -493,9 +506,14 @@
               maxlength="100"
               placeholder="Exemple : Postpaid, Fibre, Accessoires..."
             >
+
           </div>
 
+
+          <!-- OBJECTIF -->
+
           <div class="field">
+
             <label for="objectiveInput">
               Objectif
             </label>
@@ -504,17 +522,22 @@
               id="objectiveInput"
               type="text"
               maxlength="100"
-              placeholder="Exemple : 20 ventes ou 10 par shop"
+              placeholder="Exemple : 30 ventes ou 15 par équipe"
             >
 
             <div class="help">
-              L’objectif sera affiché tel quel dans la Battle.
+              L'objectif sera affiché tel quel dans la Battle.
             </div>
+
           </div>
+
+
+          <!-- DATES -->
 
           <div class="two-columns">
 
             <div class="field">
+
               <label for="startDate">
                 Date de début
               </label>
@@ -523,9 +546,11 @@
                 id="startDate"
                 type="date"
               >
+
             </div>
 
             <div class="field">
+
               <label for="endDate">
                 Date de fin
               </label>
@@ -534,9 +559,11 @@
                 id="endDate"
                 type="date"
               >
+
             </div>
 
           </div>
+
 
           <button
             id="createButton"
@@ -560,14 +587,21 @@
         <div id="activeSection" hidden>
 
           <div class="screen-title">
-            <div class="screen-icon">🏆</div>
 
-            <h2>Battle District en cours</h2>
+            <div class="screen-icon">
+              🏆
+            </div>
+
+            <h2>
+              Battle District en cours
+            </h2>
 
             <p>
-              Une Battle Shop VS Shop est actuellement active.
+              Une Battle est actuellement active.
             </p>
+
           </div>
+
 
           <div class="active-battle">
 
@@ -581,37 +615,53 @@
               -
             </div>
 
+
             <div class="active-opponents">
 
               <div class="active-side">
+
                 <div>
-                  <div id="activeSideA">-</div>
+
+                  <div id="activeSideA">
+                    -
+                  </div>
 
                   <div
                     id="activeScoreA"
                     class="active-score">
                     0
                   </div>
+
                 </div>
+
               </div>
+
 
               <div class="vs">
                 VS
               </div>
 
+
               <div class="active-side">
+
                 <div>
-                  <div id="activeSideB">-</div>
+
+                  <div id="activeSideB">
+                    -
+                  </div>
 
                   <div
                     id="activeScoreB"
                     class="active-score">
                     0
                   </div>
+
                 </div>
+
               </div>
 
             </div>
+
 
             <div
               id="activeDetails"
@@ -619,6 +669,7 @@
             </div>
 
           </div>
+
 
           <button
             id="closeButton"
@@ -636,6 +687,7 @@
 
         </div>
 
+
         <a
           class="back-link"
           href="district.html">
@@ -645,6 +697,7 @@
       </div>
 
     </section>
+
 
     <div class="footer">
       Proximus • Sales Battle District
@@ -662,9 +715,12 @@
     const SUPABASE_PUBLISHABLE_KEY =
       "sb_publishable_tCPXtXUjCyFNV2dHnuKR3g_mOMr-Mms";
 
-    const MANAGER_PIN = "901088";
+    const MANAGER_PIN =
+      "901088";
 
-    const DISTRICT_SHOP = "District";
+    const DISTRICT_SHOP =
+      "District";
+
 
     const supabaseClient =
       window.supabase.createClient(
@@ -672,20 +728,33 @@
         SUPABASE_PUBLISHABLE_KEY
       );
 
+
     let activeBattle = null;
 
 
-    function safeText(value, fallback = "") {
-      const text = String(value ?? "").trim();
+    function safeText(
+      value,
+      fallback = ""
+    ) {
+      const text =
+        String(value ?? "").trim();
+
       return text || fallback;
     }
 
 
-    function setMessage(elementId, text, type = "") {
+    function setMessage(
+      elementId,
+      text,
+      type = ""
+    ) {
       const element =
-        document.getElementById(elementId);
+        document.getElementById(
+          elementId
+        );
 
-      element.textContent = text;
+      element.textContent =
+        text;
 
       element.className =
         type
@@ -696,9 +765,12 @@
 
     function checkPin() {
       const pin =
-        document.getElementById("pinInput").value;
+        document.getElementById(
+          "pinInput"
+        ).value;
 
       if (pin !== MANAGER_PIN) {
+
         setMessage(
           "pinMessage",
           "Code PIN incorrect.",
@@ -708,17 +780,23 @@
         return;
       }
 
-      document.getElementById("pinScreen").hidden =
-        true;
 
-      document.getElementById("managerScreen").hidden =
-        false;
+      document.getElementById(
+        "pinScreen"
+      ).hidden = true;
+
+      document.getElementById(
+        "managerScreen"
+      ).hidden = false;
+
 
       loadManagerData();
     }
 
 
-    function formatDate(dateString) {
+    function formatDate(
+      dateString
+    ) {
       if (!dateString) {
         return "";
       }
@@ -740,22 +818,33 @@
     }
 
 
-    function buildDatesText(startDate, endDate) {
+    function buildDatesText(
+      startDate,
+      endDate
+    ) {
       const formattedStart =
         formatDate(startDate);
 
       const formattedEnd =
         formatDate(endDate);
 
+
       if (
         formattedStart &&
         formattedEnd &&
         startDate === endDate
       ) {
-        return "Le " + formattedStart;
+        return (
+          "Le " +
+          formattedStart
+        );
       }
 
-      if (formattedStart && formattedEnd) {
+
+      if (
+        formattedStart &&
+        formattedEnd
+      ) {
         return (
           "Du " +
           formattedStart +
@@ -764,13 +853,22 @@
         );
       }
 
+
       if (formattedStart) {
-        return "À partir du " + formattedStart;
+        return (
+          "À partir du " +
+          formattedStart
+        );
       }
 
+
       if (formattedEnd) {
-        return "Jusqu'au " + formattedEnd;
+        return (
+          "Jusqu'au " +
+          formattedEnd
+        );
       }
+
 
       return "";
     }
@@ -794,45 +892,77 @@
         ).padStart(2, "0");
 
       const todayValue =
-        year + "-" + month + "-" + day;
+        year +
+        "-" +
+        month +
+        "-" +
+        day;
 
-      document.getElementById("startDate").value =
+
+      document.getElementById(
+        "startDate"
+      ).value =
         todayValue;
 
-      document.getElementById("endDate").value =
+
+      document.getElementById(
+        "endDate"
+      ).value =
         todayValue;
 
-      document.getElementById("endDate").min =
+
+      document.getElementById(
+        "endDate"
+      ).min =
         todayValue;
     }
 
 
     async function loadManagerData() {
-      document.getElementById("createSection").hidden =
-        true;
+      document.getElementById(
+        "createSection"
+      ).hidden = true;
 
-      document.getElementById("activeSection").hidden =
-        true;
+      document.getElementById(
+        "activeSection"
+      ).hidden = true;
 
-      const { data, error } = await supabaseClient
-        .from("Battles")
-        .select("*")
-        .eq("shop", DISTRICT_SHOP)
-        .eq("status", "active")
-        .order("created_at", {
-          ascending: false
-        })
-        .limit(1)
-        .maybeSingle();
+
+      const {
+        data,
+        error
+      } =
+        await supabaseClient
+          .from("Battles")
+          .select("*")
+          .eq(
+            "shop",
+            DISTRICT_SHOP
+          )
+          .eq(
+            "status",
+            "active"
+          )
+          .order(
+            "created_at",
+            {
+              ascending: false
+            }
+          )
+          .limit(1)
+          .maybeSingle();
+
 
       if (error) {
+
         console.error(
           "Erreur de chargement :",
           error
         );
 
-        document.getElementById("createSection").hidden =
-          false;
+        document.getElementById(
+          "createSection"
+        ).hidden = false;
 
         setDefaultDates();
 
@@ -845,92 +975,175 @@
         return;
       }
 
+
       if (data) {
-        showActiveBattle(data);
+        showActiveBattle(
+          data
+        );
+
         return;
       }
 
+
       activeBattle = null;
 
-      document.getElementById("activeSection").hidden =
-        true;
+      document.getElementById(
+        "activeSection"
+      ).hidden = true;
 
-      document.getElementById("createSection").hidden =
-        false;
+      document.getElementById(
+        "createSection"
+      ).hidden = false;
 
       setDefaultDates();
     }
 
 
-    function showActiveBattle(battle) {
-      activeBattle = battle;
+    function showActiveBattle(
+      battle
+    ) {
+      activeBattle =
+        battle;
 
-      document.getElementById("createSection").hidden =
-        true;
+      document.getElementById(
+        "createSection"
+      ).hidden = true;
 
-      document.getElementById("activeSection").hidden =
-        false;
+      document.getElementById(
+        "activeSection"
+      ).hidden = false;
 
-      document.getElementById("activeKpi").textContent =
-        safeText(battle.kpi, "Sales Battle");
 
-      document.getElementById("activeSideA").textContent =
-        safeText(battle.side_a, "Shop 1");
+      document.getElementById(
+        "activeKpi"
+      ).textContent =
+        safeText(
+          battle.kpi,
+          "Sales Battle"
+        );
 
-      document.getElementById("activeSideB").textContent =
-        safeText(battle.side_b, "Shop 2");
 
-      document.getElementById("activeScoreA").textContent =
-        Number(battle.score_a) || 0;
+      document.getElementById(
+        "activeSideA"
+      ).textContent =
+        safeText(
+          battle.side_a,
+          "Équipe 1"
+        );
 
-      document.getElementById("activeScoreB").textContent =
-        Number(battle.score_b) || 0;
+
+      document.getElementById(
+        "activeSideB"
+      ).textContent =
+        safeText(
+          battle.side_b,
+          "Équipe 2"
+        );
+
+
+      document.getElementById(
+        "activeScoreA"
+      ).textContent =
+        Number(
+          battle.score_a
+        ) || 0;
+
+
+      document.getElementById(
+        "activeScoreB"
+      ).textContent =
+        Number(
+          battle.score_b
+        ) || 0;
+
 
       const details = [];
 
-      if (safeText(battle.objective)) {
+
+      if (
+        safeText(
+          battle.objective
+        )
+      ) {
         details.push(
           "🎯 Objectif : " +
-          safeText(battle.objective)
+          safeText(
+            battle.objective
+          )
         );
       }
 
-      if (safeText(battle.dates_text)) {
+
+      if (
+        safeText(
+          battle.dates_text
+        )
+      ) {
         details.push(
           "📅 " +
-          safeText(battle.dates_text)
+          safeText(
+            battle.dates_text
+          )
         );
       }
 
-      document.getElementById("activeDetails").innerHTML =
+
+      document.getElementById(
+        "activeDetails"
+      ).innerHTML =
         details.join("<br>");
     }
 
 
     async function createBattle() {
+
       const shop1 =
-        document.getElementById("shop1").value;
+        document
+          .getElementById(
+            "shop1"
+          )
+          .value
+          .trim();
+
 
       const shop2 =
-        document.getElementById("shop2").value;
+        document
+          .getElementById(
+            "shop2"
+          )
+          .value
+          .trim();
+
 
       const kpi =
         document
-          .getElementById("kpiInput")
+          .getElementById(
+            "kpiInput"
+          )
           .value
           .trim();
+
 
       const objective =
         document
-          .getElementById("objectiveInput")
+          .getElementById(
+            "objectiveInput"
+          )
           .value
           .trim();
 
+
       const startDate =
-        document.getElementById("startDate").value;
+        document.getElementById(
+          "startDate"
+        ).value;
+
 
       const endDate =
-        document.getElementById("endDate").value;
+        document.getElementById(
+          "endDate"
+        ).value;
+
 
       if (
         !shop1 ||
@@ -940,6 +1153,7 @@
         !startDate ||
         !endDate
       ) {
+
         setMessage(
           "createMessage",
           "Remplis tous les champs avant de lancer la Battle.",
@@ -949,17 +1163,27 @@
         return;
       }
 
-      if (shop1 === shop2) {
+
+      if (
+        shop1.toLowerCase() ===
+        shop2.toLowerCase()
+      ) {
+
         setMessage(
           "createMessage",
-          "Choisis deux shops différents.",
+          "Les deux camps doivent être différents.",
           "error"
         );
 
         return;
       }
 
-      if (endDate < startDate) {
+
+      if (
+        endDate <
+        startDate
+      ) {
+
         setMessage(
           "createMessage",
           "La date de fin ne peut pas être antérieure à la date de début.",
@@ -969,10 +1193,15 @@
         return;
       }
 
-      const createButton =
-        document.getElementById("createButton");
 
-      createButton.disabled = true;
+      const createButton =
+        document.getElementById(
+          "createButton"
+        );
+
+      createButton.disabled =
+        true;
+
 
       setMessage(
         "createMessage",
@@ -980,19 +1209,30 @@
         "info"
       );
 
+
       const {
         data: existingBattle,
         error: checkError
-      } = await supabaseClient
-        .from("Battles")
-        .select("id")
-        .eq("shop", DISTRICT_SHOP)
-        .eq("status", "active")
-        .limit(1)
-        .maybeSingle();
+      } =
+        await supabaseClient
+          .from("Battles")
+          .select("id")
+          .eq(
+            "shop",
+            DISTRICT_SHOP
+          )
+          .eq(
+            "status",
+            "active"
+          )
+          .limit(1)
+          .maybeSingle();
+
 
       if (checkError) {
-        createButton.disabled = false;
+
+        createButton.disabled =
+          false;
 
         setMessage(
           "createMessage",
@@ -1003,8 +1243,11 @@
         return;
       }
 
+
       if (existingBattle) {
-        createButton.disabled = false;
+
+        createButton.disabled =
+          false;
 
         setMessage(
           "createMessage",
@@ -1013,14 +1256,26 @@
         );
 
         await loadManagerData();
+
         return;
       }
+
 
       const datesText =
         buildDatesText(
           startDate,
           endDate
         );
+
+
+      /*
+        Les noms saisis sont enregistrés librement
+        dans side_a et side_b.
+
+        Exemple :
+        side_a = "Charleroi + Châtelineau"
+        side_b = "Namur + Dinant"
+      */
 
       const newBattle = {
         shop: DISTRICT_SHOP,
@@ -1034,15 +1289,26 @@
         dates_text: datesText
       };
 
-      const { data, error } = await supabaseClient
-        .from("Battles")
-        .insert(newBattle)
-        .select()
-        .single();
 
-      createButton.disabled = false;
+      const {
+        data,
+        error
+      } =
+        await supabaseClient
+          .from("Battles")
+          .insert(
+            newBattle
+          )
+          .select()
+          .single();
+
+
+      createButton.disabled =
+        false;
+
 
       if (error) {
+
         console.error(
           "Erreur de création :",
           error
@@ -1050,12 +1316,13 @@
 
         setMessage(
           "createMessage",
-          "La Battle District n'a pas pu être créée. Vérifie les droits Supabase.",
+          "La Battle District n'a pas pu être créée.",
           "error"
         );
 
         return;
       }
+
 
       setMessage(
         "createMessage",
@@ -1063,9 +1330,12 @@
         "success"
       );
 
+
       window.setTimeout(
         function() {
-          showActiveBattle(data);
+          showActiveBattle(
+            data
+          );
         },
         700
       );
@@ -1073,27 +1343,37 @@
 
 
     async function closeBattle() {
+
       if (!activeBattle) {
         return;
       }
 
+
       const sideA =
         safeText(
           activeBattle.side_a,
-          "Shop 1"
+          "Équipe 1"
         );
+
 
       const sideB =
         safeText(
           activeBattle.side_b,
-          "Shop 2"
+          "Équipe 2"
         );
 
+
       const scoreA =
-        Number(activeBattle.score_a) || 0;
+        Number(
+          activeBattle.score_a
+        ) || 0;
+
 
       const scoreB =
-        Number(activeBattle.score_b) || 0;
+        Number(
+          activeBattle.score_b
+        ) || 0;
+
 
       const confirmed =
         window.confirm(
@@ -1107,14 +1387,20 @@
           scoreB
         );
 
+
       if (!confirmed) {
         return;
       }
 
-      const closeButton =
-        document.getElementById("closeButton");
 
-      closeButton.disabled = true;
+      const closeButton =
+        document.getElementById(
+          "closeButton"
+        );
+
+      closeButton.disabled =
+        true;
+
 
       setMessage(
         "activeMessage",
@@ -1122,18 +1408,35 @@
         "info"
       );
 
-      const { error } = await supabaseClient
-        .from("Battles")
-        .update({
-          status: "closed"
-        })
-        .eq("id", activeBattle.id)
-        .eq("shop", DISTRICT_SHOP)
-        .eq("status", "active");
 
-      closeButton.disabled = false;
+      const {
+        error
+      } =
+        await supabaseClient
+          .from("Battles")
+          .update({
+            status: "closed"
+          })
+          .eq(
+            "id",
+            activeBattle.id
+          )
+          .eq(
+            "shop",
+            DISTRICT_SHOP
+          )
+          .eq(
+            "status",
+            "active"
+          );
+
+
+      closeButton.disabled =
+        false;
+
 
       if (error) {
+
         console.error(
           "Erreur de clôture :",
           error
@@ -1148,7 +1451,10 @@
         return;
       }
 
-      activeBattle = null;
+
+      activeBattle =
+        null;
+
 
       setMessage(
         "activeMessage",
@@ -1156,37 +1462,54 @@
         "success"
       );
 
+
       window.setTimeout(
         function() {
-          document.getElementById("activeSection").hidden =
-            true;
 
-          document.getElementById("createSection").hidden =
-            false;
+          document.getElementById(
+            "activeSection"
+          ).hidden = true;
 
-          document.getElementById("shop1").value =
-            "";
 
-          document.getElementById("shop2").value =
-            "";
+          document.getElementById(
+            "createSection"
+          ).hidden = false;
 
-          document.getElementById("kpiInput").value =
-            "";
 
-          document.getElementById("objectiveInput").value =
-            "";
+          document.getElementById(
+            "shop1"
+          ).value = "";
+
+
+          document.getElementById(
+            "shop2"
+          ).value = "";
+
+
+          document.getElementById(
+            "kpiInput"
+          ).value = "";
+
+
+          document.getElementById(
+            "objectiveInput"
+          ).value = "";
+
 
           setMessage(
             "activeMessage",
             ""
           );
 
+
           setMessage(
             "createMessage",
             ""
           );
 
+
           setDefaultDates();
+
         },
         800
       );
@@ -1194,41 +1517,60 @@
 
 
     document
-      .getElementById("pinInput")
+      .getElementById(
+        "pinInput"
+      )
       .addEventListener(
         "keydown",
         function(event) {
-          if (event.key === "Enter") {
+
+          if (
+            event.key ===
+            "Enter"
+          ) {
             checkPin();
           }
+
         }
       );
 
 
     document
-      .getElementById("startDate")
+      .getElementById(
+        "startDate"
+      )
       .addEventListener(
         "change",
         function() {
+
           const startDate =
             this.value;
 
+
           const endDateInput =
-            document.getElementById("endDate");
+            document.getElementById(
+              "endDate"
+            );
+
 
           endDateInput.min =
             startDate;
+
 
           if (
             startDate &&
             (
               !endDateInput.value ||
-              endDateInput.value < startDate
+              endDateInput.value <
+              startDate
             )
           ) {
+
             endDateInput.value =
               startDate;
+
           }
+
         }
       );
   </script>
