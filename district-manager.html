@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Manager - Battle District</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f3f8;
+      color: #25212c;
+    }
+
+    header {
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+      color: white;
+      text-align: center;
+      padding: 30px 20px 65px;
+    }
+
+    .brand {
+      font-size: 13px;
+      opacity: 0.8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: -35px auto 40px;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 10px 35px rgba(58, 31, 90, 0.12);
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .title-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .title h2 {
+      color: #5c2d91;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .title p {
+      color: #817987;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      color: #5c2d91;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 2px solid #eee8f4;
+      background: #faf9fc;
+      color: #312a37;
+
+      border-radius: 12px;
+      padding: 13px 14px;
+
+      font-family: inherit;
+      font-size: 15px;
+
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #8a3ffc;
+      background: white;
+    }
+
+    .shops-row {
+      display: grid;
+      grid-template-columns: 1fr 45px 1fr;
+      align-items: end;
+      gap: 12px;
+    }
+
+    .vs {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #aaa2af;
+      padding-bottom: 15px;
+    }
+
+    .launch-button {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
+      padding: 15px;
+
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+
+      color: white;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .launch-button:hover {
+      opacity: 0.94;
+    }
+
+    .launch-button:active {
+      transform: scale(0.99);
+    }
+
+    .message {
+      display: none;
+      margin-top: 16px;
+      padding: 13px;
+      border-radius: 11px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0f0;
+      color: #b42318;
+    }
+
+    .message.success {
+      display: block;
+      background: #eefaf2;
+      color: #18794e;
+    }
+
+    .back {
+      display: block;
+      margin-top: 18px;
+      padding: 13px;
+
+      text-align: center;
+      text-decoration: none;
+
+      background: #eee8f4;
+      color: #5c2d91;
+
+      border-radius: 12px;
+
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .footer {
+      text-align: center;
+      color: #9a94a0;
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    /* PIN */
+
+    .pin-screen {
+      text-align: center;
+    }
+
+    .pin-icon {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .pin-screen h2 {
+      color: #5c2d91;
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .pin-screen p {
+      color: #817987;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .pin-input {
+      max-width: 280px;
+      margin: 0 auto 12px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+
+    .pin-button {
+      width: 100%;
+      max-width: 280px;
+
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+
+      background: #5c2d91;
+      color: white;
+
+      font-family: inherit;
+      font-weight: 900;
+
+      cursor: pointer;
+    }
+
+    #managerContent {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+
+      header h1 {
+        font-size: 25px;
+      }
+
+      .card {
+        padding: 22px 15px;
+      }
+
+      .shops-row {
+        grid-template-columns: 1fr;
+      }
+
+      .vs {
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="brand">
+      Proximus • Sales Battle
+    </div>
+
+    <h1>
+      ⚙️ MANAGER DISTRICT
+    </h1>
+
+    <div class="subtitle">
+      Création des Battles Shop VS Shop
+    </div>
+
+  </header>
+
+
+  <main class="container">
+
+    <section class="card">
+
+      <!-- ==============================
+           CONNEXION PIN
+           ============================== -->
+
+      <div id="pinScreen" class="pin-screen">
+
+        <div class="pin-icon">
+          🔐
+        </div>
+
+        <h2>
+          Accès Manager
+        </h2>
+
+        <p>
+          Entre le code PIN Manager pour continuer.
+        </p>
+
+        <input
+          id="pin"
+          class="pin-input"
+          type="password"
+          inputmode="numeric"
+          maxlength="6"
+          placeholder="••••••"
+        >
+
+        <br>
+
+        <button
+          class="pin-button"
+          type="button"
+          onclick="checkPin()">
+          Accéder
+        </button>
+
+        <div
+          id="pinMessage"
+          class="message">
+        </div>
+
+        <a
+          class="back"
+          href="district.html">
+          ← Retour à la Battle
+        </a>
+
+      </div>
+
+
+      <!-- ==============================
+           ESPACE MANAGER
+           ============================== -->
+
+      <div id="managerContent">
+
+        <div class="title">
+
+          <div class="title-icon">
+            🏆
+          </div>
+
+          <h2>
+            Nouvelle Battle District
+          </h2>
+
+          <p>
+            Choisis deux shops et définis le KPI.
+          </p>
+
+        </div>
+
+
+        <!-- SHOPS -->
+
+        <div class="shops-row">
+
+          <div class="field">
+
+            <label for="shop1">
+              Shop 1
+            </label>
+
+            <select id="shop1">
+
+              <option value="">
+                Sélectionner un shop
+              </option>
+
+              <option>Charleroi Rive Gauche</option>
+              <option>Arlon</option>
+              <option>Bastogne</option>
+              <option>Chatelineau</option>
+              <option>Corbais</option>
+              <option>Dinant</option>
+              <option>Louvain-la-Neuve</option>
+              <option>Marche-en-Famenne</option>
+              <option>Namur</option>
+              <option>BelleFleur</option>
+              <option>Wavre</option>
+              <option>Flying</option>
+
+            </select>
+
+          </div>
+
+
+          <div class="vs">
+            VS
+          </div>
+
+
+          <div class="field">
+
+            <label for="shop2">
+              Shop 2
+            </label>
+
+            <select id="shop2">
+
+              <option value="">
+                Sélectionner un shop
+              </option>
+
+              <option>Charleroi Rive Gauche</option>
+              <option>Arlon</option>
+              <option>Bastogne</option>
+              <option>Chatelineau</option>
+              <option>Corbais</option>
+              <option>Dinant</option>
+              <option>Louvain-la-Neuve</option>
+              <option>Marche-en-Famenne</option>
+              <option>Namur</option>
+              <option>BelleFleur</option>
+              <option>Wavre</option>
+              <option>Flying</option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <!-- KPI -->
+
+        <div class="field">
+
+          <label for="kpi">
+            KPI
+          </label>
+
+          <input
+            id="kpi"
+            type="text"
+            placeholder="Exemple : Postpaid"
+          >
+
+        </div>
+
+
+        <!-- OBJECTIF -->
+
+        <div class="field">
+
+          <label for="objective">
+            Objectif
+          </label>
+
+          <input
+            id="objective"
+            type="number"
+            min="1"
+            placeholder="Exemple : 20"
+          >
+
+        </div>
+
+
+        <button
+          class="launch-button"
+          type="button"
+          onclick="createBattle()">
+          ⚔️ Lancer la Battle
+        </button>
+
+
+        <div
+          id="managerMessage"
+          class="message">
+        </div>
+
+
+        <a
+          class="back"
+          href="district.html">
+          ← Retour à la Battle
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <div class="footer">
+      Proximus • Sales Battle District
+    </div>
+
+  </main>
+
+
+  <script>
+
+    /* Même PIN simple que les Managers shops */
+
+    const MANAGER_PIN = "901088";
+
+
+    function checkPin() {
+
+      const pin =
+        document.getElementById("pin").value;
+
+      const message =
+        document.getElementById("pinMessage");
+
+
+      if (pin === MANAGER_PIN) {
+
+        document.getElementById("pinScreen").style.display =
+          "none";
+
+        document.getElementById("managerContent").style.display =
+          "block";
+
+      } else {
+
+        message.className =
+          "message error";
+
+        message.textContent =
+          "Code PIN incorrect.";
+
+      }
+
+    }
+
+
+    /*
+      Cette fonction valide pour l'instant
+      uniquement le formulaire.
+
+      La création réelle sera connectée à
+      Supabase à l'étape suivante.
+    */
+
+    function createBattle() {
+
+      const shop1 =
+        document.getElementById("shop1").value;
+
+      const shop2 =
+        document.getElementById("shop2").value;
+
+      const kpi =
+        document.getElementById("kpi").value.trim();
+
+      const objective =
+        document.getElementById("objective").value;
+
+      const message =
+        document.getElementById("managerMessage");
+
+
+      /* Vérification champs */
+
+      if (
+        !shop1 ||
+        !shop2 ||
+        !kpi ||
+        !objective
+      ) {
+
+        message.className =
+          "message error";
+
+        message.textContent =
+          "Remplis tous les champs avant de lancer la Battle.";
+
+        return;
+      }
+
+
+      /* Empêche un shop de s'affronter lui-même */
+
+      if (shop1 === shop2) {
+
+        message.className =
+          "message error";
+
+        message.textContent =
+          "Choisis deux shops différents.";
+
+        return;
+      }
+
+
+      if (Number(objective) <= 0) {
+
+        message.className =
+          "message error";
+
+        message.textContent =
+          "L'objectif doit être supérieur à 0.";
+
+        return;
+      }
+
+
+      /*
+        Pas encore d'enregistrement Supabase.
+      */
+
+      message.className =
+        "message success";
+
+      message.innerHTML =
+        "✅ Configuration correcte : <strong>" +
+        shop1 +
+        "</strong> VS <strong>" +
+        shop2 +
+        "</strong><br>KPI : <strong>" +
+        kpi +
+        "</strong> • Objectif : <strong>" +
+        objective +
+        "</strong>";
+
+    }
+
+
+    /* Permet de valider le PIN avec Enter */
+
+    document
+      .getElementById("pin")
+      .addEventListener(
+        "keydown",
+        function(event) {
+
+          if (event.key === "Enter") {
+            checkPin();
+          }
+
+        }
+      );
+
+  </script>
+
+</body>
+</html>
