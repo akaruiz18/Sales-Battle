@@ -4,13 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Sales Battle</title>
+  <title>Manager - Sales Battle</title>
 
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     body {
@@ -21,273 +25,296 @@
     }
 
     header {
-      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
-      color: white;
+      padding: 26px 20px 65px;
       text-align: center;
-      padding: 36px 20px 72px;
+      color: white;
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
     }
 
     .brand {
-      font-size: 14px;
-      opacity: 0.8;
+      margin-bottom: 8px;
+      font-size: 13px;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      opacity: 0.8;
     }
 
     header h1 {
-      font-size: 34px;
+      font-size: 30px;
       font-weight: 900;
     }
 
-    .subtitle {
-      margin-top: 10px;
+    .shop-title {
+      margin-top: 8px;
       font-size: 16px;
+      font-weight: 700;
       opacity: 0.9;
     }
 
     .container {
       width: 100%;
-      max-width: 900px;
-      margin: -38px auto 40px;
-      padding: 0 16px;
+      max-width: 760px;
+      margin: -35px auto 40px;
+      padding: 0 15px;
     }
 
-    .main-card {
+    .card {
+      padding: 28px;
       background: white;
-      border-radius: 24px;
-      padding: 30px;
+      border-radius: 22px;
       box-shadow: 0 10px 35px rgba(58, 31, 90, 0.12);
     }
 
-    .intro {
+    .screen-title {
+      margin-bottom: 26px;
       text-align: center;
-      margin-bottom: 28px;
     }
 
-    .intro-icon {
-      font-size: 45px;
-      margin-bottom: 10px;
+    .screen-icon {
+      margin-bottom: 9px;
+      font-size: 42px;
     }
 
-    .intro h2 {
+    .screen-title h2 {
       color: #5c2d91;
-      font-size: 25px;
-      margin-bottom: 8px;
+      font-size: 24px;
+      font-weight: 900;
     }
 
-    .intro p {
-      color: #77707e;
+    .screen-title p {
+      margin-top: 7px;
+      color: #817987;
+      font-size: 14px;
       line-height: 1.5;
     }
 
-    .shops {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .shop {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-
-      min-height: 78px;
-      padding: 16px 18px;
-
-      text-decoration: none;
-
-      color: #312a37;
-      background: #faf9fc;
-
-      border: 2px solid #eee8f4;
-      border-radius: 16px;
-
-      transition:
-        transform 0.15s,
-        border-color 0.15s,
-        background 0.15s,
-        box-shadow 0.15s;
-    }
-
-    .shop:hover {
-      transform: translateY(-2px);
-      border-color: #8a3ffc;
-      background: white;
-      box-shadow: 0 7px 18px rgba(92, 45, 145, 0.12);
-    }
-
-    .shop:active {
-      transform: scale(0.98);
-    }
-
-    .shop-icon {
-      flex: 0 0 46px;
-      width: 46px;
-      height: 46px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      border-radius: 13px;
-
-      background: #eee6f7;
-
-      font-size: 24px;
-    }
-
-    .shop-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .shop-name {
-      color: #5c2d91;
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.3;
-    }
-
-    .shop-action {
-      color: #99919e;
-      font-size: 12px;
-      margin-top: 3px;
-    }
-
-    .arrow {
-      color: #8a3ffc;
-      font-size: 22px;
-      font-weight: 800;
-    }
-
-    /* BATTLE DISTRICT */
-
-    .district-section {
-      margin-top: 32px;
-      padding-top: 26px;
-      border-top: 2px solid #eee8f4;
-    }
-
-    .district-title {
-      text-align: center;
-      color: #5c2d91;
-      font-size: 20px;
-      font-weight: 900;
-      margin-bottom: 7px;
-    }
-
-    .district-description {
-      text-align: center;
-      color: #77707e;
-      font-size: 14px;
+    .field {
       margin-bottom: 17px;
     }
 
-    .district-battle {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-
-      min-height: 88px;
-      padding: 18px 20px;
-
-      text-decoration: none;
-
-      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
-      border-radius: 18px;
-      color: white;
-
-      box-shadow: 0 7px 20px rgba(92, 45, 145, 0.20);
-
-      transition:
-        transform 0.15s,
-        box-shadow 0.15s;
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
     }
 
-    .district-battle:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(92, 45, 145, 0.28);
-    }
-
-    .district-battle:active {
-      transform: scale(0.98);
-    }
-
-    .district-icon {
-      flex: 0 0 52px;
-      width: 52px;
-      height: 52px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.16);
-
-      font-size: 28px;
-    }
-
-    .district-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .district-name {
-      color: white;
-      font-size: 19px;
-      font-weight: 900;
-    }
-
-    .district-action {
-      color: rgba(255,255,255,0.80);
-      font-size: 13px;
-      margin-top: 4px;
-    }
-
-    .district-arrow {
-      color: white;
-      font-size: 26px;
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: #5c2d91;
+      font-size: 14px;
       font-weight: 800;
     }
 
-    .footer {
-      text-align: center;
-      color: #9a94a0;
-      font-size: 12px;
-      margin-top: 24px;
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      color: #312a37;
+      background: #faf9fc;
+      border: 2px solid #eee8f4;
+      border-radius: 12px;
+      outline: none;
+      font-family: inherit;
+      font-size: 15px;
     }
 
-    @media (max-width: 650px) {
+    input:focus {
+      background: white;
+      border-color: #8a3ffc;
+    }
 
-      header {
-        padding: 30px 18px 66px;
-      }
+    .help {
+      margin-top: 6px;
+      color: #938b99;
+      font-size: 12px;
+      line-height: 1.4;
+    }
 
+    .primary-button,
+    .danger-button,
+    .pin-button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      transition: transform 0.1s, opacity 0.1s;
+    }
+
+    .primary-button {
+      color: white;
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+    }
+
+    .danger-button {
+      margin-top: 14px;
+      color: white;
+      background: #b42318;
+    }
+
+    .pin-button {
+      max-width: 300px;
+      color: white;
+      background: #5c2d91;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.55;
+    }
+
+    .message {
+      display: none;
+      margin-top: 16px;
+      padding: 13px;
+      text-align: center;
+      border-radius: 11px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.error {
+      display: block;
+      color: #b42318;
+      background: #fff0f0;
+    }
+
+    .message.success {
+      display: block;
+      color: #18794e;
+      background: #eefaf2;
+    }
+
+    .message.info {
+      display: block;
+      color: #5c2d91;
+      background: #f3eef9;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 18px;
+      padding: 13px;
+      color: #5c2d91;
+      background: #eee8f4;
+      border-radius: 12px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .pin-screen {
+      text-align: center;
+    }
+
+    .pin-input {
+      max-width: 300px;
+      margin: 0 auto 12px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+
+    .active-battle {
+      padding: 20px;
+      background: #faf9fc;
+      border: 2px solid #eee8f4;
+      border-radius: 17px;
+    }
+
+    .active-badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 7px 12px;
+      color: #18794e;
+      background: #e8f7ee;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .active-kpi {
+      margin-bottom: 16px;
+      color: #5c2d91;
+      font-size: 24px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .active-opponents {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .active-side {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      color: #5c2d91;
+      background: white;
+      border: 2px solid #eee8f4;
+      border-radius: 12px;
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .active-score {
+      margin-top: 7px;
+      color: #25212c;
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    .vs {
+      color: #aaa2af;
+      font-weight: 900;
+    }
+
+    .active-details {
+      margin-top: 16px;
+      color: #77707e;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: #9a94a0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
       header h1 {
-        font-size: 28px;
+        font-size: 25px;
       }
 
-      .container {
-        margin-top: -34px;
-      }
-
-      .main-card {
+      .card {
         padding: 22px 15px;
       }
 
-      .shops {
+      .two-columns {
         grid-template-columns: 1fr;
-        gap: 11px;
+        gap: 0;
       }
 
-      .shop {
-        min-height: 72px;
-      }
-
-      .district-battle {
-        min-height: 82px;
+      .active-opponents {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -296,187 +323,271 @@
 <body>
 
   <header>
-
     <div class="brand">
-      Proximus
+      Proximus • Sales Battle
     </div>
 
     <h1>
-      ⚔️ SALES BATTLE
+      ⚙️ MANAGER
     </h1>
 
-    <div class="subtitle">
-      Choisis ton shop et entre dans l'arène
+    <div class="shop-title" id="shopTitle">
+      Chargement du shop...
     </div>
-
   </header>
 
   <main class="container">
 
-    <section class="main-card">
+    <section class="card">
 
-      <div class="intro">
+      <!-- ACCÈS PIN -->
 
-        <div class="intro-icon">
-          🏪
+      <div id="pinScreen" class="pin-screen">
+
+        <div class="screen-title">
+          <div class="screen-icon">🔐</div>
+
+          <h2>Accès Manager</h2>
+
+          <p>
+            Entre le code PIN pour gérer la Battle de ce shop.
+          </p>
         </div>
 
-        <h2>
-          Sélectionne ton shop
-        </h2>
+        <input
+          id="pinInput"
+          class="pin-input"
+          type="password"
+          inputmode="numeric"
+          maxlength="6"
+          placeholder="••••••"
+          autocomplete="off"
+        >
 
-        <p>
-          Accède à la Battle en cours dans ton shop.
-        </p>
+        <br>
 
-      </div>
+        <button
+          id="pinButton"
+          class="pin-button"
+          type="button"
+          onclick="checkPin()">
+          Accéder
+        </button>
 
-      <div class="shops">
+        <div
+          id="pinMessage"
+          class="message"
+          aria-live="polite">
+        </div>
 
-        <a class="shop" href="battle.html?shop=Charleroi%20Rive%20Gauche">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">Charleroi Rive Gauche</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=Arlon">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">Arlon</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=Bastogne">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">Bastogne</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=Chatelineau">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">Chatelineau</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=Corbais">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">Corbais</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=Dinant">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">Dinant</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=Louvain-la-Neuve">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">Louvain-la-Neuve</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=Marche-en-Famenne">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">Marche-en-Famenne</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=Namur">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">Namur</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=BelleFleur">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">BelleFleur</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=Wavre">
-          <div class="shop-icon">🏪</div>
-          <div class="shop-info">
-            <div class="shop-name">Wavre</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
-        </a>
-
-        <a class="shop" href="battle.html?shop=Flying">
-          <div class="shop-icon">✈️</div>
-          <div class="shop-info">
-            <div class="shop-name">Flying</div>
-            <div class="shop-action">Voir la Battle</div>
-          </div>
-          <div class="arrow">›</div>
+        <a
+          id="pinBackLink"
+          class="back-link"
+          href="./">
+          ← Retour
         </a>
 
       </div>
 
-      <!-- BATTLE DISTRICT -->
 
-      <div class="district-section">
+      <!-- ESPACE MANAGER -->
 
-        <div class="district-title">
-          🏆 Battle District
-        </div>
+      <div id="managerScreen" hidden>
 
-        <div class="district-description">
-          Quand les shops s'affrontent entre eux.
-        </div>
+        <!-- AUCUNE BATTLE ACTIVE -->
 
-        <a class="district-battle" href="district.html">
+        <div id="createSection" hidden>
 
-          <div class="district-icon">
-            ⚔️
+          <div class="screen-title">
+            <div class="screen-icon">⚔️</div>
+
+            <h2>Créer une nouvelle Battle</h2>
+
+            <p id="createDescription">
+              Configure la prochaine Battle du shop.
+            </p>
           </div>
 
-          <div class="district-info">
+          <div class="two-columns">
 
-            <div class="district-name">
-              Battle District
+            <div class="field">
+              <label for="sideA">
+                Participant ou équipe A
+              </label>
+
+              <input
+                id="sideA"
+                type="text"
+                maxlength="100"
+                placeholder="Exemple : Michael & Stephano"
+              >
             </div>
 
-            <div class="district-action">
-              Shop VS Shop • Entrer dans l'arène
+            <div class="field">
+              <label for="sideB">
+                Participant ou équipe B
+              </label>
+
+              <input
+                id="sideB"
+                type="text"
+                maxlength="100"
+                placeholder="Exemple : Yves & Nicolas"
+              >
             </div>
 
           </div>
 
-          <div class="district-arrow">
-            ›
+          <div class="field">
+            <label for="kpiInput">
+              KPI
+            </label>
+
+            <input
+              id="kpiInput"
+              type="text"
+              maxlength="100"
+              placeholder="Exemple : Postpaid, Fibre, Accessoires..."
+            >
           </div>
 
+          <div class="field">
+            <label for="objectiveInput">
+              Objectif
+            </label>
+
+            <input
+              id="objectiveInput"
+              type="text"
+              maxlength="100"
+              placeholder="Exemple : 20 ventes ou 10 par équipe"
+            >
+
+            <div class="help">
+              Le texte sera affiché tel quel dans la Battle.
+            </div>
+          </div>
+
+          <div class="two-columns">
+
+            <div class="field">
+              <label for="startDate">
+                Date de début
+              </label>
+
+              <input
+                id="startDate"
+                type="date"
+              >
+            </div>
+
+            <div class="field">
+              <label for="endDate">
+                Date de fin
+              </label>
+
+              <input
+                id="endDate"
+                type="date"
+              >
+            </div>
+
+          </div>
+
+          <button
+            id="createButton"
+            class="primary-button"
+            type="button"
+            onclick="createBattle()">
+            ⚔️ Lancer la Battle
+          </button>
+
+          <div
+            id="createMessage"
+            class="message"
+            aria-live="polite">
+          </div>
+
+        </div>
+
+
+        <!-- BATTLE ACTIVE -->
+
+        <div id="activeSection" hidden>
+
+          <div class="screen-title">
+            <div class="screen-icon">🏆</div>
+
+            <h2>Battle en cours</h2>
+
+            <p>
+              Une Battle est actuellement active dans ce shop.
+            </p>
+          </div>
+
+          <div class="active-battle">
+
+            <div class="active-badge">
+              ● BATTLE ACTIVE
+            </div>
+
+            <div
+              id="activeKpi"
+              class="active-kpi">
+              -
+            </div>
+
+            <div class="active-opponents">
+
+              <div class="active-side">
+                <div>
+                  <div id="activeSideA">-</div>
+                  <div id="activeScoreA" class="active-score">0</div>
+                </div>
+              </div>
+
+              <div class="vs">
+                VS
+              </div>
+
+              <div class="active-side">
+                <div>
+                  <div id="activeSideB">-</div>
+                  <div id="activeScoreB" class="active-score">0</div>
+                </div>
+              </div>
+
+            </div>
+
+            <div
+              id="activeDetails"
+              class="active-details">
+            </div>
+
+          </div>
+
+          <button
+            id="closeButton"
+            class="danger-button"
+            type="button"
+            onclick="closeBattle()">
+            🏁 Clôturer la Battle
+          </button>
+
+          <div
+            id="activeMessage"
+            class="message"
+            aria-live="polite">
+          </div>
+
+        </div>
+
+
+        <a
+          id="managerBackLink"
+          class="back-link"
+          href="./">
+          ← Retour à la Battle
         </a>
 
       </div>
@@ -484,10 +595,625 @@
     </section>
 
     <div class="footer">
-      Proximus • Sales Battle District
+      Proximus • Sales Battle
     </div>
 
   </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL =
+      "https://uifdzfvionyqpqasvubu.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_tCPXtXUjCyFNV2dHnuKR3g_mOMr-Mms";
+
+    const MANAGER_PIN = "901088";
+
+    const ALLOWED_SHOPS = [
+      "Charleroi Rive Gauche",
+      "Arlon",
+      "Bastogne",
+      "Chatelineau",
+      "Corbais",
+      "Dinant",
+      "Louvain-la-Neuve",
+      "Marche-en-Famenne",
+      "Namur",
+      "BelleFleur",
+      "Wavre",
+      "Flying"
+    ];
+
+    const supabaseClient =
+      window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+      );
+
+    const params =
+      new URLSearchParams(window.location.search);
+
+    const currentShop =
+      params.get("shop");
+
+    let activeBattle = null;
+
+
+    function safeText(value, fallback = "") {
+      const text = String(value ?? "").trim();
+      return text || fallback;
+    }
+
+
+    function setMessage(elementId, text, type = "") {
+      const element =
+        document.getElementById(elementId);
+
+      element.textContent = text;
+      element.className =
+        type ? "message " + type : "message";
+    }
+
+
+    function validateShop() {
+      if (
+        !currentShop ||
+        !ALLOWED_SHOPS.includes(currentShop)
+      ) {
+        document.getElementById("shopTitle").textContent =
+          "Shop non sélectionné";
+
+        document.getElementById("pinInput").disabled = true;
+        document.getElementById("pinButton").disabled = true;
+
+        setMessage(
+          "pinMessage",
+          "Shop incorrect ou non sélectionné. Retourne à l'accueil et choisis un shop.",
+          "error"
+        );
+
+        document.getElementById("pinBackLink").href =
+          "./";
+
+        return false;
+      }
+
+      document.getElementById("shopTitle").textContent =
+        currentShop;
+
+      document.title =
+        "Manager - " + currentShop;
+
+      const battleUrl =
+        "battle.html?shop=" +
+        encodeURIComponent(currentShop);
+
+      document.getElementById("pinBackLink").href =
+        battleUrl;
+
+      document.getElementById("managerBackLink").href =
+        battleUrl;
+
+      document.getElementById("createDescription").textContent =
+        "Configure la prochaine Battle de " +
+        currentShop +
+        ".";
+
+      return true;
+    }
+
+
+    function checkPin() {
+      const pin =
+        document.getElementById("pinInput").value;
+
+      if (pin !== MANAGER_PIN) {
+        setMessage(
+          "pinMessage",
+          "Code PIN incorrect.",
+          "error"
+        );
+
+        return;
+      }
+
+      document.getElementById("pinScreen").hidden =
+        true;
+
+      document.getElementById("managerScreen").hidden =
+        false;
+
+      loadManagerData();
+    }
+
+
+    function formatDateForDatabase(dateString) {
+      if (!dateString) {
+        return "";
+      }
+
+      const parts =
+        dateString.split("-");
+
+      if (parts.length !== 3) {
+        return dateString;
+      }
+
+      return (
+        parts[2] +
+        "/" +
+        parts[1] +
+        "/" +
+        parts[0]
+      );
+    }
+
+
+    function buildDatesText(startDate, endDate) {
+      const formattedStart =
+        formatDateForDatabase(startDate);
+
+      const formattedEnd =
+        formatDateForDatabase(endDate);
+
+      if (
+        formattedStart &&
+        formattedEnd &&
+        startDate === endDate
+      ) {
+        return "Le " + formattedStart;
+      }
+
+      if (formattedStart && formattedEnd) {
+        return (
+          "Du " +
+          formattedStart +
+          " au " +
+          formattedEnd
+        );
+      }
+
+      if (formattedStart) {
+        return "À partir du " + formattedStart;
+      }
+
+      if (formattedEnd) {
+        return "Jusqu'au " + formattedEnd;
+      }
+
+      return "";
+    }
+
+
+    function setDefaultDates() {
+      const today =
+        new Date();
+
+      const year =
+        today.getFullYear();
+
+      const month =
+        String(today.getMonth() + 1).padStart(2, "0");
+
+      const day =
+        String(today.getDate()).padStart(2, "0");
+
+      const todayValue =
+        year + "-" + month + "-" + day;
+
+      document.getElementById("startDate").value =
+        todayValue;
+
+      document.getElementById("endDate").value =
+        todayValue;
+
+      document.getElementById("endDate").min =
+        todayValue;
+    }
+
+
+    async function loadManagerData() {
+      setMessage(
+        "createMessage",
+        "Chargement...",
+        "info"
+      );
+
+      const { data, error } = await supabaseClient
+        .from("Battles")
+        .select("*")
+        .eq("shop", currentShop)
+        .eq("status", "active")
+        .order("created_at", {
+          ascending: false
+        })
+        .limit(1)
+        .maybeSingle();
+
+      setMessage("createMessage", "");
+
+      if (error) {
+        console.error(
+          "Erreur de chargement :",
+          error
+        );
+
+        document.getElementById("createSection").hidden =
+          false;
+
+        document.getElementById("activeSection").hidden =
+          true;
+
+        setMessage(
+          "createMessage",
+          "Impossible de vérifier la Battle actuelle.",
+          "error"
+        );
+
+        return;
+      }
+
+      if (data) {
+        showActiveBattle(data);
+        return;
+      }
+
+      activeBattle = null;
+
+      document.getElementById("activeSection").hidden =
+        true;
+
+      document.getElementById("createSection").hidden =
+        false;
+
+      setDefaultDates();
+    }
+
+
+    function showActiveBattle(battle) {
+      activeBattle = battle;
+
+      document.getElementById("createSection").hidden =
+        true;
+
+      document.getElementById("activeSection").hidden =
+        false;
+
+      document.getElementById("activeKpi").textContent =
+        safeText(battle.kpi, "Sales Battle");
+
+      document.getElementById("activeSideA").textContent =
+        safeText(battle.side_a, "Côté A");
+
+      document.getElementById("activeSideB").textContent =
+        safeText(battle.side_b, "Côté B");
+
+      document.getElementById("activeScoreA").textContent =
+        Number(battle.score_a) || 0;
+
+      document.getElementById("activeScoreB").textContent =
+        Number(battle.score_b) || 0;
+
+      const details = [];
+
+      if (safeText(battle.objective)) {
+        details.push(
+          "🎯 Objectif : " +
+          safeText(battle.objective)
+        );
+      }
+
+      if (safeText(battle.dates_text)) {
+        details.push(
+          "📅 " +
+          safeText(battle.dates_text)
+        );
+      }
+
+      document.getElementById("activeDetails").innerHTML =
+        details.join("<br>");
+    }
+
+
+    async function createBattle() {
+      const sideA =
+        document.getElementById("sideA").value.trim();
+
+      const sideB =
+        document.getElementById("sideB").value.trim();
+
+      const kpi =
+        document.getElementById("kpiInput").value.trim();
+
+      const objective =
+        document
+          .getElementById("objectiveInput")
+          .value
+          .trim();
+
+      const startDate =
+        document.getElementById("startDate").value;
+
+      const endDate =
+        document.getElementById("endDate").value;
+
+      if (
+        !sideA ||
+        !sideB ||
+        !kpi ||
+        !objective ||
+        !startDate ||
+        !endDate
+      ) {
+        setMessage(
+          "createMessage",
+          "Remplis tous les champs avant de lancer la Battle.",
+          "error"
+        );
+
+        return;
+      }
+
+      if (
+        sideA.toLowerCase() ===
+        sideB.toLowerCase()
+      ) {
+        setMessage(
+          "createMessage",
+          "Les deux participants ou équipes doivent être différents.",
+          "error"
+        );
+
+        return;
+      }
+
+      if (endDate < startDate) {
+        setMessage(
+          "createMessage",
+          "La date de fin ne peut pas être antérieure à la date de début.",
+          "error"
+        );
+
+        return;
+      }
+
+      const createButton =
+        document.getElementById("createButton");
+
+      createButton.disabled = true;
+
+      setMessage(
+        "createMessage",
+        "Création de la Battle...",
+        "info"
+      );
+
+      /*
+        Vérification supplémentaire pour éviter
+        deux Battles actives dans le même shop.
+      */
+
+      const { data: existingBattle, error: checkError } =
+        await supabaseClient
+          .from("Battles")
+          .select("id")
+          .eq("shop", currentShop)
+          .eq("status", "active")
+          .limit(1)
+          .maybeSingle();
+
+      if (checkError) {
+        createButton.disabled = false;
+
+        setMessage(
+          "createMessage",
+          "Impossible de vérifier les Battles existantes.",
+          "error"
+        );
+
+        return;
+      }
+
+      if (existingBattle) {
+        createButton.disabled = false;
+
+        setMessage(
+          "createMessage",
+          "Une Battle est déjà active dans ce shop.",
+          "error"
+        );
+
+        await loadManagerData();
+        return;
+      }
+
+      const datesText =
+        buildDatesText(startDate, endDate);
+
+      const newBattle = {
+        shop: currentShop,
+        status: "active",
+        side_a: sideA,
+        side_b: sideB,
+        score_a: 0,
+        score_b: 0,
+        kpi: kpi,
+        objective: objective,
+        dates_text: datesText
+      };
+
+      const { data, error } = await supabaseClient
+        .from("Battles")
+        .insert(newBattle)
+        .select()
+        .single();
+
+      createButton.disabled = false;
+
+      if (error) {
+        console.error(
+          "Erreur de création :",
+          error
+        );
+
+        setMessage(
+          "createMessage",
+          "La Battle n'a pas pu être créée. Vérifie les droits Supabase et les noms des colonnes.",
+          "error"
+        );
+
+        return;
+      }
+
+      setMessage(
+        "createMessage",
+        "Battle créée avec succès ✓",
+        "success"
+      );
+
+      window.setTimeout(() => {
+        showActiveBattle(data);
+      }, 700);
+    }
+
+
+    async function closeBattle() {
+      if (!activeBattle) {
+        return;
+      }
+
+      const confirmed =
+        window.confirm(
+          "Confirmer la clôture de cette Battle ?\n\n" +
+          safeText(activeBattle.side_a, "Côté A") +
+          " : " +
+          (Number(activeBattle.score_a) || 0) +
+          "\n" +
+          safeText(activeBattle.side_b, "Côté B") +
+          " : " +
+          (Number(activeBattle.score_b) || 0)
+        );
+
+      if (!confirmed) {
+        return;
+      }
+
+      const closeButton =
+        document.getElementById("closeButton");
+
+      closeButton.disabled = true;
+
+      setMessage(
+        "activeMessage",
+        "Clôture de la Battle...",
+        "info"
+      );
+
+      const { data, error } = await supabaseClient
+        .from("Battles")
+        .update({
+          status: "closed"
+        })
+        .eq("id", activeBattle.id)
+        .eq("shop", currentShop)
+        .eq("status", "active")
+        .select()
+        .single();
+
+      closeButton.disabled = false;
+
+      if (error) {
+        console.error(
+          "Erreur de clôture :",
+          error
+        );
+
+        setMessage(
+          "activeMessage",
+          "La Battle n'a pas pu être clôturée.",
+          "error"
+        );
+
+        return;
+      }
+
+      activeBattle = null;
+
+      setMessage(
+        "activeMessage",
+        "Battle clôturée avec succès ✓",
+        "success"
+      );
+
+      window.setTimeout(() => {
+        document.getElementById("activeSection").hidden =
+          true;
+
+        document.getElementById("createSection").hidden =
+          false;
+
+        setMessage("activeMessage", "");
+        setMessage("createMessage", "");
+
+        document.getElementById("sideA").value = "";
+        document.getElementById("sideB").value = "";
+        document.getElementById("kpiInput").value = "";
+        document.getElementById("objectiveInput").value = "";
+
+        setDefaultDates();
+      }, 800);
+    }
+
+
+    document
+      .getElementById("pinInput")
+      .addEventListener(
+        "keydown",
+        function(event) {
+          if (event.key === "Enter") {
+            checkPin();
+          }
+        }
+      );
+
+
+    document
+      .getElementById("startDate")
+      .addEventListener(
+        "change",
+        function() {
+          const startDate = this.value;
+
+          document.getElementById("endDate").min =
+            startDate;
+
+          const currentEndDate =
+            document.getElementById("endDate").value;
+
+          if (
+            startDate &&
+            (
+              !currentEndDate ||
+              currentEndDate < startDate
+            )
+          ) {
+            document.getElementById("endDate").value =
+              startDate;
+          }
+        }
+      );
+
+
+    window.addEventListener(
+      "DOMContentLoaded",
+      function() {
+        validateShop();
+      }
+    );
+  </script>
 
 </body>
 </html>
