@@ -283,7 +283,13 @@
       letter-spacing: 0.3px;
       text-transform: uppercase;
     }
-
+.history-dates {
+ margin: -5px 0 13px;
+ color: #918a99;
+ font-size: 12px;
+ font-weight: 500;
+ text-align: center;
+}
     .history-result {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
@@ -739,8 +745,8 @@
       const { data, error } = await supabaseClient
         .from("Battles")
         .select(
-          "id, side_a, side_b, score_a, score_b, kpi, created_at"
-        )
+ "id, side_a, side_b, score_a, score_b, kpi, created_at, dates_text"
+)
         .eq("shop", currentShop)
         .eq("status", "closed")
         .order("created_at", {
@@ -796,6 +802,15 @@
 
         kpiElement.className = "history-kpi";
         kpiElement.textContent = "🎯 " + kpi;
+        const datesElement =
+ document.createElement("div");
+
+datesElement.className = "history-dates";
+
+const datesText = safeText(battle.dates_text);
+
+datesElement.textContent =
+ datesText ? "📅 " + datesText : "";
 
         const result =
           document.createElement("div");
@@ -838,7 +853,12 @@
         result.appendChild(playerB);
 
         item.appendChild(kpiElement);
-        item.appendChild(result);
+
+if (datesText) {
+ item.appendChild(datesElement);
+}
+
+item.appendChild(result);
 
         if (draw) {
           const drawElement =
