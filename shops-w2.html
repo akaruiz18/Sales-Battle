@@ -1,375 +1,745 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Sales Tâches | Shops Wallonie 2</title>
-<link rel="icon" type="image/png" href="favicon.png">
+  <title>Sales Battle</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<style>
-:root {
- --violet:#4924a5;
- --background:#f6f4fc;
- --text:#29233d;
- --muted:#827a94;
- --border:#e5ddf2;
-}
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f3f8;
+      color: #25212c;
+    }
 
-* {
- box-sizing:border-box;
-}
+    header {
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+      color: white;
+      text-align: center;
+      padding: 36px 20px 72px;
+    }
 
-body {
- margin:0;
- min-height:100vh;
- font-family:Arial,Helvetica,sans-serif;
- background:var(--background);
- color:var(--text);
-}
+    .brand {
+      font-size: 14px;
+      opacity: 0.8;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
 
-/* NAVIGATION */
+    header h1 {
+      font-size: 34px;
+      font-weight: 900;
+    }
 
-.topbar {
- display:flex;
- align-items:center;
- gap:15px;
- flex-wrap:wrap;
- padding:12px 20px;
- border-bottom:1px solid var(--border);
-}
+    .subtitle {
+      margin-top: 10px;
+      font-size: 16px;
+      opacity: 0.9;
+    }
 
-.back-button {
- display:inline-block;
- padding:11px 18px;
- background:var(--violet);
- color:white;
- border-radius:10px;
- text-decoration:none;
- font-size:13px;
- font-weight:bold;
-}
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: -38px auto 40px;
+      padding: 0 16px;
+    }
 
-.back-button.secondary {
- background:#ece5fc;
- color:var(--violet);
-}
+    .main-card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 10px 35px rgba(58, 31, 90, 0.12);
+    }
 
-/* HEADER */
+    .intro {
+      text-align: center;
+      margin-bottom: 28px;
+    }
 
-header {
- background:linear-gradient(110deg,#39208f,#8137e8);
- color:white;
- text-align:center;
- padding:48px 20px;
-}
+    .intro-icon {
+      font-size: 45px;
+      margin-bottom: 10px;
+    }
 
-header h1 {
- margin:0;
- font-size:38px;
-}
+    .intro h2 {
+      color: #5c2d91;
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
 
-.subtitle {
- margin-top:12px;
- font-size:16px;
- opacity:.9;
-}
+    .intro p {
+      color: #77707e;
+      line-height: 1.5;
+    }
 
-/* CONTENU */
+    .shops {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
 
-.container {
- max-width:1150px;
- margin:auto;
- padding:40px 20px;
-}
+    .shop {
+      display: flex;
+      align-items: center;
+      gap: 15px;
 
-.intro {
- text-align:center;
- margin-bottom:30px;
-}
+      min-height: 78px;
+      padding: 16px 18px;
 
-.intro h2 {
- font-size:27px;
- margin:0 0 12px;
-}
+      text-decoration: none;
 
-.intro p {
- color:var(--muted);
- line-height:1.6;
-}
+      color: #312a37;
+      background: #faf9fc;
 
-/* GRILLE */
+      border: 2px solid #eee8f4;
+      border-radius: 16px;
 
-.shops-grid {
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:20px;
-}
+      transition:
+        transform 0.15s,
+        border-color 0.15s,
+        background 0.15s,
+        box-shadow 0.15s;
+    }
 
-/* CARTES */
+    .shop:hover {
+      transform: translateY(-2px);
+      border-color: #8a3ffc;
+      background: white;
+      box-shadow: 0 7px 18px rgba(92, 45, 145, 0.12);
+    }
 
-.shop-card {
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:13px;
+    .shop:active {
+      transform: scale(0.98);
+    }
 
- min-height:185px;
- padding:23px 12px;
+    .shop-icon {
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
 
- background:white;
- border:1px solid var(--border);
- border-radius:18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
- text-align:center;
- text-decoration:none;
- color:inherit;
+      border-radius: 13px;
+      background: #eee6f7;
 
- box-shadow:0 6px 22px rgba(65,37,105,.055);
- transition:transform .2s,box-shadow .2s;
-}
+      font-size: 24px;
+    }
 
-.shop-card.available {
- cursor:pointer;
-}
+    .shop-info {
+      flex: 1;
+      min-width: 0;
+    }
 
-.shop-card.available:hover {
- transform:translateY(-4px);
- box-shadow:0 12px 28px rgba(73,36,165,.13);
- border-color:#a98add;
-}
+    .shop-name {
+      color: #5c2d91;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
 
-.shop-card.soon {
- opacity:.6;
- cursor:default;
-}
+    .shop-action {
+      color: #99919e;
+      font-size: 12px;
+      margin-top: 3px;
+    }
 
-.shop-icon {
- font-size:35px;
-}
+    .arrow {
+      color: #8a3ffc;
+      font-size: 22px;
+      font-weight: 800;
+    }
 
-.shop-name {
- font-size:17px;
- font-weight:bold;
- color:#38158c;
-}
 
-.shop-status {
- display:inline-block;
- padding:7px 12px;
- border-radius:20px;
- font-size:12px;
- font-weight:bold;
-}
+    /* =========================
+       BATTLE DISTRICT
+       ========================= */
 
-.available .shop-status {
- background:#e1f5e9;
- color:#18865b;
-}
+    .district-section {
+      margin-top: 32px;
+      padding-top: 27px;
+      border-top: 2px solid #eee8f4;
+    }
 
-.soon .shop-status {
- background:#eeeaf3;
- color:#82798e;
-}
+    .district-title {
+      text-align: center;
+      color: #5c2d91;
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
 
-/* INFORMATION */
+    .district-description {
+      text-align: center;
+      color: #77707e;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
 
-.coming-soon {
- margin-top:30px;
- padding:22px;
- background:white;
- border:1px dashed #cdbbe8;
- border-radius:16px;
- text-align:center;
-}
+    .district-battle {
+      display: flex;
+      align-items: center;
+      gap: 15px;
 
-.coming-soon h3 {
- color:#54289e;
- margin:0 0 10px;
-}
+      min-height: 88px;
+      padding: 18px 20px;
 
-.coming-soon p {
- color:var(--muted);
- font-size:14px;
- line-height:1.6;
- margin:0;
-}
+      text-decoration: none;
 
-/* FOOTER */
+      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+      border-radius: 18px;
+      color: white;
 
-footer {
- text-align:center;
- padding:25px;
- color:#a197b0;
- font-size:12px;
- line-height:1.8;
-}
+      box-shadow: 0 7px 20px rgba(92, 45, 145, 0.20);
 
-/* RESPONSIVE */
+      transition:
+        transform 0.15s,
+        box-shadow 0.15s;
+    }
 
-@media(max-width:950px) {
- .shops-grid {
-  grid-template-columns:repeat(3,minmax(0,1fr));
- }
-}
+    .district-battle:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(92, 45, 145, 0.28);
+    }
 
-@media(max-width:700px) {
- .shops-grid {
-  grid-template-columns:repeat(2,minmax(0,1fr));
- }
+    .district-battle:active {
+      transform: scale(0.99);
+    }
 
- header h1 {
-  font-size:29px;
- }
-}
+    .district-icon {
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
 
-@media(max-width:450px) {
- .shops-grid {
-  grid-template-columns:1fr;
- }
+      display: flex;
+      align-items: center;
+      justify-content: center;
 
- .shop-card {
-  min-height:145px;
- }
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
 
- .container {
-  padding:28px 15px;
- }
-}
+      font-size: 28px;
+    }
 
-@media(prefers-reduced-motion:reduce) {
- .shop-card {
-  transition:none;
- }
-}
-</style>
+    .district-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .district-name {
+      color: white;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .district-action {
+      color: rgba(255,255,255,0.82);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .district-arrow {
+      color: white;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+      text-align: center;
+      color: #9a94a0;
+      font-size: 12px;
+      margin-top: 24px;
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 650px) {
+
+      header {
+        padding: 30px 18px 66px;
+      }
+
+      header h1 {
+        font-size: 28px;
+      }
+
+      .container {
+        margin-top: -34px;
+      }
+
+      .main-card {
+        padding: 22px 15px;
+      }
+
+      .shops {
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      .shop {
+        min-height: 72px;
+      }
+
+      .district-battle {
+        min-height: 82px;
+        padding: 16px;
+      }
+
+      .district-name {
+        font-size: 18px;
+      }
+    }
+
+  </style>
 </head>
 
 <body>
+  <a href="index.html"
+   style="
+   display:inline-block;
+   margin:15px 20px;
+   padding:11px 18px;
+   background:#eee6f7;
+   color:#5c2d91;
+   border-radius:10px;
+   text-decoration:none;
+   font-family:Arial,sans-serif;
+   font-size:13px;
+   font-weight:bold;
+   ">
+   ← Retour aux districts
+</a>
+<a href="https://akaruiz18.github.io/sales-box/"
+   style="
+     display: inline-block;
+     margin: 15px 20px;
+     padding: 11px 18px;
+     background: #4423a0;
+     color: white;
+     border-radius: 10px;
+     text-decoration: none;
+     font-family: Arial, sans-serif;
+     font-size: 13px;
+     font-weight: bold;
+   ">
+  Retour à Sales Box 📦
+</a>
+  <header>
 
-<!-- NAVIGATION -->
+    <div class="brand">
+      Proximus
+    </div>
 
-<div class="topbar">
+    <h1>
+      ⚔️ SALES BATTLE ⚔️
+    </h1>
 
- <a class="back-button"
- href="https://akaruiz18.github.io/sales-box/">
-  📦 Retour à Sales Box
- </a>
+    <div class="subtitle">
+      Choisis ton shop et entre dans l'arène
+    </div>
 
- <a class="back-button secondary"
- href="index.html">
-  ← Retour aux districts
- </a>
+  </header>
 
-</div>
 
-<!-- HEADER -->
+  <main class="container">
 
-<header>
- <h1>✅ SALES TÂCHES</h1>
- <div class="subtitle">
-  To Do | The Power of Sales
- </div>
-</header>
+    <section class="main-card">
 
-<main class="container">
+      <div class="intro">
 
- <section class="intro">
-  <h2>Wallonie 2</h2>
-  <p>
-   Sélectionnez votre shop pour accéder
-   aux tâches quotidiennes.
-  </p>
- </section>
+        <div class="intro-icon">
+          🏪
+        </div>
 
- <div class="shops-grid" id="shopsGrid"></div>
+        <h2>
+          Sélectionne ton shop
+        </h2>
 
- <section class="coming-soon">
-  <h3>🚀 Déploiement progressif</h3>
-  <p>
-   Charleroi Rive Gauche est opérationnel.
-   <br>
-   Arlon est en phase de test.
-   <br>
-   Les autres shops seront activés progressivement.
-  </p>
- </section>
+        <p>
+          Accède à la Battle en cours dans ton shop.
+        </p>
 
-</main>
+      </div>
 
-<footer>
- Designed &amp; Developed by Jordi Meda
- <br>
- Sales Tâches | The Power of Sales
-</footer>
 
-<script>
-"use strict";
+      <div class="shops">
 
-/* SHOPS WALLONIE 2 */
 
-const shops = [
- {id:1,name:"Charleroi Rive Gauche",status:"active"},
- {id:2,name:"Namur",status:"soon"},
- {id:3,name:"Châtelineau",status:"soon"},
- {id:4,name:"Louvain-la-Neuve",status:"soon"},
- {id:5,name:"Marche-en-Famenne",status:"soon"},
- {id:6,name:"Bastogne",status:"soon"},
- {id:7,name:"Flying",status:"soon"},
- {id:8,name:"Corbais",status:"soon"},
- {id:9,name:"Arlon",status:"test"},
- {id:10,name:"BelleFleur",status:"soon"},
- {id:11,name:"Wavre",status:"soon"},
- {id:12,name:"Dinant",status:"soon"}
-];
+        <!-- CHARLEROI -->
 
-const container =
- document.getElementById("shopsGrid");
+        <a
+          class="shop"
+          href="battle.html?shop=Charleroi%20Rive%20Gauche">
 
-shops.forEach(shop => {
+          <div class="shop-icon">🏪</div>
 
- const available =
- shop.status==="active" ||
- shop.status==="test";
+          <div class="shop-info">
 
- const card = document.createElement(
- available ? "a" : "div"
- );
+            <div class="shop-name">
+              Charleroi Rive Gauche
+            </div>
 
- card.className =
- "shop-card "+(available?"available":"soon");
+            <div class="shop-action">
+              Voir la Battle
+            </div>
 
- if(available) {
-  card.href = shop.id===1
-   ? "taches-charleroi.html"
-   : "taches-w2.html?shop="+shop.id;
- }
+          </div>
 
- const icon=document.createElement("div");
- icon.className="shop-icon";
- icon.textContent=
- shop.name==="Flying"?"✈️":"🏬";
+          <div class="arrow">›</div>
 
- const name=document.createElement("div");
- name.className="shop-name";
- name.textContent=shop.name;
+        </a>
 
- const status=document.createElement("span");
- status.className="shop-status";
 
- if(shop.status==="active") {
-  status.textContent="✅ Disponible";
- } else if(shop.status==="test") {
-  status.textContent="🧪 En test";
- } else {
-  status.textContent="Bientôt disponible";
- }
+        <!-- ARLON -->
 
- card.append(icon,name,status);
- container.appendChild(card);
-});
-</script>
+        <a
+          class="shop"
+          href="battle.html?shop=Arlon">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              Arlon
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+        <!-- BASTOGNE -->
+
+        <a
+          class="shop"
+          href="battle.html?shop=Bastogne">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              Bastogne
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+        <!-- CHATELINEAU -->
+
+        <a
+          class="shop"
+          href="battle.html?shop=Chatelineau">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              Chatelineau
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+        <!-- CORBAIS -->
+
+        <a
+          class="shop"
+          href="battle.html?shop=Corbais">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              Corbais
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+        <!-- DINANT -->
+
+        <a
+          class="shop"
+          href="battle.html?shop=Dinant">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              Dinant
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+        <!-- LOUVAIN-LA-NEUVE -->
+
+        <a
+          class="shop"
+          href="battle.html?shop=Louvain-la-Neuve">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              Louvain-la-Neuve
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+        <!-- MARCHE-EN-FAMENNE -->
+
+        <a
+          class="shop"
+          href="battle.html?shop=Marche-en-Famenne">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              Marche-en-Famenne
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+        <!-- NAMUR -->
+
+        <a
+          class="shop"
+          href="battle.html?shop=Namur">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              Namur
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+        <!-- BELLEFLEUR -->
+
+        <a
+          class="shop"
+          href="battle.html?shop=BelleFleur">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              BelleFleur
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+        <!-- WAVRE -->
+
+        <a
+          class="shop"
+          href="battle.html?shop=Wavre">
+
+          <div class="shop-icon">🏪</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              Wavre
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+        <!-- FLYING -->
+
+        <a
+          class="shop"
+          href="battle.html?shop=Flying">
+
+          <div class="shop-icon">✈️</div>
+
+          <div class="shop-info">
+
+            <div class="shop-name">
+              Flying
+            </div>
+
+            <div class="shop-action">
+              Voir la Battle
+            </div>
+
+          </div>
+
+          <div class="arrow">›</div>
+
+        </a>
+
+
+      </div>
+
+
+      <!-- =========================
+           BATTLE DISTRICT
+           ========================= -->
+
+      <div class="district-section">
+
+        <div class="district-title">
+          🏆 Battle District
+        </div>
+
+        <div class="district-description">
+          Quand les shops s'affrontent entre eux.
+        </div>
+
+
+        <a
+          class="district-battle"
+          href="district.html">
+
+          <div class="district-icon">
+            ⚔️
+          </div>
+
+
+          <div class="district-info">
+
+            <div class="district-name">
+              Battle District
+            </div>
+
+            <div class="district-action">
+              Shop VS Shop • Entrer dans l'arène
+            </div>
+
+          </div>
+
+
+          <div class="district-arrow">
+            ›
+          </div>
+
+        </a>
+
+      </div>
+
+
+    </section>
+
+
+    <div class="footer">
+      Proximus • Sales Battle District
+  <br>
+  <span style="font-size: 11px; color: #8b849b;">
+    Designed &amp; Developed by Jordi Meda
+  </span>
+    </div>
+
+  </main>
 
 </body>
 </html>
