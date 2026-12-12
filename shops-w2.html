@@ -914,6 +914,38 @@ document.addEventListener(
 );
 
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+ const container = document.querySelector(".shops");
+
+ if (!container) return;
+
+ const cards = Array.from(
+  container.querySelectorAll(".shop")
+ );
+
+ cards.sort((a, b) => {
+
+  const nameA = a.querySelector(".shop-name")
+   .textContent.trim();
+
+  const nameB = b.querySelector(".shop-name")
+   .textContent.trim();
+
+  if (nameA === "Flying") return 1;
+  if (nameB === "Flying") return -1;
+
+  return nameA.localeCompare(nameB, "fr", {
+   sensitivity: "base"
+  });
+
+ });
+
+ cards.forEach(card => container.appendChild(card));
+
+});
+</script>
 
 </body>
 </html>
