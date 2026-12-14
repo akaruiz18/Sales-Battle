@@ -310,81 +310,92 @@ button:disabled {
   color: #b42318;
 }
 
-/* HISTORIQUE COMPACT ET CENTRE */
+/* HISTORIQUE ULTRA COMPACT */
 
 .history {
-  margin-top: 22px;
+  margin-top: 18px;
 }
 
 .history h2 {
-  margin-bottom: 16px;
-  font-size: 20px;
+  margin-bottom: 13px;
+  font-size: 19px;
 }
 
 .history-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 9px;
 }
 
 .history-item {
-  padding: 15px;
+  padding: 12px 14px;
   background: #faf9fc;
-  border: 2px solid #eee8f4;
-  border-radius: 14px;
+  border: 1px solid #e9e1f0;
+  border-radius: 12px;
   text-align: center;
 }
 
 .history-item h4 {
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   color: #5c2d91;
-  font-size: 17px;
+  font-size: 16px;
+  font-weight: 900;
 }
 
-.history-item p {
-  margin-bottom: 10px;
+.history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 13px;
+  margin-bottom: 9px;
   color: #77707e;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.4;
+}
+
+.history-objective {
+  color: #514a58;
+  font-weight: 700;
 }
 
 .history-players {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 9px;
-  margin: 13px auto;
+  gap: 6px;
+  margin: 7px auto;
 }
 
 .history-player {
-  flex: 0 1 145px;
-  min-width: 105px;
-  padding: 11px 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 7px 10px;
   background: white;
   border: 1px solid #e9e1f0;
-  border-radius: 12px;
-  text-align: center;
+  border-radius: 9px;
+  font-size: 12px;
 }
 
 .history-player.winner {
   background: #e8f7ee;
-  border: 2px solid #74cf9a;
+  border-color: #74cf9a;
+  color: #137347;
 }
 
 .history-player-name {
-  font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
 .history-player-score {
-  margin-top: 6px;
   color: #5c2d91;
-  font-size: 25px;
   font-weight: 900;
+  font-size: 14px;
 }
 
-.history-player.winner .history-player-name,
 .history-player.winner .history-player-score {
   color: #137347;
 }
@@ -393,11 +404,11 @@ button:disabled {
   display: inline-block;
   max-width: 100%;
   margin-top: 7px;
-  padding: 8px 13px;
+  padding: 6px 11px;
   background: #eee6f7;
   color: #5c2d91;
-  border-radius: 10px;
-  font-size: 12px;
+  border-radius: 8px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -511,13 +522,17 @@ button:disabled {
     font-size: 10px;
   }
 
+  .history-item {
+    padding: 11px 9px;
+  }
+
   .history-player {
-    flex-basis: 110px;
-    padding: 9px 7px;
+    padding: 6px 8px;
+    font-size: 11px;
   }
 
   .history-player-score {
-    font-size: 22px;
+    font-size: 13px;
   }
 
   .bottom-actions {
@@ -1414,7 +1429,7 @@ async function manualScore(battle, camp) {
   }
 }
 
-/* HISTORIQUE COMPACT */
+/* HISTORIQUE ULTRA COMPACT */
 
 async function loadHistory() {
 
@@ -1464,6 +1479,8 @@ async function loadHistory() {
 
     const item = make("article", "history-item");
 
+    /* TITRE / KPI */
+
     item.appendChild(
       make(
         "h4",
@@ -1472,11 +1489,37 @@ async function loadHistory() {
       )
     );
 
-    if (text(battle.dates_text)) {
-      item.appendChild(
-        make("p", "", "📅 " + battle.dates_text)
+    /* OBJECTIF ET DATES */
+
+    const meta = make("div", "history-meta");
+
+    if (text(battle.objective)) {
+
+      meta.appendChild(
+        make(
+          "span",
+          "history-objective",
+          "🎯 Objectif : " + battle.objective
+        )
       );
+
     }
+
+    if (text(battle.dates_text)) {
+
+      meta.appendChild(
+        make(
+          "span",
+          "",
+          "📅 " + battle.dates_text
+        )
+      );
+
+    }
+
+    item.appendChild(meta);
+
+    /* PARTICIPANTS ET SCORES */
 
     const players = make("div", "history-players");
 
@@ -1540,14 +1583,14 @@ async function loadHistory() {
       );
 
       const name = make(
-        "div",
+        "span",
         "history-player-name",
         (camp.is_winner ? "🏆 " : "") +
         camp.camp_name
       );
 
       const points = make(
-        "div",
+        "span",
         "history-player-score",
         score(camp.score)
       );
@@ -1558,6 +1601,8 @@ async function loadHistory() {
     });
 
     item.appendChild(players);
+
+    /* CLE D'ENTREE */
 
     if (battle.entry_enabled) {
 
@@ -1585,6 +1630,7 @@ async function loadHistory() {
       );
 
       item.appendChild(entry);
+
     }
 
     items.push(item);
