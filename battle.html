@@ -310,7 +310,7 @@ button:disabled {
   color: #b42318;
 }
 
-/* HISTORIQUE */
+/* HISTORIQUE COMPACT ET CENTRE */
 
 .history {
   margin-top: 22px;
@@ -328,38 +328,88 @@ button:disabled {
 }
 
 .history-item {
-  padding: 16px;
+  padding: 15px;
   background: #faf9fc;
   border: 2px solid #eee8f4;
   border-radius: 14px;
+  text-align: center;
 }
 
 .history-item h4 {
-  margin-bottom: 7px;
+  margin-bottom: 5px;
   color: #5c2d91;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .history-item p {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   color: #77707e;
   font-size: 12px;
   line-height: 1.5;
 }
 
-.history-result {
-  padding: 7px 0;
-  font-size: 13px;
-  font-weight: 700;
+.history-players {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 13px auto;
 }
 
-.winner {
+.history-player {
+  flex: 0 1 145px;
+  min-width: 105px;
+  padding: 11px 9px;
+  background: white;
+  border: 1px solid #e9e1f0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.history-player.winner {
+  background: #e8f7ee;
+  border: 2px solid #74cf9a;
+}
+
+.history-player-name {
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.history-player-score {
+  margin-top: 6px;
+  color: #5c2d91;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.history-player.winner .history-player-name,
+.history-player.winner .history-player-score {
+  color: #137347;
+}
+
+.history-entry {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 7px;
+  padding: 8px 13px;
+  background: #eee6f7;
+  color: #5c2d91;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.history-entry.validated {
+  background: #e8f7ee;
   color: #137347;
 }
 
 .history-empty {
   color: #77707e;
   font-size: 13px;
+  text-align: center;
 }
 
 /* ETATS */
@@ -420,6 +470,7 @@ button:disabled {
 /* MOBILE */
 
 @media (max-width: 650px) {
+
   header h1 {
     font-size: 26px;
   }
@@ -460,6 +511,15 @@ button:disabled {
     font-size: 10px;
   }
 
+  .history-player {
+    flex-basis: 110px;
+    padding: 9px 7px;
+  }
+
+  .history-player-score {
+    font-size: 22px;
+  }
+
   .bottom-actions {
     flex-direction: column;
   }
@@ -474,9 +534,11 @@ button:disabled {
 }
 
 @media (max-width: 350px) {
+
   .camps {
     grid-template-columns: 1fr;
   }
+
 }
 </style>
 </head>
@@ -509,6 +571,7 @@ button:disabled {
 
       <div class="overview-title">
         <h2>⚔️ Battles en cours</h2>
+
         <span class="battle-count" id="battleCount">
           0 Battle
         </span>
@@ -525,7 +588,7 @@ button:disabled {
       class="battles-container">
     </div>
 
-    <!-- HISTORIQUE TOUJOURS VISIBLE -->
+    <!-- HISTORIQUE -->
 
     <section class="card history" id="historySection">
 
@@ -966,14 +1029,6 @@ function renderAllBattles() {
 
   const container = el("battlesContainer");
 
-  /*
-   Conserver les messages et le focus pendant
-   les actualisations automatiques.
-
-   Les sections existantes sont mises à jour
-   sans être détruites lors d'un simple refresh.
-  */
-
   const expectedIds = new Set(
     activeBattles.map(b => "battle-" + b.id)
   );
@@ -1359,7 +1414,7 @@ async function manualScore(battle, camp) {
   }
 }
 
-/* HISTORIQUE */
+/* HISTORIQUE COMPACT */
 
 async function loadHistory() {
 
@@ -1423,58 +1478,21 @@ async function loadHistory() {
       );
     }
 
+    const players = make("div", "history-players");
+
+    let camps = [];
+
     if (isMulti(battle)) {
 
       try {
 
-        const camps = await fetchCamps(battle.id);
+        camps = await fetchCamps(battle.id);
 
         camps.sort(
           (a, b) =>
             score(b.score) - score(a.score) ||
             a.position - b.position
         );
-
-        camps.forEach(camp => {
-
-          item.appendChild(
-            make(
-              "div",
-              "history-result" +
-              (camp.is_winner ? " winner" : ""),
-              (camp.is_winner ? "🏆 " : "") +
-              camp.camp_name +
-              " : " +
-              score(camp.score)
-            )
-          );
-
-        });
-
-        if (battle.entry_enabled) {
-
-          item.appendChild(
-            make(
-              "p",
-              "",
-              "🔑 " +
-              text(battle.entry_kpi) +
-              " : " +
-              text(
-                battle.entry_actual,
-                "Non renseigné"
-              ) +
-              " / " +
-              battle.entry_minimum +
-              (
-                battle.entry_validated
-                  ? " ✓ Validée"
-                  : " • Non atteinte"
-              )
-            )
-          );
-
-        }
 
       } catch (error) {
 
@@ -1488,48 +1506,91 @@ async function loadHistory() {
           )
         );
 
+        items.push(item);
+        continue;
       }
 
     } else {
 
-      const a = score(battle.score_a);
-      const b = score(battle.score_b);
+      const scoreA = score(battle.score_a);
+      const scoreB = score(battle.score_b);
 
-      item.appendChild(
-        make(
-          "div",
-          "history-result",
-          text(battle.side_a, "Côté A") +
-          " : " + a +
-          " | " +
-          text(battle.side_b, "Côté B") +
-          " : " + b
+      camps = [
+        {
+          camp_name: text(battle.side_a, "Côté A"),
+          score: scoreA,
+          is_winner: scoreA > scoreB
+        },
+        {
+          camp_name: text(battle.side_b, "Côté B"),
+          score: scoreB,
+          is_winner: scoreB > scoreA
+        }
+      ];
+
+      camps.sort((a, b) => b.score - a.score);
+    }
+
+    camps.forEach(camp => {
+
+      const card = make(
+        "div",
+        "history-player" +
+        (camp.is_winner ? " winner" : "")
+      );
+
+      const name = make(
+        "div",
+        "history-player-name",
+        (camp.is_winner ? "🏆 " : "") +
+        camp.camp_name
+      );
+
+      const points = make(
+        "div",
+        "history-player-score",
+        score(camp.score)
+      );
+
+      card.append(name, points);
+      players.appendChild(card);
+
+    });
+
+    item.appendChild(players);
+
+    if (battle.entry_enabled) {
+
+      const validated =
+        battle.entry_validated === true;
+
+      const entry = make(
+        "div",
+        "history-entry" +
+        (validated ? " validated" : ""),
+        "🔑 " +
+        text(battle.entry_kpi) +
+        " : " +
+        text(
+          battle.entry_actual,
+          "Non renseigné"
+        ) +
+        " / " +
+        battle.entry_minimum +
+        (
+          validated
+            ? " ✓ Validée"
+            : " ✗ Non atteinte"
         )
       );
 
-      item.appendChild(
-        make(
-          "p",
-          "",
-          a === b
-            ? "🤝 Égalité"
-            : "🏆 " +
-              (
-                a > b
-                  ? text(battle.side_a, "Côté A")
-                  : text(battle.side_b, "Côté B")
-              )
-        )
-      );
-
+      item.appendChild(entry);
     }
 
     items.push(item);
-
   }
 
   list.replaceChildren(...items);
-
 }
 
 /* INITIALISATION */
@@ -1560,19 +1621,13 @@ window.addEventListener(
 
     await loadAllBattles();
 
-    /*
-     Actualisation des scores toutes les 2 secondes.
-     L'historique est actualisé séparément.
-    */
+    /* Actualisation des scores */
 
     setInterval(() => {
       loadAllBattles();
     }, 2000);
 
-    /*
-     Actualiser l'historique toutes les 30 secondes,
-     pour afficher les battles récemment clôturées.
-    */
+    /* Actualisation de l'historique */
 
     setInterval(() => {
       loadHistory();
