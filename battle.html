@@ -1,1138 +1,1327 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Sales Battle</title>
 
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 
 <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+* {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+}
 
-    [hidden] {
-      display: none !important;
-    }
+[hidden] {
+ display: none !important;
+}
 
-    body {
-      min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f5f3f8;
-      color: #25212c;
-    }
+body {
+ min-height: 100vh;
+ font-family: Arial, Helvetica, sans-serif;
+ background: #f5f3f8;
+ color: #25212c;
+}
 
-    header {
-      padding: 22px 20px 55px;
-      text-align: center;
-      color: white;
-      background: linear-gradient(135deg, #5c2d91, #8a3ffc);
-    }
+header {
+ padding: 22px 20px 55px;
+ text-align: center;
+ color: white;
+ background: linear-gradient(135deg, #5c2d91, #8a3ffc);
+}
 
-    .brand {
-      margin-bottom: 8px;
-      font-size: 14px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      opacity: 0.8;
-    }
+.brand {
+ margin-bottom: 8px;
+ font-size: 14px;
+ letter-spacing: 2px;
+ text-transform: uppercase;
+ opacity: 0.8;
+}
 
-    header h1 {
-      font-size: 30px;
-      font-weight: 800;
-    }
+header h1 {
+ font-size: 30px;
+ font-weight: 800;
+}
 
-    .shop-name {
-      margin-top: 9px;
-      font-size: 17px;
-      font-weight: 700;
-      opacity: 0.9;
-    }
+.shop-name {
+ margin-top: 9px;
+ font-size: 17px;
+ font-weight: 700;
+ opacity: 0.9;
+}
 
-    .container {
-      width: 100%;
-      max-width: 900px;
-      margin: -32px auto 40px;
-      padding: 0 16px;
-    }
+.container {
+ width: 100%;
+ max-width: 900px;
+ margin: -32px auto 40px;
+ padding: 0 16px;
+}
 
-    .battle-card {
-      min-height: 430px;
-      padding: 28px;
-      background: white;
-      border-radius: 22px;
-      box-shadow: 0 10px 35px rgba(58, 31, 90, 0.12);
-    }
+.battle-card {
+ min-height: 430px;
+ padding: 28px;
+ background: white;
+ border-radius: 22px;
+ box-shadow: 0 10px 35px rgba(58,31,90,0.12);
+}
 
-    .battle-info {
-      margin-bottom: 28px;
-      text-align: center;
-    }
+.battle-info {
+ margin-bottom: 28px;
+ text-align: center;
+}
 
-    .live {
-      display: inline-block;
-      margin-bottom: 14px;
-      padding: 7px 14px;
-      color: #5c2d91;
-      background: #eee6f7;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: 700;
-    }
+.live {
+ display: inline-block;
+ margin-bottom: 14px;
+ padding: 7px 14px;
+ color: #5c2d91;
+ background: #eee6f7;
+ border-radius: 50px;
+ font-size: 12px;
+ font-weight: 700;
+}
 
-    .kpi {
-      margin-bottom: 8px;
-      color: #5c2d91;
-      font-size: 27px;
-      font-weight: 800;
-    }
+.kpi {
+ margin-bottom: 8px;
+ color: #5c2d91;
+ font-size: 27px;
+ font-weight: 800;
+}
 
-    .objective {
-      margin-bottom: 5px;
-      color: #55505e;
-      font-size: 16px;
-    }
+.objective {
+ margin-bottom: 5px;
+ color: #55505e;
+ font-size: 16px;
+}
 
-    .dates {
-      color: #918a99;
-      font-size: 14px;
-    }
+.dates {
+ color: #918a99;
+ font-size: 14px;
+}
 
-    .battle {
-      display: grid;
-      grid-template-columns: 1fr 90px 1fr;
-      align-items: center;
-      gap: 16px;
-    }
+.battle {
+ display: grid;
+ grid-template-columns: 1fr 90px 1fr;
+ align-items: center;
+ gap: 16px;
+}
 
-    .competitor {
-      padding: 25px 16px;
-      text-align: center;
-      background: #faf9fc;
-      border: 2px solid #eee8f4;
-      border-radius: 18px;
-    }
+.competitor {
+ padding: 25px 16px;
+ text-align: center;
+ background: #faf9fc;
+ border: 2px solid #eee8f4;
+ border-radius: 18px;
+}
 
-    .competitor-name {
-      min-height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 21px;
-      font-weight: 750;
-      overflow-wrap: anywhere;
-    }
+.competitor-name {
+ min-height: 52px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 21px;
+ font-weight: 750;
+ overflow-wrap: anywhere;
+}
 
-    .score {
-      margin: 18px 0;
-      color: #5c2d91;
-      font-size: 76px;
-      font-weight: 900;
-      line-height: 1;
-    }
+.score {
+ margin: 18px 0;
+ color: #5c2d91;
+ font-size: 76px;
+ font-weight: 900;
+ line-height: 1;
+}
 
-    .buttons {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
+.buttons {
+ display: flex;
+ justify-content: center;
+ gap: 10px;
+}
 
-    button {
-      height: 54px;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 24px;
-      font-weight: 800;
-      transition: 0.15s;
-      touch-action: manipulation;
-    }
+button {
+ height: 54px;
+ border: none;
+ border-radius: 12px;
+ cursor: pointer;
+ font-size: 24px;
+ font-weight: 800;
+ transition: 0.15s;
+ touch-action: manipulation;
+}
 
-    button:active {
-      transform: scale(0.94);
-    }
+button:active {
+ transform: scale(0.94);
+}
 
-    button:disabled {
-      cursor: wait;
-      opacity: 0.55;
-    }
+button:disabled {
+ cursor: wait;
+ opacity: 0.55;
+}
 
-    .minus {
-      width: 60px;
-      color: #645d69;
-      background: #eeeaf2;
-    }
+.minus {
+ width: 60px;
+ color: #645d69;
+ background: #eeeaf2;
+}
 
-    .plus {
-      width: 105px;
-      color: white;
-      background: #5c2d91;
-    }
+.plus {
+ width: 105px;
+ color: white;
+ background: #5c2d91;
+}
 
-    .plus:hover {
-      background: #7226b9;
-    }
+.plus:hover {
+ background: #7226b9;
+}
 
-    .versus {
-      width: 66px;
-      height: 66px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: auto;
-      color: white;
-      background: #5c2d91;
-      border-radius: 50%;
-      font-size: 17px;
-      font-weight: 900;
-      box-shadow: 0 6px 16px rgba(92, 45, 145, 0.28);
-    }
+/* MODIFICATION MANUELLE */
 
-    .loading,
-    .error-state {
-      min-height: 350px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      text-align: center;
-      color: #5c2d91;
-    }
+.manual-button {
+ display: block;
+ width: 100%;
+ height: 39px;
+ margin-top: 13px;
+ background: #eee6f7;
+ color: #5c2d91;
+ font-size: 13px;
+ font-weight: 800;
+}
 
-    .empty-state {
-      min-height: 350px;
-      text-align: center;
-      color: #5c2d91;
-    }
+.manual-button:hover {
+ background: #e2d3f5;
+}
 
-    .empty-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      padding-top: 40px;
-    }
+.versus {
+ width: 66px;
+ height: 66px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ margin: auto;
+ color: white;
+ background: #5c2d91;
+ border-radius: 50%;
+ font-size: 17px;
+ font-weight: 900;
+ box-shadow: 0 6px 16px rgba(92,45,145,0.28);
+}
 
-    .state-icon {
-      font-size: 48px;
-    }
+.loading,
+.error-state {
+ min-height: 350px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ gap: 12px;
+ text-align: center;
+ color: #5c2d91;
+}
 
-    .loading h2,
-    .empty-state h2,
-    .error-state h2 {
-      font-size: 23px;
-    }
+.empty-state {
+ min-height: 350px;
+ text-align: center;
+ color: #5c2d91;
+}
 
-    .loading p,
-    .empty-state p,
-    .error-state p {
-      color: #77707e;
-      line-height: 1.5;
-    }
+.empty-header {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 12px;
+ padding-top: 40px;
+}
 
-    .connection-message {
-      min-height: 20px;
-      margin-top: 18px;
-      text-align: center;
-      color: #77707e;
-      font-size: 13px;
-    }
+.state-icon {
+ font-size: 48px;
+}
 
-    .connection-message.error {
-      color: #b42318;
-      font-weight: 700;
-    }
+.loading h2,
+.empty-state h2,
+.error-state h2 {
+ font-size: 23px;
+}
 
-    .history-section {
-      width: 100%;
-      max-width: 680px;
-      margin: 28px auto 0;
-      padding-top: 24px;
-      border-top: 2px solid #eee8f4;
-    }
+.loading p,
+.empty-state p,
+.error-state p {
+ color: #77707e;
+ line-height: 1.5;
+}
 
-    .history-title {
-      margin-bottom: 18px;
-      color: #5c2d91;
-      font-size: 21px;
-      font-weight: 900;
-    }
+.connection-message {
+ min-height: 20px;
+ margin-top: 18px;
+ text-align: center;
+ color: #77707e;
+ font-size: 13px;
+}
 
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
+.connection-message.error {
+ color: #b42318;
+ font-weight: 700;
+}
 
-    .history-item {
-      width: 100%;
-      padding: 17px;
-      background: #faf9fc;
-      border: 2px solid #eee8f4;
-      border-radius: 17px;
-    }
+/* HISTORIQUE */
 
-    .history-kpi {
-      margin-bottom: 13px;
-      color: #5c2d91;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-    }
+.history-section {
+ width: 100%;
+ max-width: 680px;
+ margin: 28px auto 0;
+ padding-top: 24px;
+ border-top: 2px solid #eee8f4;
+}
+
+.history-title {
+ margin-bottom: 18px;
+ color: #5c2d91;
+ font-size: 21px;
+ font-weight: 900;
+}
+
+.history-list {
+ display: flex;
+ flex-direction: column;
+ gap: 13px;
+}
+
+.history-item {
+ width: 100%;
+ padding: 17px;
+ background: #faf9fc;
+ border: 2px solid #eee8f4;
+ border-radius: 17px;
+}
+
+.history-kpi {
+ margin-bottom: 13px;
+ color: #5c2d91;
+ font-size: 15px;
+ font-weight: 900;
+ letter-spacing: 0.3px;
+ text-transform: uppercase;
+}
+
 .history-dates {
  margin: -5px 0 13px;
  color: #918a99;
  font-size: 12px;
- font-weight: 500;
  text-align: center;
 }
-    .history-result {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: stretch;
-      gap: 12px;
-    }
 
-    .history-player {
-      min-height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      color: #514a58;
-      background: white;
-      border: 2px solid #eee8f4;
-      border-radius: 12px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-    }
+.history-result {
+ display: grid;
+ grid-template-columns: 1fr auto 1fr;
+ align-items: stretch;
+ gap: 12px;
+}
 
-    .history-player.winner {
-      color: #137347;
-      background: #e8f7ee;
-      border-color: #74cf9a;
-      font-weight: 900;
-      box-shadow: 0 3px 10px rgba(22, 121, 74, 0.08);
-    }
+.history-player {
+ min-height: 58px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ padding: 10px;
+ color: #514a58;
+ background: white;
+ border: 2px solid #eee8f4;
+ border-radius: 12px;
+ font-weight: 700;
+ overflow-wrap: anywhere;
+}
 
-    .history-score {
-      min-width: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #5c2d91;
-      font-size: 22px;
-      font-weight: 900;
-    }
+.history-player.winner {
+ color: #137347;
+ background: #e8f7ee;
+ border-color: #74cf9a;
+ font-weight: 900;
+}
 
-    .history-draw {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 6px 12px;
-      color: #645d69;
-      background: #eeeaf2;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 800;
-    }
+.history-score {
+ min-width: 82px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #5c2d91;
+ font-size: 22px;
+ font-weight: 900;
+}
 
-    .bottom-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 18px;
-    }
+.history-draw {
+ display: inline-block;
+ margin-top: 12px;
+ padding: 6px 12px;
+ color: #645d69;
+ background: #eeeaf2;
+ border-radius: 50px;
+ font-size: 13px;
+ font-weight: 800;
+}
 
-    .nav-link {
-      padding: 12px 16px;
-      color: #5c2d91;
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(58, 31, 90, 0.08);
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-    }
+/* NAVIGATION */
 
-    .manager-link {
-      padding: 12px 16px;
-      color: white;
-      background: #5c2d91;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 800;
-      text-decoration: none;
-    }
+.bottom-actions {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ margin-top: 18px;
+}
 
-    .footer {
-      margin-top: 22px;
-      text-align: center;
-      color: #9a94a0;
-      font-size: 12px;
-    }
+.nav-link {
+ padding: 12px 16px;
+ color: #5c2d91;
+ background: white;
+ border-radius: 12px;
+ box-shadow: 0 4px 14px rgba(58,31,90,0.08);
+ font-size: 14px;
+ font-weight: 700;
+ text-decoration: none;
+}
 
-    @media (max-width: 650px) {
-      header h1 {
-        font-size: 27px;
-      }
+.manager-link {
+ padding: 12px 16px;
+ color: white;
+ background: #5c2d91;
+ border-radius: 12px;
+ font-size: 14px;
+ font-weight: 800;
+ text-decoration: none;
+}
 
-      .battle-card {
-        padding: 22px 14px;
-      }
+.footer {
+ margin-top: 22px;
+ text-align: center;
+ color: #9a94a0;
+ font-size: 12px;
+}
 
-      .battle {
-        grid-template-columns: 1fr;
-      }
+/* MOBILE */
 
-      .versus {
-        width: 54px;
-        height: 54px;
-      }
+@media (max-width:650px) {
 
-      .score {
-        font-size: 65px;
-      }
+ header h1 {
+  font-size: 27px;
+ }
 
-      .competitor-name {
-        min-height: auto;
-      }
+ .battle-card {
+  padding: 22px 14px;
+ }
 
-      .bottom-actions {
-        flex-direction: column;
-      }
+ .battle {
+  grid-template-columns: 1fr;
+ }
 
-      .nav-link,
-      .manager-link {
-        width: 100%;
-        text-align: center;
-      }
+ .versus {
+  width: 54px;
+  height: 54px;
+ }
 
-      .history-result {
-        grid-template-columns: 1fr;
-      }
+ .score {
+  font-size: 65px;
+ }
 
-      .history-score {
-        min-height: 35px;
-      }
+ .competitor-name {
+  min-height: auto;
+ }
 
-      .empty-header {
-        padding-top: 20px;
-      }
-    }
-  </style>
+ .bottom-actions {
+  flex-direction: column;
+ }
+
+ .nav-link,
+ .manager-link {
+  width: 100%;
+  text-align: center;
+ }
+
+ .history-result {
+  grid-template-columns: 1fr;
+ }
+
+ .history-score {
+  min-height: 35px;
+ }
+
+ .empty-header {
+  padding-top: 20px;
+ }
+
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="brand">Proximus</div>
-    <h1>⚔️ SALES BATTLE ⚔️</h1>
-    <div class="shop-name" id="shopName">-</div>
-  </header>
+<header>
+ <div class="brand">Proximus</div>
+ <h1>⚔️ SALES BATTLE ⚔️</h1>
+ <div class="shop-name" id="shopName">-</div>
+</header>
 
-  <main class="container">
+<main class="container">
 
-    <section class="battle-card">
+<section class="battle-card">
 
-      <div id="loadingState" class="loading">
-        <div class="state-icon">⚔️</div>
-        <h2>Chargement de la Battle</h2>
-        <p>Connexion au score en cours...</p>
-      </div>
+<div id="loadingState" class="loading">
+ <div class="state-icon">⚔️</div>
+ <h2>Chargement de la Battle</h2>
+ <p>Connexion au score en cours...</p>
+</div>
 
-      <div id="emptyState" class="empty-state" hidden>
+<div id="emptyState" class="empty-state" hidden>
 
-        <div class="empty-header">
-          <div class="state-icon">🏁</div>
+ <div class="empty-header">
+  <div class="state-icon">🏁</div>
+  <h2>Aucune Battle en cours</h2>
+  <p id="emptyText">
+   Aucune Battle n'est actuellement organisée dans ce shop.
+  </p>
+ </div>
 
-          <h2>Aucune Battle en cours</h2>
+ <div id="historySection" class="history-section" hidden>
+  <div class="history-title">
+   🏆 Les 3 dernières Battles
+  </div>
+  <div id="historyList" class="history-list"></div>
+ </div>
 
-          <p id="emptyText">
-            Aucune Battle n'est actuellement organisée dans ce shop.
-          </p>
-        </div>
+</div>
 
-        <div id="historySection" class="history-section" hidden>
-          <div class="history-title">
-            🏆 Les 3 dernières Battles
-          </div>
+<div id="errorState" class="error-state" hidden>
+ <div class="state-icon">⚠️</div>
+ <h2>Impossible d'afficher la Battle</h2>
+ <p id="errorText">Une erreur est survenue.</p>
+</div>
 
-          <div id="historyList" class="history-list"></div>
-        </div>
+<div id="battleContent" hidden>
 
-      </div>
+ <div class="battle-info">
+  <div class="live">● BATTLE EN COURS</div>
+  <div class="kpi" id="kpi">-</div>
+  <div class="objective" id="objective"></div>
+  <div class="dates" id="datesText"></div>
+ </div>
 
-      <div id="errorState" class="error-state" hidden>
-        <div class="state-icon">⚠️</div>
+ <div class="battle">
 
-        <h2>Impossible d'afficher la Battle</h2>
+  <!-- EQUIPE A -->
 
-        <p id="errorText">
-          Une erreur est survenue.
-        </p>
-      </div>
+  <div class="competitor">
 
-      <div id="battleContent" hidden>
+   <div class="competitor-name" id="sideA">-</div>
 
-        <div class="battle-info">
-          <div class="live">● BATTLE EN COURS</div>
-          <div class="kpi" id="kpi">-</div>
-          <div class="objective" id="objective"></div>
-          <div class="dates" id="datesText"></div>
-        </div>
+   <div class="score" id="scoreA">0</div>
 
-        <div class="battle">
+   <div class="buttons">
 
-          <div class="competitor">
-            <div class="competitor-name" id="sideA">-</div>
-            <div class="score" id="scoreA">0</div>
+    <button
+     type="button"
+     class="minus score-button-a"
+     onclick="changeScore('A',-1)">
+     −
+    </button>
 
-            <div class="buttons">
-              <button
-                type="button"
-                class="minus score-button-a"
-                aria-label="Retirer un point au côté A"
-                onclick="changeScore('A', -1)">
-                −
-              </button>
+    <button
+     type="button"
+     class="plus score-button-a"
+     onclick="changeScore('A',1)">
+     +1
+    </button>
 
-              <button
-                type="button"
-                class="plus score-button-a"
-                aria-label="Ajouter un point au côté A"
-                onclick="changeScore('A', 1)">
-                +1
-              </button>
-            </div>
-          </div>
+   </div>
 
-          <div class="versus">VS</div>
+   <button
+    type="button"
+    class="manual-button score-button-a"
+    onclick="manualScore('A')">
+    ✏️ Modifier le score
+   </button>
 
-          <div class="competitor">
-            <div class="competitor-name" id="sideB">-</div>
-            <div class="score" id="scoreB">0</div>
+  </div>
 
-            <div class="buttons">
-              <button
-                type="button"
-                class="minus score-button-b"
-                aria-label="Retirer un point au côté B"
-                onclick="changeScore('B', -1)">
-                −
-              </button>
+  <div class="versus">VS</div>
 
-              <button
-                type="button"
-                class="plus score-button-b"
-                aria-label="Ajouter un point au côté B"
-                onclick="changeScore('B', 1)">
-                +1
-              </button>
-            </div>
-          </div>
+  <!-- EQUIPE B -->
 
-        </div>
+  <div class="competitor">
 
-        <div
-          id="connectionMessage"
-          class="connection-message"
-          aria-live="polite">
-        </div>
+   <div class="competitor-name" id="sideB">-</div>
 
-      </div>
+   <div class="score" id="scoreB">0</div>
 
-    </section>
+   <div class="buttons">
 
-   <div class="bottom-actions">
+    <button
+     type="button"
+     class="minus score-button-b"
+     onclick="changeScore('B',-1)">
+     −
+    </button>
+
+    <button
+     type="button"
+     class="plus score-button-b"
+     onclick="changeScore('B',1)">
+     +1
+    </button>
+
+   </div>
+
+   <button
+    type="button"
+    class="manual-button score-button-b"
+    onclick="manualScore('B')">
+    ✏️ Modifier le score
+   </button>
+
+  </div>
+
+ </div>
+
+ <div
+  id="connectionMessage"
+  class="connection-message"
+  aria-live="polite">
+ </div>
+
+</div>
+
+</section>
+
+<div class="bottom-actions">
+
  <a class="nav-link" href="shops-w2.html">
- ← Changer de shop
+  ← Changer de shop
  </a>
 
-      <a class="manager-link" id="managerLink" href="#">
-        ⚙️ Manager
-      </a>
-    </div>
+ <a class="manager-link" id="managerLink" href="#">
+  ⚙️ Manager
+ </a>
 
-    <div class="footer">
-      Proximus • Sales Battle
-    </div>
+</div>
 
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="footer">
+ Proximus • Sales Battle
+</div>
 
-  <script>
-    const SUPABASE_URL =
-      "https://uifdzfvionyqpqasvubu.supabase.co";
+</main>
 
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_tCPXtXUjCyFNV2dHnuKR3g_mOMr-Mms";
-
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
-
-    const ALLOWED_SHOPS = [
-      "Charleroi Rive Gauche",
-      "Arlon",
-      "Bastogne",
-      "Chatelineau",
-      "Corbais",
-      "Dinant",
-      "Louvain-la-Neuve",
-      "Marche-en-Famenne",
-      "Namur",
-      "BelleFleur",
-      "Wavre",
-      "Flying"
-    ];
-
-    const params = new URLSearchParams(
-      window.location.search
-    );
-
-    const currentShop = params.get("shop");
-
-    let activeBattle = null;
-    let refreshRunning = false;
-
-    const loadingState =
-      document.getElementById("loadingState");
-
-    const emptyState =
-      document.getElementById("emptyState");
-
-    const errorState =
-      document.getElementById("errorState");
-
-    const battleContent =
-      document.getElementById("battleContent");
-
-    const connectionMessage =
-      document.getElementById("connectionMessage");
-
-    const historySection =
-      document.getElementById("historySection");
-
-    const historyList =
-      document.getElementById("historyList");
-
-    function safeText(value, fallback = "") {
-      const text = String(value ?? "").trim();
-      return text || fallback;
-    }
-
-    function validateShop() {
-      if (
-        !currentShop ||
-        !ALLOWED_SHOPS.includes(currentShop)
-      ) {
-        loadingState.hidden = true;
-        emptyState.hidden = true;
-        battleContent.hidden = true;
-        errorState.hidden = false;
-
-        document.getElementById("errorText").textContent =
-          "Shop incorrect ou non sélectionné. Retourne à l'accueil et sélectionne ton shop.";
-
-        document.getElementById("shopName").textContent =
-          "Shop non sélectionné";
-
-        document.getElementById("managerLink").hidden = true;
-
-        return false;
-      }
-
-      document.getElementById("shopName").textContent =
-        currentShop;
-
-      document.title =
-        "Sales Battle - " + currentShop;
-
-      document.getElementById("emptyText").textContent =
-        "Aucune Battle n'est actuellement organisée à " +
-        currentShop +
-        ".";
-
-      document.getElementById("managerLink").href =
-        "manager.html?shop=" +
-        encodeURIComponent(currentShop);
-
-      return true;
-    }
-
-    function showLoading() {
-      loadingState.hidden = false;
-      emptyState.hidden = true;
-      errorState.hidden = true;
-      battleContent.hidden = true;
-    }
-
-    function showEmpty() {
-      loadingState.hidden = true;
-      emptyState.hidden = false;
-      errorState.hidden = true;
-      battleContent.hidden = true;
-    }
-
-    function showError(message) {
-      loadingState.hidden = true;
-      emptyState.hidden = true;
-      errorState.hidden = false;
-      battleContent.hidden = true;
-
-      document.getElementById("errorText").textContent =
-        message;
-    }
-
-    function showBattle() {
-      loadingState.hidden = true;
-      emptyState.hidden = true;
-      errorState.hidden = true;
-      battleContent.hidden = false;
-    }
-
-    function showMessage(message, isError = false) {
-      connectionMessage.textContent = message;
-
-      connectionMessage.classList.toggle(
-        "error",
-        isError
-      );
-    }
-
-    function displayBattle(battle) {
-      activeBattle = battle;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-      document.getElementById("kpi").textContent =
-        safeText(battle.kpi, "Sales Battle");
+<script>
 
-      const objective =
-        safeText(battle.objective);
+"use strict";
 
-      document.getElementById("objective").textContent =
-        objective
-          ? "🎯 Objectif : " + objective
-          : "";
+/* CONFIGURATION */
 
-      document.getElementById("datesText").textContent =
-        safeText(battle.dates_text);
+const SUPABASE_URL =
+"https://uifdzfvionyqpqasvubu.supabase.co";
 
-      document.getElementById("sideA").textContent =
-        safeText(battle.side_a, "Côté A");
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_tCPXtXUjCyFNV2dHnuKR3g_mOMr-Mms";
 
-      document.getElementById("sideB").textContent =
-        safeText(battle.side_b, "Côté B");
+const supabaseClient =
+window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_PUBLISHABLE_KEY
+);
 
-      document.getElementById("scoreA").textContent =
-        Number(battle.score_a) || 0;
+const ALLOWED_SHOPS = [
+ "Charleroi Rive Gauche",
+ "Arlon",
+ "Bastogne",
+ "Chatelineau",
+ "Corbais",
+ "Dinant",
+ "Louvain-la-Neuve",
+ "Marche-en-Famenne",
+ "Namur",
+ "BelleFleur",
+ "Wavre",
+ "Flying"
+];
 
-      document.getElementById("scoreB").textContent =
-        Number(battle.score_b) || 0;
+const params =
+new URLSearchParams(window.location.search);
 
-      historySection.hidden = true;
+const currentShop = params.get("shop");
 
-      showBattle();
-    }
+let activeBattle = null;
+let refreshRunning = false;
+let pendingScoreChanges = 0;
+let manualDialogOpen = false;
+let scoreOperationRunning = false;
 
-    async function loadBattleHistory() {
-      const { data, error } = await supabaseClient
-        .from("Battles")
-        .select(
- "id, side_a, side_b, score_a, score_b, kpi, created_at, dates_text"
-)
-        .eq("shop", currentShop)
-        .eq("status", "closed")
-        .order("created_at", {
-          ascending: false
-        })
-        .limit(3);
+const loadingState =
+document.getElementById("loadingState");
 
-      if (error) {
-        console.error(
-          "Erreur de chargement de l'historique :",
-          error
-        );
+const emptyState =
+document.getElementById("emptyState");
 
-        historyList.innerHTML = "";
-        historySection.hidden = true;
-        return;
-      }
+const errorState =
+document.getElementById("errorState");
 
-      historyList.innerHTML = "";
+const battleContent =
+document.getElementById("battleContent");
 
-      if (!data || data.length === 0) {
-        historySection.hidden = true;
-        return;
-      }
+const connectionMessage =
+document.getElementById("connectionMessage");
 
-      data.forEach(battle => {
-        const scoreA =
-          Number(battle.score_a) || 0;
+const historySection =
+document.getElementById("historySection");
 
-        const scoreB =
-          Number(battle.score_b) || 0;
+const historyList =
+document.getElementById("historyList");
 
-        const sideA =
-          safeText(battle.side_a, "Côté A");
+/* OUTILS */
 
-        const sideB =
-          safeText(battle.side_b, "Côté B");
-
-        const kpi =
-          safeText(battle.kpi, "Sales Battle");
-
-        const winnerA = scoreA > scoreB;
-        const winnerB = scoreB > scoreA;
-        const draw = scoreA === scoreB;
-
-        const item =
-          document.createElement("article");
-
-        item.className = "history-item";
-
-        const kpiElement =
-          document.createElement("div");
-
-        kpiElement.className = "history-kpi";
-        kpiElement.textContent = "🎯 " + kpi;
-        const datesElement =
- document.createElement("div");
-
-datesElement.className = "history-dates";
-
-const datesText = safeText(battle.dates_text);
-
-datesElement.textContent =
- datesText ? "📅 " + datesText : "";
-
-        const result =
-          document.createElement("div");
-
-        result.className = "history-result";
-
-        const playerA =
-          document.createElement("div");
-
-        playerA.className = "history-player";
-
-        if (winnerA) {
-          playerA.classList.add("winner");
-        }
-
-        playerA.textContent =
-          (winnerA ? "🏆 " : "") + sideA;
-
-        const score =
-          document.createElement("div");
-
-        score.className = "history-score";
-        score.textContent =
-          scoreA + " - " + scoreB;
-
-        const playerB =
-          document.createElement("div");
-
-        playerB.className = "history-player";
-
-        if (winnerB) {
-          playerB.classList.add("winner");
-        }
-
-        playerB.textContent =
-          (winnerB ? "🏆 " : "") + sideB;
-
-        result.appendChild(playerA);
-        result.appendChild(score);
-        result.appendChild(playerB);
-
-        item.appendChild(kpiElement);
-
-if (datesText) {
- item.appendChild(datesElement);
+function safeText(value, fallback = "") {
+ const text = String(value ?? "").trim();
+ return text || fallback;
 }
 
-item.appendChild(result);
+function scoreValue(value) {
+ const number = Number(value);
+ return Number.isFinite(number) ? number : 0;
+}
 
-        if (draw) {
-          const drawElement =
-            document.createElement("div");
+function setScoreButtonsDisabled(disabled) {
 
-          drawElement.className = "history-draw";
-          drawElement.textContent = "🤝 Égalité";
+ document.querySelectorAll(
+  ".score-button-a, .score-button-b"
+ ).forEach(button => {
+  button.disabled = disabled;
+ });
 
-          item.appendChild(drawElement);
-        }
+}
 
-        historyList.appendChild(item);
-      });
+function validateShop() {
 
-      historySection.hidden = false;
-    }
+ if (
+  !currentShop ||
+  !ALLOWED_SHOPS.includes(currentShop)
+ ) {
 
-    async function loadInitialScreen() {
-      showLoading();
+  loadingState.hidden = true;
+  emptyState.hidden = true;
+  battleContent.hidden = true;
+  errorState.hidden = false;
 
-      const { data, error } = await supabaseClient
-        .from("Battles")
-        .select("*")
-        .eq("status", "active")
-        .eq("shop", currentShop)
-        .order("created_at", {
-          ascending: false
-        })
-        .limit(1)
-        .maybeSingle();
+  document.getElementById("errorText").textContent =
+  "Shop incorrect ou non sélectionné.";
 
-      if (error) {
-        console.error(
-          "Erreur de chargement de la Battle :",
-          error
-        );
+  document.getElementById("shopName").textContent =
+  "Shop non sélectionné";
 
-        showError(
-          "La Battle n'a pas pu être chargée. Vérifie la connexion à Supabase."
-        );
+  document.getElementById("managerLink").hidden = true;
 
-        return;
-      }
+  return false;
+ }
 
-      if (data) {
-        displayBattle(data);
-        return;
-      }
+ document.getElementById("shopName").textContent =
+ currentShop;
 
-      activeBattle = null;
+ document.title =
+ "Sales Battle - " + currentShop;
 
-      /*
-        L'historique est chargé avant d'afficher
-        l'écran vide pour éviter tout clignotement.
-      */
-      await loadBattleHistory();
+ document.getElementById("emptyText").textContent =
+ "Aucune Battle n'est actuellement organisée à " +
+ currentShop + ".";
 
-      showEmpty();
-    }
+ document.getElementById("managerLink").href =
+ "manager.html?shop=" +
+ encodeURIComponent(currentShop);
 
-    function disableSideButtons(side, disabled) {
-      const selector =
-        side === "A"
-          ? ".score-button-a"
-          : ".score-button-b";
+ return true;
+}
 
-      document
-        .querySelectorAll(selector)
-        .forEach(button => {
-          button.disabled = disabled;
-        });
-    }
+/* AFFICHAGE */
 
-    async function changeScore(side, amount) {
-      if (!activeBattle) {
-        return;
-      }
+function showLoading() {
+ loadingState.hidden = false;
+ emptyState.hidden = true;
+ errorState.hidden = true;
+ battleContent.hidden = true;
+}
 
-      const scoreField =
-        side === "A"
-          ? "score_a"
-          : "score_b";
+function showEmpty() {
+ loadingState.hidden = true;
+ emptyState.hidden = false;
+ errorState.hidden = true;
+ battleContent.hidden = true;
+}
 
-      const currentScore =
-        Number(activeBattle[scoreField]) || 0;
+function showError(message) {
+ loadingState.hidden = true;
+ emptyState.hidden = true;
+ errorState.hidden = false;
+ battleContent.hidden = true;
 
-      const newScore =
-        Math.max(0, currentScore + amount);
+ document.getElementById("errorText").textContent =
+ message;
+}
 
-      if (newScore === currentScore) {
-        return;
-      }
+function showBattle() {
+ loadingState.hidden = true;
+ emptyState.hidden = true;
+ errorState.hidden = true;
+ battleContent.hidden = false;
+}
 
-      disableSideButtons(side, true);
+function showMessage(message, isError = false) {
 
-      showMessage(
-        "Mise à jour du score..."
-      );
+ connectionMessage.textContent = message;
 
-      /*
-        Correction importante :
-        le nom réel de la colonne est score_a ou score_b.
-      */
-      const changes = {
-  [scoreField]: newScore
-};
+ connectionMessage.classList.toggle(
+  "error",
+  isError
+ );
+}
 
-      const { data, error } = await supabaseClient
-        .from("Battles")
-        .update(changes)
-        .eq("id", activeBattle.id)
-        .eq("shop", currentShop)
-        .eq("status", "active")
-        .select()
-        .single();
+function displayBattle(battle) {
 
-      disableSideButtons(side, false);
+ activeBattle = battle;
 
-      if (error) {
-        console.error(
-          "Erreur de mise à jour du score :",
-          error
-        );
+ document.getElementById("kpi").textContent =
+ safeText(battle.kpi, "Sales Battle");
 
-        showMessage(
-          "Le score n'a pas pu être enregistré.",
-          true
-        );
+ const objective =
+ safeText(battle.objective);
 
-        return;
-      }
+ document.getElementById("objective").textContent =
+ objective ? "🎯 Objectif : " + objective : "";
 
-      displayBattle(data);
+ document.getElementById("datesText").textContent =
+ safeText(battle.dates_text);
 
-      showMessage(
-        "Score enregistré ✓"
-      );
+ document.getElementById("sideA").textContent =
+ safeText(battle.side_a, "Côté A");
 
-      window.setTimeout(() => {
-        if (
-          connectionMessage.textContent ===
-          "Score enregistré ✓"
-        ) {
-          showMessage("");
-        }
-      }, 1200);
-    }
+ document.getElementById("sideB").textContent =
+ safeText(battle.side_b, "Côté B");
 
-    async function refreshPageData() {
-      if (refreshRunning) {
-        return;
-      }
+ document.getElementById("scoreA").textContent =
+ scoreValue(battle.score_a);
 
-      refreshRunning = true;
+ document.getElementById("scoreB").textContent =
+ scoreValue(battle.score_b);
 
-      try {
-        /*
-          Aucune Battle actuellement affichée :
-          on vérifie seulement si une nouvelle Battle
-          a été lancée. L'historique reste intact.
-        */
-        if (!activeBattle) {
-          const { data, error } = await supabaseClient
-            .from("Battles")
-            .select("*")
-            .eq("status", "active")
-            .eq("shop", currentShop)
-            .order("created_at", {
-              ascending: false
-            })
-            .limit(1)
-            .maybeSingle();
+ historySection.hidden = true;
 
-          if (error || !data) {
-            return;
-          }
+ showBattle();
+}
 
-          displayBattle(data);
-          return;
-        }
+/* HISTORIQUE */
 
-        /*
-          Une Battle est affichée :
-          on récupère sa version actuelle.
-        */
-        const { data, error } = await supabaseClient
-          .from("Battles")
-          .select("*")
-          .eq("id", activeBattle.id)
-          .eq("shop", currentShop)
-          .maybeSingle();
+async function loadBattleHistory() {
 
-        if (error) {
-          return;
-        }
+ const {data,error} = await supabaseClient
+ .from("Battles")
+ .select(
+  "id,side_a,side_b,score_a,score_b,kpi,created_at,dates_text"
+ )
+ .eq("shop",currentShop)
+ .eq("status","closed")
+ .order("created_at",{ascending:false})
+ .limit(3);
 
-        /*
-          La Battle vient d'être clôturée.
-          On charge l'historique avant de changer d'écran.
-        */
-        if (
-          !data ||
-          data.status !== "active"
-        ) {
-          activeBattle = null;
+ if(error) {
+  console.error(error);
+  historyList.replaceChildren();
+  historySection.hidden = true;
+  return;
+ }
 
-          await loadBattleHistory();
+ historyList.replaceChildren();
 
-          showEmpty();
-          return;
-        }
+ if(!data || data.length === 0) {
+  historySection.hidden = true;
+  return;
+ }
 
-        /*
-          Mise à jour visuelle uniquement si les données
-          ont effectivement changé.
-        */
-        const currentScoreA =
-          Number(activeBattle.score_a) || 0;
+ data.forEach(battle => {
 
-        const currentScoreB =
-          Number(activeBattle.score_b) || 0;
+  const scoreA = scoreValue(battle.score_a);
+  const scoreB = scoreValue(battle.score_b);
 
-        const newScoreA =
-          Number(data.score_a) || 0;
+  const winnerA = scoreA > scoreB;
+  const winnerB = scoreB > scoreA;
+  const draw = scoreA === scoreB;
 
-        const newScoreB =
-          Number(data.score_b) || 0;
+  const item = document.createElement("article");
+  item.className = "history-item";
 
-        if (
-          currentScoreA !== newScoreA ||
-          currentScoreB !== newScoreB ||
-          activeBattle.kpi !== data.kpi ||
-          activeBattle.side_a !== data.side_a ||
-          activeBattle.side_b !== data.side_b ||
-          activeBattle.objective !== data.objective ||
-          activeBattle.dates_text !== data.dates_text
-        ) {
-          displayBattle(data);
-        }
-      } catch (error) {
-        console.error(
-          "Erreur lors de l'actualisation :",
-          error
-        );
-      } finally {
-        refreshRunning = false;
-      }
-    }
+  const kpiElement = document.createElement("div");
+  kpiElement.className = "history-kpi";
+  kpiElement.textContent =
+   "🎯 " + safeText(battle.kpi,"Sales Battle");
 
-    window.addEventListener(
-      "DOMContentLoaded",
-      async () => {
-        if (!validateShop()) {
-          return;
-        }
+  const datesText = safeText(battle.dates_text);
 
-        await loadInitialScreen();
+  const datesElement = document.createElement("div");
+  datesElement.className = "history-dates";
+  datesElement.textContent =
+   datesText ? "📅 " + datesText : "";
 
-        window.setInterval(
-          refreshPageData,
-          2000
-        );
-      }
+  const result = document.createElement("div");
+  result.className = "history-result";
+
+  const playerA = document.createElement("div");
+  playerA.className =
+   "history-player" + (winnerA ? " winner" : "");
+  playerA.textContent =
+   (winnerA ? "🏆 " : "") +
+   safeText(battle.side_a,"Côté A");
+
+  const score = document.createElement("div");
+  score.className = "history-score";
+  score.textContent = scoreA + " - " + scoreB;
+
+  const playerB = document.createElement("div");
+  playerB.className =
+   "history-player" + (winnerB ? " winner" : "");
+  playerB.textContent =
+   (winnerB ? "🏆 " : "") +
+   safeText(battle.side_b,"Côté B");
+
+  result.append(playerA,score,playerB);
+
+  item.appendChild(kpiElement);
+
+  if(datesText) {
+   item.appendChild(datesElement);
+  }
+
+  item.appendChild(result);
+
+  if(draw) {
+   const drawElement = document.createElement("div");
+   drawElement.className = "history-draw";
+   drawElement.textContent = "🤝 Égalité";
+   item.appendChild(drawElement);
+  }
+
+  historyList.appendChild(item);
+
+ });
+
+ historySection.hidden = false;
+}
+
+/* CHARGEMENT INITIAL */
+
+async function loadInitialScreen() {
+
+ showLoading();
+
+ const {data,error} = await supabaseClient
+ .from("Battles")
+ .select("*")
+ .eq("status","active")
+ .eq("shop",currentShop)
+ .order("created_at",{ascending:false})
+ .limit(1)
+ .maybeSingle();
+
+ if(error) {
+  console.error(error);
+
+  showError(
+   "La Battle n'a pas pu être chargée."
+  );
+
+  return;
+ }
+
+ if(data) {
+  displayBattle(data);
+  return;
+ }
+
+ activeBattle = null;
+
+ await loadBattleHistory();
+
+ showEmpty();
+}
+
+/* MODIFICATION ATOMIQUE +1 / -1 */
+
+async function changeScore(side,amount) {
+
+ if(!activeBattle) return;
+ if(scoreOperationRunning) return;
+
+ if(!["A","B"].includes(side)) return;
+ if(![1,-1].includes(amount)) return;
+
+ const battleId = activeBattle.id;
+
+ scoreOperationRunning = true;
+ pendingScoreChanges++;
+
+ setScoreButtonsDisabled(true);
+
+ showMessage("Mise à jour du score...");
+
+ try {
+
+  const {data,error} = await supabaseClient
+  .rpc("sb_change_score",{
+   p_battle_id:battleId,
+   p_shop:currentShop,
+   p_side:side,
+   p_amount:amount
+  });
+
+  if(error) throw error;
+
+  if(!Array.isArray(data) || data.length !== 1) {
+   throw new Error("Modification non enregistrée");
+  }
+
+  if(activeBattle && activeBattle.id === battleId) {
+   displayBattle(data[0]);
+  }
+
+  showMessage("Score enregistré ✓");
+
+ } catch(error) {
+
+  console.error(error);
+
+  showMessage(
+   "Le score n'a pas pu être enregistré.",
+   true
+  );
+
+ } finally {
+
+  pendingScoreChanges--;
+  scoreOperationRunning = false;
+
+  setScoreButtonsDisabled(false);
+
+  await refreshPageData();
+
+  clearSuccessMessage();
+
+ }
+
+}
+
+/* MODIFICATION MANUELLE */
+
+async function manualScore(side) {
+
+ if(!activeBattle) return;
+ if(scoreOperationRunning || manualDialogOpen) return;
+
+ if(!["A","B"].includes(side)) return;
+
+ const battleId = activeBattle.id;
+
+ const scoreField =
+ side === "A" ? "score_a" : "score_b";
+
+ const teamName =
+ side === "A"
+ ? safeText(activeBattle.side_a,"Équipe A")
+ : safeText(activeBattle.side_b,"Équipe B");
+
+ manualDialogOpen = true;
+ setScoreButtonsDisabled(true);
+
+ try {
+
+  /*
+   Lire le score actuel directement dans Supabase.
+  */
+
+  const {data:currentData,error:readError} =
+  await supabaseClient
+  .from("Battles")
+  .select("id,status,score_a,score_b")
+  .eq("id",battleId)
+  .eq("shop",currentShop)
+  .maybeSingle();
+
+  if(readError) throw readError;
+
+  if(!currentData || currentData.status !== "active") {
+   throw new Error("Battle inactive");
+  }
+
+  const currentScore =
+  scoreValue(currentData[scoreField]);
+
+  const input = window.prompt(
+   "✏️ Modifier le score\n\n" +
+   "Équipe : " + teamName + "\n" +
+   "Score actuel : " + currentScore + "\n\n" +
+   "Encode le nouveau score :",
+   String(currentScore)
+  );
+
+  if(input === null) return;
+
+  const trimmed = input.trim();
+
+  if(!/^\d+$/.test(trimmed)) {
+   alert("Encode un nombre entier positif ou zéro.");
+   return;
+  }
+
+  const newScore = Number(trimmed);
+
+  if(
+   !Number.isSafeInteger(newScore) ||
+   newScore > 2147483647
+  ) {
+   alert("Le score encodé est invalide ou trop élevé.");
+   return;
+  }
+
+  if(newScore === currentScore) return;
+
+  const confirmed = window.confirm(
+   "Confirmer la modification ?\n\n" +
+   teamName + "\n\n" +
+   "Ancien score : " + currentScore + "\n" +
+   "Nouveau score : " + newScore
+  );
+
+  if(!confirmed) return;
+
+  scoreOperationRunning = true;
+  pendingScoreChanges++;
+
+  showMessage("Enregistrement du nouveau score...");
+
+  try {
+
+   const {data,error} = await supabaseClient
+   .rpc("sb_set_score",{
+    p_battle_id:battleId,
+    p_shop:currentShop,
+    p_side:side,
+    p_new_score:newScore,
+    p_expected_score:currentScore
+   });
+
+   if(error) throw error;
+
+   if(!Array.isArray(data) || data.length !== 1) {
+
+    showMessage(
+     "Le score a changé entre-temps. " +
+     "Actualisation nécessaire avant de réessayer.",
+     true
     );
-  </script>
- <div style="
-    text-align: center;
-    padding: 25px 15px;
-    font-size: 11px;
-    color: #8b849b;
-  ">
-    Designed &amp; Developed by Jordi Meda
-  </div>
+
+    return;
+   }
+
+   if(activeBattle && activeBattle.id === battleId) {
+    displayBattle(data[0]);
+   }
+
+   showMessage("Nouveau score enregistré ✓");
+
+  } finally {
+
+   pendingScoreChanges--;
+   scoreOperationRunning = false;
+
+  }
+
+ } catch(error) {
+
+  console.error(error);
+
+  showMessage(
+   "Impossible de modifier le score.",
+   true
+  );
+
+ } finally {
+
+  manualDialogOpen = false;
+
+  setScoreButtonsDisabled(false);
+
+  await refreshPageData();
+
+  clearSuccessMessage();
+
+ }
+
+}
+
+/* EFFACER LES MESSAGES DE SUCCES */
+
+function clearSuccessMessage() {
+
+ const message = connectionMessage.textContent;
+
+ if(
+  message !== "Score enregistré ✓" &&
+  message !== "Nouveau score enregistré ✓"
+ ) {
+  return;
+ }
+
+ window.setTimeout(() => {
+
+  if(
+   connectionMessage.textContent === message &&
+   pendingScoreChanges === 0
+  ) {
+   showMessage("");
+  }
+
+ },1200);
+
+}
+
+/* ACTUALISATION AUTOMATIQUE */
+
+async function refreshPageData() {
+
+ if(
+  refreshRunning ||
+  pendingScoreChanges > 0 ||
+  manualDialogOpen
+ ) {
+  return;
+ }
+
+ refreshRunning = true;
+
+ try {
+
+  if(!activeBattle) {
+
+   const {data,error} = await supabaseClient
+   .from("Battles")
+   .select("*")
+   .eq("status","active")
+   .eq("shop",currentShop)
+   .order("created_at",{ascending:false})
+   .limit(1)
+   .maybeSingle();
+
+   if(error || !data) return;
+
+   displayBattle(data);
+
+   return;
+  }
+
+  const battleId = activeBattle.id;
+
+  const {data,error} = await supabaseClient
+  .from("Battles")
+  .select("*")
+  .eq("id",battleId)
+  .eq("shop",currentShop)
+  .maybeSingle();
+
+  if(error) return;
+
+  /*
+   Si une écriture a commencé pendant la lecture,
+   ne pas afficher une ancienne réponse.
+  */
+
+  if(
+   pendingScoreChanges > 0 ||
+   manualDialogOpen ||
+   !activeBattle ||
+   activeBattle.id !== battleId
+  ) {
+   return;
+  }
+
+  if(!data || data.status !== "active") {
+
+   activeBattle = null;
+
+   await loadBattleHistory();
+
+   showEmpty();
+
+   return;
+  }
+
+  const changed =
+   scoreValue(activeBattle.score_a) !==
+   scoreValue(data.score_a) ||
+
+   scoreValue(activeBattle.score_b) !==
+   scoreValue(data.score_b) ||
+
+   activeBattle.kpi !== data.kpi ||
+
+   activeBattle.side_a !== data.side_a ||
+
+   activeBattle.side_b !== data.side_b ||
+
+   activeBattle.objective !== data.objective ||
+
+   activeBattle.dates_text !== data.dates_text;
+
+  if(changed) {
+   displayBattle(data);
+  }
+
+ } catch(error) {
+
+  console.error(
+   "Erreur d'actualisation :",
+   error
+  );
+
+ } finally {
+
+  refreshRunning = false;
+
+ }
+
+}
+
+/* INITIALISATION */
+
+window.addEventListener(
+ "DOMContentLoaded",
+ async () => {
+
+  if(!validateShop()) return;
+
+  await loadInitialScreen();
+
+  window.setInterval(
+   refreshPageData,
+   2000
+  );
+
+ }
+);
+
+</script>
+
+<div style="
+text-align:center;
+padding:25px 15px;
+font-size:11px;
+color:#8b849b;
+">
+Designed &amp; Developed by Jordi Meda
+</div>
+
 </body>
 </html>
