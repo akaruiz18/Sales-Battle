@@ -174,12 +174,63 @@ h2, h3 {
 /* CAMPS COMPACTS */
 
 .camps {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(165px, 1fr)
-  );
-  gap: 12px;
+ display: grid;
+ grid-template-columns: repeat(
+  var(--camp-columns, 2),
+  minmax(0, 1fr)
+ );
+ gap: 10px;
+}
+
+.camp {
+ min-width: 0;
+ padding: 12px 7px;
+ text-align: center;
+ background: #faf9fc;
+ border: 2px solid #eee8f4;
+ border-radius: 15px;
+}
+
+.camp-name {
+ min-height: 35px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: clamp(11px, 1.2vw, 15px);
+ font-weight: 800;
+ overflow-wrap: anywhere;
+}
+
+.score {
+ margin: 10px 0;
+ color: #5c2d91;
+ font-size: clamp(32px, 3.5vw, 49px);
+ font-weight: 900;
+ line-height: 1;
+}
+
+.minus {
+ width: 38px;
+}
+
+.plus {
+ width: 55px;
+}
+
+.manual {
+ font-size: 10px;
+}
+
+@media (max-width: 650px) {
+ .camps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+ }
+}
+
+@media (max-width: 350px) {
+ .camps {
+  grid-template-columns: 1fr;
+ }
 }
 
 .camp {
@@ -899,6 +950,24 @@ function renderBattle(battle) {
   );
 
   const campsGrid = make("div", "camps");
+  const count = camps.length;
+
+let columns;
+
+if (count <= 6) {
+ columns = count;
+} else if (count <= 8) {
+ columns = 4;
+} else if (count <= 10) {
+ columns = 5;
+} else {
+ columns = Math.ceil(count / Math.ceil(count / 5));
+}
+
+campsGrid.style.setProperty(
+ "--camp-columns",
+ columns
+);
 
   camps.forEach(camp => {
 
