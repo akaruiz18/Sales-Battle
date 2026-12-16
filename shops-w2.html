@@ -167,22 +167,12 @@ header h1 {
  text-decoration: none;
  font-size: 13px;
  font-weight: bold;
- transition:
-  background 0.2s,
-  transform 0.2s;
+ transition: background 0.2s, transform 0.2s;
 }
 
 .active-shop:hover {
  background: #ebe0ff;
  transform: translateY(-2px);
-}
-
-.active-shop:focus-visible,
-.shop:focus-visible,
-.district-battle:focus-visible,
-.nav-button:focus-visible {
- outline: 3px solid #8a3ffc;
- outline-offset: 3px;
 }
 
 .active-shop .arrow-small {
@@ -205,21 +195,22 @@ header h1 {
 }
 
 .shop {
+ position: relative;
  display: flex;
  align-items: center;
  gap: 15px;
  min-height: 78px;
- padding: 16px 18px;
+ padding: 16px 48px 16px 18px;
  text-decoration: none;
  color: #312a37;
  background: #faf9fc;
  border: 2px solid #eee8f4;
  border-radius: 16px;
  transition:
-  transform 0.15s,
-  border-color 0.15s,
-  background 0.15s,
-  box-shadow 0.15s;
+ transform 0.15s,
+ border-color 0.15s,
+ background 0.15s,
+ box-shadow 0.15s;
 }
 
 .shop:hover {
@@ -269,6 +260,62 @@ header h1 {
  font-weight: 800;
 }
 
+/* FAVORIS */
+
+.shop.favorite {
+ border-color: #e5ad24;
+ background: #fffdf5;
+ box-shadow: 0 3px 12px rgba(229,173,36,0.12);
+}
+
+.shop.favorite:hover {
+ border-color: #d49c12;
+ box-shadow: 0 7px 18px rgba(229,173,36,0.18);
+}
+
+.favorite-button {
+ position: absolute;
+ top: 9px;
+ right: 10px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ width: 32px;
+ height: 32px;
+ border: none;
+ border-radius: 8px;
+ background: transparent;
+ color: #b8b0bf;
+ font-size: 25px;
+ cursor: pointer;
+ transition: transform 0.15s, color 0.15s;
+}
+
+.favorite-button:hover {
+ transform: scale(1.15);
+ color: #e5ad24;
+}
+
+.favorite-button[aria-pressed="true"] {
+ color: #e5ad24;
+}
+
+.favorite-button:focus-visible,
+.shop:focus-visible,
+.active-shop:focus-visible,
+.district-battle:focus-visible,
+.nav-button:focus-visible {
+ outline: 3px solid #8a3ffc;
+ outline-offset: 3px;
+}
+
+.favorite-help {
+ text-align: center;
+ color: #91899b;
+ font-size: 12px;
+ margin: -12px 0 20px;
+}
+
 /* BATTLE DISTRICT */
 
 .district-section {
@@ -303,9 +350,7 @@ header h1 {
  border-radius: 18px;
  color: white;
  box-shadow: 0 7px 20px rgba(92,45,145,0.20);
- transition:
-  transform 0.15s,
-  box-shadow 0.15s;
+ transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .district-battle:hover {
@@ -415,7 +460,8 @@ header h1 {
 @media (prefers-reduced-motion:reduce) {
  .shop,
  .district-battle,
- .active-shop {
+ .active-shop,
+ .favorite-button {
   transition: none;
  }
 }
@@ -428,17 +474,12 @@ header h1 {
 
 <div class="topbar">
 
- <a
-  class="nav-button secondary"
-  href="index.html"
- >
+ <a class="nav-button secondary" href="index.html">
   ← Retour aux districts
  </a>
 
- <a
-  class="nav-button"
-  href="https://akaruiz18.github.io/sales-box/"
- >
+ <a class="nav-button"
+ href="https://akaruiz18.github.io/sales-box/">
   Retour à Sales Box 📦
  </a>
 
@@ -448,13 +489,9 @@ header h1 {
 
 <header>
 
- <div class="brand">
-  Proximus
- </div>
+ <div class="brand">Proximus</div>
 
- <h1>
-  ⚔️ SALES BATTLE ⚔️
- </h1>
+ <h1>⚔️ SALES BATTLE ⚔️</h1>
 
  <div class="subtitle">
   Choisis ton shop et entre dans l'arène
@@ -470,18 +507,18 @@ header h1 {
 
  <div class="intro">
 
-  <div class="intro-icon">
-   🏪
-  </div>
+  <div class="intro-icon">🏪</div>
 
-  <h2>
-   Sélectionne ton shop
-  </h2>
+  <h2>Sélectionne ton shop</h2>
 
   <p>
    Accède à la Battle en cours dans ton shop.
   </p>
 
+ </div>
+
+ <div class="favorite-help">
+  ☆ Clique sur une étoile pour ajouter un shop à tes favoris.
  </div>
 
  <!-- BATTLES EN COURS -->
@@ -490,8 +527,7 @@ header h1 {
   class="active-battles"
   id="activeBattles"
   aria-label="Battles en cours"
-  hidden
- >
+  hidden>
 
   <div class="active-heading">
    <span class="live-dot"></span>
@@ -501,8 +537,8 @@ header h1 {
   <div
    class="active-list"
    id="activeList"
-   aria-live="polite"
-  ></div>
+   aria-live="polite">
+  </div>
 
   <div class="active-note">
    Clique sur un shop pour rejoindre sa Battle.
@@ -512,29 +548,17 @@ header h1 {
 
  <!-- LISTE DES SHOPS -->
 
- <div class="shops">
+ <div class="shops" id="shopsList">
 
-  <!-- CHARLEROI -->
-
-  <a
-   class="shop"
-   href="battle.html?shop=Charleroi%20Rive%20Gauche"
-  >
+  <a class="shop"
+  href="battle.html?shop=Charleroi%20Rive%20Gauche">
    <div class="shop-icon">🏪</div>
-
    <div class="shop-info">
-    <div class="shop-name">
-     Charleroi Rive Gauche
-    </div>
-    <div class="shop-action">
-     Voir la Battle
-    </div>
+    <div class="shop-name">Charleroi Rive Gauche</div>
+    <div class="shop-action">Voir la Battle</div>
    </div>
-
    <div class="arrow">›</div>
   </a>
-
-  <!-- ARLON -->
 
   <a class="shop" href="battle.html?shop=Arlon">
    <div class="shop-icon">🏪</div>
@@ -545,8 +569,6 @@ header h1 {
    <div class="arrow">›</div>
   </a>
 
-  <!-- BASTOGNE -->
-
   <a class="shop" href="battle.html?shop=Bastogne">
    <div class="shop-icon">🏪</div>
    <div class="shop-info">
@@ -555,8 +577,6 @@ header h1 {
    </div>
    <div class="arrow">›</div>
   </a>
-
-  <!-- CHATELINEAU -->
 
   <a class="shop" href="battle.html?shop=Chatelineau">
    <div class="shop-icon">🏪</div>
@@ -567,8 +587,6 @@ header h1 {
    <div class="arrow">›</div>
   </a>
 
-  <!-- CORBAIS -->
-
   <a class="shop" href="battle.html?shop=Corbais">
    <div class="shop-icon">🏪</div>
    <div class="shop-info">
@@ -577,8 +595,6 @@ header h1 {
    </div>
    <div class="arrow">›</div>
   </a>
-
-  <!-- DINANT -->
 
   <a class="shop" href="battle.html?shop=Dinant">
    <div class="shop-icon">🏪</div>
@@ -589,12 +605,7 @@ header h1 {
    <div class="arrow">›</div>
   </a>
 
-  <!-- LOUVAIN-LA-NEUVE -->
-
-  <a
-   class="shop"
-   href="battle.html?shop=Louvain-la-Neuve"
-  >
+  <a class="shop" href="battle.html?shop=Louvain-la-Neuve">
    <div class="shop-icon">🏪</div>
    <div class="shop-info">
     <div class="shop-name">Louvain-la-Neuve</div>
@@ -603,12 +614,7 @@ header h1 {
    <div class="arrow">›</div>
   </a>
 
-  <!-- MARCHE-EN-FAMENNE -->
-
-  <a
-   class="shop"
-   href="battle.html?shop=Marche-en-Famenne"
-  >
+  <a class="shop" href="battle.html?shop=Marche-en-Famenne">
    <div class="shop-icon">🏪</div>
    <div class="shop-info">
     <div class="shop-name">Marche-en-Famenne</div>
@@ -616,8 +622,6 @@ header h1 {
    </div>
    <div class="arrow">›</div>
   </a>
-
-  <!-- NAMUR -->
 
   <a class="shop" href="battle.html?shop=Namur">
    <div class="shop-icon">🏪</div>
@@ -628,8 +632,6 @@ header h1 {
    <div class="arrow">›</div>
   </a>
 
-  <!-- BELLEFLEUR -->
-
   <a class="shop" href="battle.html?shop=BelleFleur">
    <div class="shop-icon">🏪</div>
    <div class="shop-info">
@@ -639,8 +641,6 @@ header h1 {
    <div class="arrow">›</div>
   </a>
 
-  <!-- WAVRE -->
-
   <a class="shop" href="battle.html?shop=Wavre">
    <div class="shop-icon">🏪</div>
    <div class="shop-info">
@@ -649,8 +649,6 @@ header h1 {
    </div>
    <div class="arrow">›</div>
   </a>
-
-  <!-- FLYING -->
 
   <a class="shop" href="battle.html?shop=Flying">
    <div class="shop-icon">✈️</div>
@@ -675,30 +673,18 @@ header h1 {
    Quand les shops s'affrontent entre eux.
   </div>
 
-  <a
-   class="district-battle"
-   href="district.html"
-  >
+  <a class="district-battle" href="district.html">
 
-   <div class="district-icon">
-    ⚔️
-   </div>
+   <div class="district-icon">⚔️</div>
 
    <div class="district-info">
-
-    <div class="district-name">
-     Battle District
-    </div>
-
+    <div class="district-name">Battle District</div>
     <div class="district-action">
      Shop VS Shop • Entrer dans l'arène
     </div>
-
    </div>
 
-   <div class="district-arrow">
-    ›
-   </div>
+   <div class="district-arrow">›</div>
 
   </a>
 
@@ -749,6 +735,178 @@ const ALLOWED_SHOPS = [
 ];
 
 // ==========================================
+// FAVORIS
+// ==========================================
+
+const FAVORITES_KEY = "sales_battle_w2_favorites";
+
+let favorites = [];
+
+function loadFavorites() {
+ try {
+  const saved = JSON.parse(
+   localStorage.getItem(FAVORITES_KEY) || "[]"
+  );
+
+  if (Array.isArray(saved)) {
+   favorites = saved.filter(
+    shop => ALLOWED_SHOPS.includes(shop)
+   );
+  }
+ } catch (error) {
+  favorites = [];
+ }
+}
+
+function saveFavorites() {
+ try {
+  localStorage.setItem(
+   FAVORITES_KEY,
+   JSON.stringify(favorites)
+  );
+ } catch (error) {
+  console.warn(
+   "Impossible de mémoriser les favoris :",
+   error
+  );
+ }
+}
+
+function sortShops() {
+
+ const container =
+  document.getElementById("shopsList");
+
+ if (!container) return;
+
+ const cards = Array.from(
+  container.querySelectorAll(".shop")
+ );
+
+ cards.sort((a, b) => {
+
+  const nameA = a.dataset.shop;
+  const nameB = b.dataset.shop;
+
+  const favoriteA = favorites.includes(nameA);
+  const favoriteB = favorites.includes(nameB);
+
+  if (favoriteA && !favoriteB) return -1;
+  if (!favoriteA && favoriteB) return 1;
+
+  if (nameA === "Flying") return 1;
+  if (nameB === "Flying") return -1;
+
+  return nameA.localeCompare(nameB, "fr", {
+   sensitivity: "base"
+  });
+
+ });
+
+ cards.forEach(card => {
+  container.appendChild(card);
+ });
+}
+
+function updateFavoriteDisplay() {
+
+ document.querySelectorAll(".shop").forEach(card => {
+
+  const shop = card.dataset.shop;
+  const button =
+   card.querySelector(".favorite-button");
+
+  const isFavorite = favorites.includes(shop);
+
+  card.classList.toggle("favorite", isFavorite);
+
+  button.textContent = isFavorite ? "★" : "☆";
+
+  button.setAttribute(
+   "aria-pressed",
+   String(isFavorite)
+  );
+
+  button.setAttribute(
+   "aria-label",
+   isFavorite
+    ? "Retirer " + shop + " des favoris"
+    : "Ajouter " + shop + " aux favoris"
+  );
+
+  button.title = isFavorite
+   ? "Retirer des favoris"
+   : "Ajouter aux favoris";
+
+ });
+
+ sortShops();
+}
+
+function toggleFavorite(shop) {
+
+ if (favorites.includes(shop)) {
+  favorites = favorites.filter(
+   favorite => favorite !== shop
+  );
+ } else {
+  favorites.push(shop);
+ }
+
+ saveFavorites();
+ updateFavoriteDisplay();
+}
+
+function initializeFavorites() {
+
+ loadFavorites();
+
+ const cards = document.querySelectorAll(
+  "#shopsList .shop"
+ );
+
+ cards.forEach(card => {
+
+  const nameElement =
+   card.querySelector(".shop-name");
+
+  if (!nameElement) return;
+
+  const shop = nameElement.textContent.trim();
+
+  card.dataset.shop = shop;
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "favorite-button";
+  button.textContent = "☆";
+
+  button.setAttribute(
+   "aria-label",
+   "Ajouter " + shop + " aux favoris"
+  );
+
+  button.setAttribute("aria-pressed", "false");
+
+  // Le bouton est ajouté dans la carte.
+  // Le clic sur l'étoile ne doit pas
+  // ouvrir la Battle.
+
+  button.addEventListener("click", event => {
+   event.preventDefault();
+   event.stopPropagation();
+   toggleFavorite(shop);
+  });
+
+  card.appendChild(button);
+
+ });
+
+ updateFavoriteDisplay();
+}
+
+// ==========================================
 // BATTLES EN COURS
 // ==========================================
 
@@ -789,9 +947,6 @@ async function loadActiveBattles() {
    throw new Error("Réponse invalide");
   }
 
-  // Un seul lien par shop, même si plusieurs
-  // enregistrements actifs existent.
-
   const activeShops = new Set();
 
   battles.forEach(battle => {
@@ -813,34 +968,28 @@ async function loadActiveBattles() {
 
   container.replaceChildren();
 
-  // Aucune Battle active :
-  // l'encadré disparaît.
+  if (activeShops.size === 0) {
 
- if (activeShops.size === 0) {
+   const message = document.createElement("span");
 
- const message = document.createElement("span");
+   message.textContent =
+    "Aucune Battle active dans le district";
 
- message.textContent =
-  "Aucune Battle active dans le district";
+   message.style.color = "#77707e";
+   message.style.fontSize = "13px";
 
- message.style.color = "#77707e";
- message.style.fontSize = "13px";
+   container.appendChild(message);
 
- container.appendChild(message);
+   section.hidden = false;
 
- section.hidden = false;
-
- return;
-}
-
-  // Respecter l'ordre des shops.
+   return;
+  }
 
   ALLOWED_SHOPS.forEach(shop => {
 
    if (!activeShops.has(shop)) return;
 
-   const link =
-    document.createElement("a");
+   const link = document.createElement("a");
 
    link.className = "active-shop";
 
@@ -848,19 +997,13 @@ async function loadActiveBattles() {
     "battle.html?shop=" +
     encodeURIComponent(shop);
 
-   const icon =
-    document.createElement("span");
-
+   const icon = document.createElement("span");
    icon.textContent = "⚔️";
 
-   const name =
-    document.createElement("span");
-
+   const name = document.createElement("span");
    name.textContent = shop;
 
-   const arrow =
-    document.createElement("span");
-
+   const arrow = document.createElement("span");
    arrow.className = "arrow-small";
    arrow.textContent = "→";
 
@@ -879,15 +1022,12 @@ async function loadActiveBattles() {
    error
   );
 
-  // En cas d'erreur, ne pas afficher
-  // d'informations potentiellement anciennes.
-
-  document.getElementById("activeBattles").hidden = true;
+  document.getElementById(
+   "activeBattles"
+  ).hidden = true;
 
  } finally {
-
   activeRefreshRunning = false;
-
  }
 }
 
@@ -895,14 +1035,15 @@ async function loadActiveBattles() {
 // INITIALISATION
 // ==========================================
 
+initializeFavorites();
+
 loadActiveBattles();
 
-// Actualisation automatique toutes les 30 secondes.
+// Actualisation toutes les 30 secondes.
 
 setInterval(loadActiveBattles, 30000);
 
-// Actualiser également lorsque l'utilisateur
-// revient sur cette page.
+// Actualisation au retour sur la page.
 
 document.addEventListener(
  "visibilitychange",
@@ -913,38 +1054,6 @@ document.addEventListener(
  }
 );
 
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
- const container = document.querySelector(".shops");
-
- if (!container) return;
-
- const cards = Array.from(
-  container.querySelectorAll(".shop")
- );
-
- cards.sort((a, b) => {
-
-  const nameA = a.querySelector(".shop-name")
-   .textContent.trim();
-
-  const nameB = b.querySelector(".shop-name")
-   .textContent.trim();
-
-  if (nameA === "Flying") return 1;
-  if (nameB === "Flying") return -1;
-
-  return nameA.localeCompare(nameB, "fr", {
-   sensitivity: "base"
-  });
-
- });
-
- cards.forEach(card => container.appendChild(card));
-
-});
 </script>
 
 </body>
